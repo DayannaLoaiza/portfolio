@@ -5,19 +5,27 @@ import { SocialIcon } from "@/components/atoms/SocialIcon/SocialIcon";
 import { socialLinks } from "@/data/social";
 import "./Sidebar.css";
 
-const SECTIONS = ["home", "projects", "skills", "experience", "contact"];
+const SECTIONS = [
+  { id: "home", label: "Inicio" },
+  { id: "projects", label: "Proyectos" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experiencia" },
+  { id: "certs", label: "Certificaciones" },
+  { id: "contact", label: "Contacto" },
+];
+const SECTION_IDS = SECTIONS.map((s) => s.id);
 
 export function Sidebar() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const sectionElements = SECTIONS.map((id) => document.getElementById(id));
+    const sectionElements = SECTION_IDS.map((id) => document.getElementById(id));
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const index = SECTIONS.indexOf(entry.target.id);
+            const index = SECTION_IDS.indexOf(entry.target.id);
             if (index !== -1) setActiveIndex(index);
           }
         });
@@ -33,15 +41,15 @@ export function Sidebar() {
   }, []);
 
   return (
-    <aside className="sidebar" aria-label="Section navigation and social links">
+    <aside className="sidebar" aria-label="Navegación por secciones y redes">
       <div className="sidebar__dot" />
-      <nav className="sidebar__dots" aria-label="Section indicators">
-        {SECTIONS.map((id, i) => (
+      <nav className="sidebar__dots" aria-label="Secciones">
+        {SECTIONS.map(({ id, label }, i) => (
           <a
             key={id}
             href={`#${id}`}
             className={`sidebar__sdot${i === activeIndex ? " sidebar__sdot--active" : ""}`}
-            aria-label={id}
+            aria-label={label}
             aria-current={i === activeIndex ? "true" : undefined}
           />
         ))}

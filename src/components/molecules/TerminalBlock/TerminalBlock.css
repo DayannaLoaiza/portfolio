@@ -75,6 +75,11 @@
   display: inline-block;
 }
 
+.terminal__highlight {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
 .terminal__cursor {
   display: inline-block;
   width: 7px;

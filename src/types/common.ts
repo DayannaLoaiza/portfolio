@@ -29,5 +29,8 @@ export interface SocialLink {
 export interface TerminalLine {
   type: "cmd" | "out";
   prompt?: string;
+  /** Texto plano; nunca HTML. */
   text: string;
+  /** Cifra resaltada en acento antes del texto (solo lineas `out`). */
+  highlight?: string;
 }

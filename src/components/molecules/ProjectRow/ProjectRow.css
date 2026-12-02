@@ -1,4 +1,12 @@
 .project-row {
+  /* Reset de <button>: la fila ocupa todo el ancho y hereda tipografia. */
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
   border-bottom: 0.5px solid var(--color-bg-tertiary);
   padding: 0 0 0 28px;
   cursor: pointer;
@@ -30,6 +38,11 @@
   background: rgba(0, 255, 200, 0.018);
 }
 
+/* El contenedor recorta con overflow: el contorno va hacia dentro. */
+.project-row:focus-visible {
+  outline-offset: -2px;
+}
+
 /* ── Inner ── */
 
 .project-row__inner {
@@ -39,6 +52,10 @@
   align-items: center;
   padding: 18px 20px 18px 0;
   transition: padding 380ms ease;
+}
+
+.project-row__body {
+  display: block;
 }
 
 /* ── Index ── */

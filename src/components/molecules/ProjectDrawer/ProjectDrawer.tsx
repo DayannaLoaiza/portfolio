@@ -1,10 +1,15 @@
+import Link from "next/link";
 import { Project } from "@/types/project";
-import { techNames } from "@/lib/tech-names";
-import { getTechIcon } from "@/lib/tech-icons";
+import { StatusPill } from "@/components/atoms/StatusPill/StatusPill";
+import { ProjectMetrics } from "@/components/molecules/ProjectMetrics/ProjectMetrics";
+import { TechStack } from "@/components/molecules/TechStack/TechStack";
+import { getProjectPath } from "@/lib/projects";
 import "./ProjectDrawer.css";
 
 interface ProjectDrawerProps {
   project: Project;
+  /** Id del contenedor; la fila lo referencia con `aria-controls`. */
+  id: string;
   visible: boolean;
   /** Posicion del proyecto en la lista; ordena el acordeon movil. */
   index: number;
@@ -14,13 +19,7 @@ interface ProjectDrawerProps {
   onClose: () => void;
 }
 
-const statusClass: Record<string, string> = {
-  production: "project-drawer__status--production",
-  archived: "project-drawer__status--archived",
-  "open-source": "project-drawer__status--open-source",
-};
-
-export function ProjectDrawer({ project, visible, index, inactive, onClose }: ProjectDrawerProps) {
+export function ProjectDrawer({ project, id, visible, index, inactive, onClose }: ProjectDrawerProps) {
   const className = [
     "project-drawer__inner",
     visible ? "project-drawer__inner--visible" : "",
@@ -29,12 +28,13 @@ export function ProjectDrawer({ project, visible, index, inactive, onClose }: Pr
 
   return (
     // Impar para intercalarse justo detras de su fila en el acordeon movil.
-    <div className={className} style={{ order: index * 2 + 1 }}>
+    <div id={id} className={className} style={{ order: index * 2 + 1 }}>
       <div className="project-drawer__close-row">
         <button
+          type="button"
           className="project-drawer__close"
           onClick={(e) => { e.stopPropagation(); onClose(); }}
-          aria-label="Cerrar detalle"
+          aria-label={`Cerrar detalle de ${project.title}`}
         >
           ✕
         </button>
@@ -53,21 +53,9 @@ export function ProjectDrawer({ project, visible, index, inactive, onClose }: Pr
         <span className="project-drawer__role-pill">{project.role}</span>
       </div>
 
-      <div className={`project-drawer__status ${statusClass[project.status.variant] ?? ""}`}>
-        <span className="project-drawer__status-dot" />
-        {project.status.label}
-      </div>
+      <StatusPill status={project.status} />
 
-      <div className="project-drawer__metrics">
-        {project.metrics.map((m) => (
-          <div key={m.label} className="project-drawer__metric">
-            <span className="project-drawer__metric-value" style={{ color: m.color }}>
-              {m.value}
-            </span>
-            <span className="project-drawer__metric-label">{m.label}</span>
-          </div>
-        ))}
-      </div>
+      <ProjectMetrics metrics={project.metrics} />
 
       <p
         className="project-drawer__desc"
@@ -76,17 +64,17 @@ export function ProjectDrawer({ project, visible, index, inactive, onClose }: Pr
 
       <div className="project-drawer__divider" />
 
-      <span className="project-drawer__tech-label">Stack</span>
-      <div className="project-drawer__techs">
-        {project.techKeys.map((k) => (
-          <span key={k} className="project-drawer__tech">
-            {getTechIcon(techNames[k] ?? k, `proj-${project.slug}`)}
-            <span>{techNames[k] ?? k}</span>
-          </span>
-        ))}
-      </div>
+      <TechStack techKeys={project.techKeys} scope={`proj-${project.slug}`} />
 
       <div className="project-drawer__links">
+        {/* Enlace real (no JS) al caso de estudio: enlazado interno para los
+            buscadores y URL compartible para reclutadores. */}
+        <Link
+          href={getProjectPath(project.slug)}
+          className="project-drawer__link project-drawer__link--primary"
+        >
+          Ver caso de estudio →
+        </Link>
         {project.private && (
           <span className="project-drawer__private">
             <svg viewBox="0 0 24 24" aria-hidden="true">

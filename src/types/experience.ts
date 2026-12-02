@@ -12,4 +12,17 @@ export interface Experience {
   endDate?: string;
   current?: boolean;
   badges: ExperienceBadge[];
+  /**
+   * Funciones del CV para roles sin casos de estudio. No se muestran en la
+   * interfaz: alimentan el JSON-LD de Person (`alumniOf` → OrganizationRole).
+   */
+  responsibilities?: string[];
+  /** Slugs de `projects` hechos en este rol: enlazan a sus casos de estudio. */
+  projectSlugs?: string[];
+}
+
+/** Enlace ya resuelto que recibe ExperienceEntry (no importa datos). */
+export interface ExperienceProjectLink {
+  title: string;
+  href: string;
 }

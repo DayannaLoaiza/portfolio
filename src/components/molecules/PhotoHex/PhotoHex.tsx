@@ -52,7 +52,7 @@ export function PhotoHex() {
         <span className="photo-hex__role">Software Engineer</span>
         <div className="photo-hex__status">
           <span className="photo-hex__status-dot" />
-          <span className="photo-hex__status-text">let&apos;s connect</span>
+          <span className="photo-hex__status-text">conectemos</span>
         </div>
       </div>
     </div>

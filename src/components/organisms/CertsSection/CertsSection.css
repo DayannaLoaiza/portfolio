@@ -46,7 +46,9 @@
     padding: var(--space-8) var(--space-4);
   }
 
+  /* `minmax(0, 1fr)`: con `1fr` la pista respeta el min-content de las
+     tarjetas (badges y pills en nowrap) y a 320px desborda la pagina. */
   .certs-section__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

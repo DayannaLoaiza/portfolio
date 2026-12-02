@@ -41,7 +41,7 @@ export function SkillsSection() {
               <div className="constellation-zone__divider" />
               <span className="constellation-zone__cat">{category.name}</span>
               <span className="constellation-zone__count">
-                {category.skills.length} technologies
+                {category.skills.length} tecnologías
               </span>
             </div>
           </div>

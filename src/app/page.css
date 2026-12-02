@@ -31,6 +31,16 @@
   z-index: 0;
 }
 
+/* Paginas sin sidebar (casos de estudio). */
+.main-content--standalone {
+  margin-left: 0;
+}
+
+.main-content--standalone::before,
+.main-content--standalone::after {
+  left: 0;
+}
+
 @media (max-width: 768px) {
   .main-content {
     margin-left: 0;

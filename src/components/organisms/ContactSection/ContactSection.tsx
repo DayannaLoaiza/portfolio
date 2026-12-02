@@ -1,6 +1,6 @@
 import { SectionTitle } from "@/components/atoms/SectionTitle/SectionTitle";
 import { SocialIcon } from "@/components/atoms/SocialIcon/SocialIcon";
-import { socialLinks } from "@/data/social";
+import { CV_URL, socialLinks } from "@/data/social";
 import "./ContactSection.css";
 
 export function ContactSection() {
@@ -19,7 +19,7 @@ export function ContactSection() {
         ))}
         <SocialIcon
           type="cv"
-          href="/files/linda-loaiza-cv.pdf"
+          href={CV_URL}
           title="Descargar CV"
         />
       </div>

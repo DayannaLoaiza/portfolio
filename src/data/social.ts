@@ -1,5 +1,10 @@
 import { SocialLink, TerminalLine } from "@/types/common";
 
+/** Ruta real del PDF en /public (sensible a mayusculas en el servidor). */
+export const CV_URL = "/files/Linda-Loaiza-HV.pdf";
+
+export const CONTACT_EMAIL = "lindadayannaloaiza@gmail.com";
+
 export const socialLinks: SocialLink[] = [
   { name: "GitHub", url: "https://github.com/DayannaLoaiza", icon: "github" },
   {
@@ -7,25 +12,19 @@ export const socialLinks: SocialLink[] = [
     url: "https://www.linkedin.com/in/lindadayannaloaiza/",
     icon: "linkedin",
   },
-  { name: "Email", url: "mailto:lindadayannaloaiza@gmail.com", icon: "email" },
+  { name: "Email", url: `mailto:${CONTACT_EMAIL}`, icon: "email" },
 ];
 
 export const terminalLines: TerminalLine[] = [
   { type: "cmd", prompt: "▸", text: "experience" },
-  {
-    type: "out",
-    text: '<span style="color:#00FFC8;font-weight:600">4+</span> Years of Experience',
-  },
+  { type: "out", highlight: "4+", text: "años de experiencia" },
   { type: "cmd", prompt: "▸", text: "projects" },
-  {
-    type: "out",
-    text: '<span style="color:#00FFC8;font-weight:600">7+</span> Projects delivered & contributed',
-  },
+  { type: "out", highlight: "7+", text: "proyectos entregados y en los que he contribuido" },
 ];
 
 export const navLinks = [
-  { label: "// home", href: "#home" },
-  { label: "about", href: "#skills" },
-  { label: "projects", href: "#projects" },
-  { label: "contact", href: "#contact" },
+  { label: "// inicio", href: "#home" },
+  { label: "proyectos", href: "#projects" },
+  { label: "skills", href: "#skills" },
+  { label: "contacto", href: "#contact" },
 ];

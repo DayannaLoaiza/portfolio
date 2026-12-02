@@ -1,22 +1,11 @@
 import { Button } from "@/components/atoms/Button/Button";
+import "./not-found.css";
 
 export default function NotFound() {
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "1rem",
-        fontFamily: "var(--font-mono)",
-      }}
-    >
-      <h1 style={{ fontSize: "3rem", color: "var(--color-accent)" }}>404</h1>
-      <p style={{ color: "var(--color-text-muted)" }}>
-        Página no encontrada
-      </p>
+    <main id="main-content" className="not-found">
+      <h1 className="not-found__code">404</h1>
+      <p className="not-found__text">Página no encontrada</p>
       <Button href="/">← Volver al inicio</Button>
     </main>
   );

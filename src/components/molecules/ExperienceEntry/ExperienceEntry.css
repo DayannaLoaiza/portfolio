@@ -78,3 +78,30 @@
     font-size: 18px;
   }
 }
+
+/* ── Casos de estudio ── */
+
+.experience-entry__projects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.experience-entry__projects-label {
+  color: var(--color-text-muted);
+}
+
+.experience-entry__project-link {
+  color: var(--color-accent);
+  border-bottom: 1px solid rgba(0, 255, 200, 0.25);
+  transition: border-color var(--transition-fast);
+}
+
+.experience-entry__project-link:hover {
+  border-bottom-color: var(--color-accent);
+}
+

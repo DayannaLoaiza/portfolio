@@ -11,7 +11,12 @@ interface UseTypewriterOptions {
 }
 
 interface TypewriterState {
-  visibleLines: { text: string; type: "cmd" | "out"; complete: boolean }[];
+  visibleLines: {
+    text: string;
+    type: "cmd" | "out";
+    highlight?: string;
+    complete: boolean;
+  }[];
   isComplete: boolean;
 }
 
@@ -44,6 +49,7 @@ export function useTypewriter({
       ? lines.map((line) => ({
           text: line.text,
           type: line.type,
+          highlight: line.highlight,
           complete: true,
         }))
       : []
@@ -102,7 +108,12 @@ export function useTypewriter({
           flushToState();
           await sleep(lineDelay);
         } else {
-          linesBuffer.push({ text: line.text, type: "out", complete: true });
+          linesBuffer.push({
+            text: line.text,
+            type: "out",
+            highlight: line.highlight,
+            complete: true,
+          });
           flushToState();
           await sleep(120);
         }

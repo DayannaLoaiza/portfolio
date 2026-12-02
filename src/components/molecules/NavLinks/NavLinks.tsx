@@ -12,7 +12,7 @@ export function NavLinks() {
   };
 
   return (
-    <nav className="nav-links" aria-label="Main navigation">
+    <nav className="nav-links" aria-label="Navegación principal">
       {navLinks.map((link) => (
         <a
           key={link.href}

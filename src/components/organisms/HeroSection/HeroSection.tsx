@@ -2,11 +2,12 @@ import { Button } from "@/components/atoms/Button/Button";
 import { PhotoHex } from "@/components/molecules/PhotoHex/PhotoHex";
 import { TerminalBlock } from "@/components/molecules/TerminalBlock/TerminalBlock";
 import { Header } from "@/components/organisms/Header/Header";
+import { CV_URL } from "@/data/social";
 import "./HeroSection.css";
 
 export function HeroSection() {
   return (
-    <section id="home" className="hero-section" aria-label="Introduction">
+    <section id="home" className="hero-section" aria-label="Presentación">
       <div className="hero-section__glow" />
       <Header />
 
@@ -16,7 +17,7 @@ export function HeroSection() {
         <div className="hero-section__text">
           <div className="hero-section__badge">
             <span className="hero-section__badge-dot" />
-            Ready to Build
+            Lista para construir
           </div>
 
           <div className="hero-section__name-block">
@@ -45,7 +46,7 @@ export function HeroSection() {
 
           <div className="hero-section__cta">
             <Button href="#projects">Ver proyectos ↓</Button>
-            <Button variant="ghost" href="/files/linda-loaiza-cv.pdf" download>
+            <Button variant="ghost" href={CV_URL} download>
               Descargar CV
             </Button>
           </div>

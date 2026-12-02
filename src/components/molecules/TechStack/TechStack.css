@@ -1,0 +1,39 @@
+.tech-stack__label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--color-border);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.tech-stack__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+
+.tech-stack__item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-muted);
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: var(--color-bg-secondary);
+  border: 0.5px solid var(--color-border);
+  transition: all 180ms;
+}
+
+.tech-stack__item:hover {
+  border-color: rgba(0, 255, 200, 0.2);
+  color: var(--color-text-primary);
+}
+
+.tech-stack__item svg {
+  width: 11px;
+  height: 11px;
+}

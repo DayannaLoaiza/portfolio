@@ -7,6 +7,8 @@ import { ProjectDrawer } from "@/components/molecules/ProjectDrawer/ProjectDrawe
 import { projects } from "@/data/projects";
 import "./ProjectsSection.css";
 
+const drawerId = (slug: string) => `project-drawer-${slug}`;
+
 export function ProjectsSection() {
   const [activeIdx, setActiveIdx] = useState(-1);
   const [drawerVisible, setDrawerVisible] = useState(false);
@@ -43,6 +45,7 @@ export function ProjectsSection() {
               year={p.year}
               isActive={activeIdx === i}
               isOpen={isOpen}
+              controlsId={drawerId(p.slug)}
               onClick={() => toggle(i)}
             />
           ))}
@@ -53,6 +56,7 @@ export function ProjectsSection() {
             <ProjectDrawer
               key={p.slug}
               project={p}
+              id={drawerId(p.slug)}
               index={i}
               visible={drawerVisible && activeIdx === i}
               inactive={activeIdx !== i}

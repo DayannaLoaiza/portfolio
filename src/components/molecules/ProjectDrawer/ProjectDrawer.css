@@ -96,6 +96,7 @@
   font-size: 12px;
   color: var(--color-text-muted);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-bottom: 5px;
@@ -116,99 +117,6 @@
   border: 0.5px solid rgba(123, 97, 255, 0.2);
 }
 
-/* ── Status ── */
-
-.project-drawer__status {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  padding: 3px 9px;
-  border-radius: 20px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 18px;
-  width: fit-content;
-}
-
-.project-drawer__status-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-}
-
-.project-drawer__status--production {
-  background: rgba(0, 255, 200, 0.08);
-  color: var(--color-accent);
-  border: 0.5px solid rgba(0, 255, 200, 0.2);
-}
-
-.project-drawer__status--production .project-drawer__status-dot {
-  background: var(--color-accent);
-  animation: status-pulse 2s infinite;
-}
-
-@keyframes status-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
-
-.project-drawer__status--archived {
-  background: rgba(139, 148, 158, 0.08);
-  color: var(--color-text-muted);
-  border: 0.5px solid rgba(139, 148, 158, 0.2);
-}
-
-.project-drawer__status--archived .project-drawer__status-dot {
-  background: var(--color-text-muted);
-}
-
-.project-drawer__status--open-source {
-  background: rgba(123, 97, 255, 0.08);
-  color: var(--color-purple);
-  border: 0.5px solid rgba(123, 97, 255, 0.2);
-}
-
-.project-drawer__status--open-source .project-drawer__status-dot {
-  background: var(--color-purple);
-}
-
-/* ── Metrics ── */
-
-.project-drawer__metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-  margin-bottom: 18px;
-}
-
-.project-drawer__metric {
-  background: var(--color-bg-secondary);
-  border: 0.5px solid var(--color-border);
-  border-radius: 7px;
-  padding: 10px 11px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  transition: border-color 200ms;
-}
-
-.project-drawer__metric:hover {
-  border-color: rgba(0, 255, 200, 0.18);
-}
-
-.project-drawer__metric-value {
-  font-family: var(--font-mono);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.project-drawer__metric-label {
-  font-family: var(--font-mono);
-  font-size: 8px;
-  color: var(--color-text-muted);
-}
-
 /* ── Description ── */
 
 .project-drawer__desc {
@@ -227,48 +135,6 @@
   height: 0.5px;
   background: var(--color-bg-tertiary);
   margin-bottom: 14px;
-}
-
-/* ── Tech stack ── */
-
-.project-drawer__tech-label {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  color: var(--color-border);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.project-drawer__techs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 18px;
-}
-
-.project-drawer__tech {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-text-muted);
-  padding: 4px 10px;
-  border-radius: 5px;
-  background: var(--color-bg-secondary);
-  border: 0.5px solid var(--color-border);
-  transition: all 180ms;
-}
-
-.project-drawer__tech:hover {
-  border-color: rgba(0, 255, 200, 0.2);
-  color: var(--color-text-primary);
-}
-
-.project-drawer__tech svg {
-  width: 11px;
-  height: 11px;
 }
 
 /* ── Private badge ── */
@@ -350,16 +216,6 @@
 
   .project-drawer__title {
     font-size: 18px;
-  }
-
-  /* Se mantienen las 3 columnas; con menos padding la celda pasa de 48 a ~63px
-     utiles y la etiqueta envuelve en vez de desbordar. */
-  .project-drawer__metric {
-    padding: 8px;
-  }
-
-  .project-drawer__metric-label {
-    overflow-wrap: anywhere;
   }
 
   .project-drawer__links {
