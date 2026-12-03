@@ -2,20 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { SocialIcon } from "@/components/atoms/SocialIcon/SocialIcon";
-import { socialLinks } from "@/data/social";
+import type { SocialLink } from "@/types/common";
+import type { Dictionary } from "@/types/i18n";
 import "./Sidebar.css";
 
-const SECTIONS = [
-  { id: "home", label: "Inicio" },
-  { id: "projects", label: "Proyectos" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experiencia" },
-  { id: "certs", label: "Certificaciones" },
-  { id: "contact", label: "Contacto" },
-];
-const SECTION_IDS = SECTIONS.map((s) => s.id);
+/** Ids de las secciones de la home, en orden; la etiqueta sale del diccionario. */
+const SECTION_IDS = ["home", "projects", "skills", "experience", "certs", "contact"] as const;
 
-export function Sidebar() {
+interface SidebarProps {
+  t: Dictionary["sidebar"];
+  socialLinks: SocialLink[];
+}
+
+export function Sidebar({ t, socialLinks }: SidebarProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -25,7 +24,7 @@ export function Sidebar() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const index = SECTION_IDS.indexOf(entry.target.id);
+            const index = (SECTION_IDS as readonly string[]).indexOf(entry.target.id);
             if (index !== -1) setActiveIndex(index);
           }
         });
@@ -41,15 +40,15 @@ export function Sidebar() {
   }, []);
 
   return (
-    <aside className="sidebar" aria-label="Navegación por secciones y redes">
+    <aside className="sidebar" aria-label={t.label}>
       <div className="sidebar__dot" />
-      <nav className="sidebar__dots" aria-label="Secciones">
-        {SECTIONS.map(({ id, label }, i) => (
+      <nav className="sidebar__dots" aria-label={t.sections}>
+        {SECTION_IDS.map((id, i) => (
           <a
             key={id}
             href={`#${id}`}
             className={`sidebar__sdot${i === activeIndex ? " sidebar__sdot--active" : ""}`}
-            aria-label={label}
+            aria-label={t.items[id]}
             aria-current={i === activeIndex ? "true" : undefined}
           />
         ))}

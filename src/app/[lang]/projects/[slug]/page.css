@@ -44,3 +44,9 @@
   margin: 0 auto;
   padding: 0 var(--space-4);
 }
+
+.project-page__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}

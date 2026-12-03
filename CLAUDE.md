@@ -15,10 +15,22 @@ npm run lint     # ESLint (flat config: core-web-vitals + typescript)
 
 Portfolio web de Linda Loaiza (Full Stack Developer & Tech Lead). Next.js 16 App Router con SSG, TypeScript strict, React 19. Dark theme estilo terminal/GitHub.
 
-Rutas:
-- `/` — home single-page (`src/app/page.tsx`).
-- `/proyectos/[slug]` — caso de estudio por proyecto (`src/app/proyectos/[slug]/page.tsx`), pre-renderizado con `generateStaticParams` y `dynamicParams = false`.
-- `/proyectos` redirige a `/#projects` (`next.config.ts`).
+Sitio bilingüe (español por defecto, inglés). Rutas públicas:
+- `/` y `/en` — home single-page (`src/app/[lang]/page.tsx`).
+- `/proyectos/[slug]` y `/en/projects/[slug]` — caso de estudio (`src/app/[lang]/projects/[slug]/page.tsx`), con slug traducido por idioma, `generateStaticParams` y `dynamicParams = false`.
+- `/proyectos` → `/#projects` y `/en/projects` → `/en#projects` (307).
+- `src/app/global-not-found.tsx` — 404 bilingüe para URLs sin ruta (`experimental.globalNotFound`).
+
+### i18n
+
+- **Estructura**: un solo árbol `app/[lang]` (root layout con `<html lang>`). El idioma por defecto (`es`) va **sin prefijo** para conservar las URLs indexadas: `next.config.ts` hace rewrite `/` → `/es` y `/proyectos/:slug` → `/es/projects/:slug`, y redirige 308 `/es/...` a la URL sin prefijo para evitar duplicados. Todo sale de `src/i18n/routing.ts`; verificado con `next start` (sin bucles).
+- **`src/i18n/`**: `config.ts` (`LOCALES`, `DEFAULT_LOCALE`, `X_DEFAULT_LOCALE = "en"`, `LOCALE_META`; sin imports porque lo carga `next.config.ts`), `routing.ts` (`homePath`, `projectPath`, `getAlternates`, `getLanguageLinks`, reglas de rewrites/redirects), `localize.ts` (`localize`, `formatMessage` con `{variables}`), `dictionaries/{es,en}.ts` (textos de interfaz tipados con `Dictionary`) y `get-dictionary.ts` (solo servidor).
+- **Datos**: los textos de `src/data/` llevan `{ es, en }` lado a lado (`Localized<T>`); un `string` simple es igual en todos los idiomas (`Text`). Los resolvers de `src/lib/projects.ts` y `src/lib/content.ts` devuelven los tipos de vista ya resueltos a un idioma. `id` de un proyecto es la clave estable entre idiomas; `slug` es por idioma.
+- **Componentes**: ningún componente importa diccionarios; la página resuelve textos y datos y los pasa por props. Los Client Components reciben strings ya interpolados (así el bundle no lleva los dos idiomas). El selector `LanguageSwitcher` enlaza la misma página en el otro idioma con `<a hrefLang lang>` (no `<Link>`, para recargar `<html lang>`).
+- **SEO**: cada página declara `alternates: getAlternates(...)` (canonical propio + hreflang `es`/`en`/`x-default`); `baseOpenGraph(locale)` da `og:locale` y `og:locale:alternate`; el sitemap lista cada URL con todas sus alternativas. Sin redirección automática por idioma (pauta de Google).
+- **CV**: `CV_URLS` por idioma en `src/data/social.ts`. Si el PDF en inglés (`/files/Linda-Loaiza-CV-EN.pdf`) no existe, `src/lib/cv.ts` enlaza el español con "Download CV (Spanish)".
+- **Agregar un idioma**: sumarlo a `LOCALES`/`LOCALE_META`, crear su diccionario y completar los `Localized` que `tsc` marque.
+- **Traducción al inglés**: inglés de EE. UU., voz activa, coma serial, `80%` sin espacio; traducción fiel (sin agregar cifras ni cambiar alcance). Títulos SEO ≤ 60 caracteres y summaries ≤ 160. Glosario: presupuesto de obra → construction budget; medición de cantidades → quantity takeoff; APU → unit price analysis; incidencias → issues; especialidades → disciplines; planos → drawings; fichas técnicas → data sheets; memorias de cálculo → calculation reports; conciliación → reconciliation; corrida → run; lote → batch; bitácora de rechazos → rejection log; modelo de homologación → standardization model; ambiente → environment; identidad administrada → managed identity; Diplomado → Diploma program; roles Contratista/Entidades/Obras → Contractor/Entities/Job Sites.
 
 ### Principios de Desarrollo
 
@@ -32,32 +44,33 @@ Rutas:
 Componentes en `src/components/` con archivos `.css` BEM co-ubicados:
 
 - **atoms/** — Badge, Button, Tag, SocialIcon, SectionTitle, StatusPill, JsonLd
-- **molecules/** — ProjectRow, ProjectDrawer, ProjectMetrics, TechStack, Breadcrumb, ProjectNav, TerminalBlock, ExperienceEntry, CertCard, FeaturedCertCard, LogoChip, ConstellationStrip, TechMarquee, NavLinks, PhotoHex
-- **organisms/** — HeroSection, ProjectsSection, SkillsSection, ExperienceSection, CertsSection, ContactSection, ProjectCaseStudy, Header, Sidebar, Footer
+- **molecules/** — ProjectRow, ProjectDrawer, ProjectMetrics, TechStack, Breadcrumb, ProjectNav, TerminalBlock, ExperienceEntry, CertCard, FeaturedCertCard, LogoChip, ConstellationStrip, TechMarquee, NavLinks, PhotoHex, LanguageSwitcher
+- **organisms/** — HeroSection, ProjectsSection, SkillsSection, ExperienceSection, CertsSection, ContactSection, ProjectCaseStudy, Header, Sidebar, Footer, NotFoundView
 
-`src/app/page.tsx` compone todos los organisms en el portfolio single-page.
+`src/app/[lang]/page.tsx` compone todos los organisms en el portfolio single-page.
 
 ### CSS — BEM + Design Tokens
 
 - **Nomenclatura BEM**: `.block__element--modifier`, estados con `.block.is-state`
 - **Design tokens** centralizados en `src/styles/tokens.css` (colores, tipografia, spacing, shadows)
-- **Orden de imports** en `layout.tsx`: reset → tokens → global → utilities → animations
+- **Orden de imports** en `[lang]/layout.tsx` y `global-not-found.tsx`: reset → tokens → global → utilities → animations
 - **Palette**: bg `#0D1117`, card `#161B22`, border `#30363D`, text `#E6EDF3`, accent `#00FFC8`, purple `#7B61FF`
-- **Fuentes**: JetBrains Mono (mono) + Inter (sans) via `next/font` (self-hosted, zero CLS)
+- **Fuentes**: JetBrains Mono (mono) + Inter (sans) via `next/font` (self-hosted, zero CLS), declaradas una vez en `src/styles/fonts.ts`
 - **Animaciones**: CSS keyframes + IntersectionObserver, respeta `prefers-reduced-motion`
 
 ### Data Layer
 
-Datos estaticos tipados en `src/data/` — projects, skills, experience, certifications, social. Para modificar contenido, editar directamente estos archivos.
+Datos estaticos tipados en `src/data/` — projects, skills, experience, certifications, social. Para modificar contenido, editar directamente estos archivos (siempre las dos versiones, `es` y `en`).
 
 - Cada proyecto lleva `seoTitle`, `summary` (meta description) y `caseStudy` (reto, solucion, rol, arquitectura, resultados y, opcional, `infrastructure`: la seccion "Infraestructura cloud y buenas prácticas", con servicios y practicas genericas, sin nombres de recursos del cliente). Un proyecto nuevo genera su pagina y su entrada en el sitemap automaticamente.
-- `src/lib/site.ts` centraliza `SITE_URL`, nombre, `baseOpenGraph`/`baseTwitter` y `SITE_UPDATED_AT` (actualizarla al editar contenido: alimenta `dateModified` y el sitemap).
-- `src/lib/projects.ts` — `getProjectBySlug`, `getAdjacentProjects`, `getProjectPath`, `stripHtml`.
-- `CV_URL` y `CONTACT_EMAIL` viven en `src/data/social.ts`.
+- `src/lib/site.ts` centraliza `SITE_URL`, nombre, `HOME_TITLE`, `baseOpenGraph(locale)`/`baseTwitter` y `SITE_UPDATED_AT` (actualizarla al editar contenido: alimenta `dateModified` y el sitemap).
+- `src/lib/projects.ts` — `getProjects`, `getProjectBySlug`, `getProjectById`, `getProjectPathResolver`, `getAdjacentProjects`, `toProjectSummary`, `stripHtml` (todas por idioma).
+- `src/lib/content.ts` — experiencia (periodo con los meses del diccionario), certificaciones, terminal, nav y textos del 404.
+- `CV_URLS` y `CONTACT_EMAIL` viven en `src/data/social.ts`.
 
 ### Types
 
-Interfaces en `src/types/` — Project, ProjectCaseStudy, ProjectInfrastructureItem, ProjectLink, ProjectMetric, ProjectStatus, Skill, SkillCategory, Experience, ExperienceBadge, ExperienceProjectLink, Certification, FeaturedCertification, SocialLink, TerminalLine.
+Interfaces en `src/types/` — Project, ProjectSummary, ProjectCaseStudy, ProjectInfrastructureItem, ProjectLink, ProjectMetric, ProjectStatus, Skill, SkillCategory, Experience, ExperienceEntryData, ExperienceBadge, ExperienceProjectLink, Certification, FeaturedCertification, SocialLink, TerminalLine, NavLink, NotFoundMessage. Fuentes localizadas: `*Source` (ProjectSource, ExperienceSource, CertificationSource…). i18n: `Locale`, `Localized<T>`, `Text`, `Dictionary` (`src/types/i18n.ts`).
 
 ### Client vs Server Components
 
@@ -73,12 +86,12 @@ Todo lo demas es Server Component (zero JS al cliente).
 
 ### SEO
 
-- Metadata global en `layout.tsx`; **cada pagina declara su `alternates.canonical`, `openGraph` y `twitter`**. Next fusiona la metadata de forma superficial: si el layout tuviera canonical, todas las subpaginas lo heredarian; si una pagina define `openGraph`, pierde las imagenes del layout (por eso se hace spread de `baseOpenGraph`).
-- JSON-LD con tipos de `schema-dts` en `src/lib/structured-data.ts`, renderizado con el atomo `JsonLd` (escapa `<`). Layout: Person + WebSite (`@id`). Los empleos anteriores van en `Person.alumniOf` como `OrganizationRole`; las `responsibilities` de `experience.ts` solo viven ahí (no se muestran ni se pasan a `ExperienceEntry`). Home: ProfilePage + ItemList. Proyecto: CreativeWork + BreadcrumbList.
-- Sitemap y robots.txt generados en `src/app/sitemap.ts` y `src/app/robots.ts` desde los datos.
+- Metadata por idioma en `[lang]/layout.tsx`; **cada pagina declara sus `alternates` (canonical + hreflang), `openGraph` y `twitter`**. Next fusiona la metadata de forma superficial: si el layout tuviera canonical, todas las subpaginas lo heredarian; si una pagina define `openGraph`, pierde las imagenes del layout (por eso se hace spread de `baseOpenGraph`).
+- JSON-LD con tipos de `schema-dts` en `src/lib/structured-data.ts`, renderizado con el atomo `JsonLd` (escapa `<`). Layout: Person + WebSite (`@id` unico para todos los idiomas, textos localizados). Los empleos anteriores van en `Person.alumniOf` como `OrganizationRole`; las `responsibilities` de `experience.ts` solo viven ahí (no se muestran ni se pasan a `ExperienceEntry`). Home: ProfilePage + ItemList (`@id` por idioma). Proyecto: CreativeWork (con `workTranslation`/`translationOfWork`) + BreadcrumbList.
+- Sitemap (con `alternates.languages` por URL) y robots.txt generados en `src/app/sitemap.ts` y `src/app/robots.ts` desde los datos.
 - HTML semantico: `<section aria-labelledby>`, `<article>`, `<time datetime>`, skip-to-content link.
 - Heading hierarchy: un solo `<h1>` por pagina, `<h2>` por seccion, `<h3>` en cards.
-- Todo el contenido visible y los aria-labels en espanol (`lang="es"`).
+- Todo el contenido visible y los aria-labels localizados (`<html lang>` del idioma); ningun texto de interfaz escrito directamente en los componentes.
 
 ### Path Alias
 
@@ -86,7 +99,8 @@ Todo lo demas es Server Component (zero JS al cliente).
 
 ## Verificacion
 
-- `npm run build` debe completar sin errores
+- `npm run build` debe completar sin errores (lista `/es`, `/en` y 7 casos de estudio por idioma)
+- Con `npm run start`: `/es` → 308 `/`, `/es/projects/x` → 308 `/proyectos/x`, URLs desconocidas → 404 bilingüe
 - `view-source:` debe mostrar todo el contenido pre-renderizado (no depender de JS)
 - Responsive: 320px, 768px, 1024px, 1440px
 - `prefers-reduced-motion` debe desactivar animaciones

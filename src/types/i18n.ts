@@ -1,0 +1,129 @@
+import type { Locale } from "@/i18n/config";
+
+export type { Locale };
+
+/** Un valor por idioma: `tsc` falla si falta alguno. */
+export type Localized<T> = Record<Locale, T>;
+
+/**
+ * Texto que puede ser igual en todos los idiomas (nombres propios, cifras,
+ * tecnologias) o traducido. La prosa usa siempre `Localized<string>`.
+ */
+export type Text = string | Localized<string>;
+
+/** Segmento de un texto con partes resaltadas (sin HTML en el diccionario). */
+export interface RichSegment {
+  text: string;
+  highlight?: boolean;
+}
+
+/**
+ * Textos de interfaz. Valores serializables (pueden viajar a Client
+ * Components); las variables van como `{nombre}` y se resuelven con
+ * `formatMessage`.
+ */
+export interface Dictionary {
+  meta: {
+    /** Description global del layout (~155 caracteres). */
+    siteDescription: string;
+    /** Description de la home (~155 caracteres). */
+    homeDescription: string;
+    /** `Person.description` del JSON-LD. */
+    personDescription: string;
+    /** `Person.worksFor.description`. */
+    employerDescription: string;
+    /** `{name}`: nombre completo. */
+    projectListName: string;
+    credentialDiploma: string;
+    credentialCertificate: string;
+  };
+  common: {
+    skipToContent: string;
+    downloadCv: string;
+    /** Boton de CV cuando el PDF de este idioma aun no existe. */
+    downloadCvFallback: string;
+    privateCode: string;
+    home: string;
+    languageSwitcher: string;
+  };
+  nav: {
+    label: string;
+  };
+  sidebar: {
+    label: string;
+    sections: string;
+    items: {
+      home: string;
+      projects: string;
+      skills: string;
+      experience: string;
+      certs: string;
+      contact: string;
+    };
+  };
+  hero: {
+    label: string;
+    badge: string;
+    taglineTop: string;
+    taglineBottom: RichSegment[];
+    viewProjects: string;
+  };
+  photo: {
+    alt: string;
+    status: string;
+  };
+  projects: {
+    title: string;
+    viewDetail: string;
+    viewCaseStudy: string;
+    /** `{title}`: titulo del proyecto. */
+    closeDetail: string;
+  };
+  skills: {
+    title: string;
+    /** `{count}`: numero de tecnologias. */
+    technologiesCount: string;
+  };
+  experience: {
+    title: string;
+    caseStudies: string;
+    present: string;
+    /** Abreviaturas de enero a diciembre. */
+    months: [string, string, string, string, string, string, string, string, string, string, string, string];
+  };
+  certs: {
+    title: string;
+    availableOnRequest: string;
+    diplomaTag: string;
+  };
+  contact: {
+    title: string;
+    headline: string;
+    text: string;
+  };
+  footer: {
+    builtBy: string;
+  };
+  caseStudy: {
+    allProjects: string;
+    breadcrumb: string;
+    challenge: string;
+    solution: string;
+    /** `{role}` y `{company}`. */
+    role: string;
+    architecture: string;
+    technologiesUsed: string;
+    infrastructure: string;
+    results: string;
+    ctaTitle: string;
+    ctaText: string;
+    ctaContact: string;
+    otherProjects: string;
+    previous: string;
+    next: string;
+  };
+  notFound: {
+    title: string;
+    back: string;
+  };
+}

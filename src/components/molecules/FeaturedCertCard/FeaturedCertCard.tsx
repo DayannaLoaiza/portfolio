@@ -3,9 +3,11 @@ import "./FeaturedCertCard.css";
 
 interface FeaturedCertCardProps {
   cert: FeaturedCertification;
+  /** Etiqueta de cada diploma ("Diplomado"). */
+  diplomaTag: string;
 }
 
-export function FeaturedCertCard({ cert }: FeaturedCertCardProps) {
+export function FeaturedCertCard({ cert, diplomaTag }: FeaturedCertCardProps) {
   return (
     <div className="featured-cert">
       <div className="featured-cert__bg">
@@ -41,7 +43,7 @@ export function FeaturedCertCard({ cert }: FeaturedCertCardProps) {
             <div key={diploma.name} className="featured-cert__diploma">
               <span className="featured-cert__diploma-bullet" />
               <span className="featured-cert__diploma-name">{diploma.name}</span>
-              <span className="featured-cert__diploma-tag">Diplomado</span>
+              <span className="featured-cert__diploma-tag">{diplomaTag}</span>
             </div>
           ))}
         </div>

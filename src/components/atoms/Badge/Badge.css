@@ -47,8 +47,15 @@
   border: 0.5px solid rgba(139, 148, 158, 0.2);
 }
 
-.badge--frontend {
+.badge--frontend,
+.badge--data {
   background-color: var(--color-amber-dim);
   color: var(--color-amber);
   border: 0.5px solid rgba(255, 189, 46, 0.3);
+}
+
+.badge--contract {
+  background-color: rgba(139, 148, 158, 0.1);
+  color: var(--color-text-secondary);
+  border: 0.5px solid var(--color-accent-border);
 }

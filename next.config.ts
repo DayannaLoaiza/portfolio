@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+// Ruta relativa: el alias `@/` no se resuelve al cargar la configuracion.
+import { getI18nRedirects, getI18nRewrites } from "./src/i18n/routing";
 
 const nextConfig: NextConfig = {
   images: {
@@ -6,12 +8,19 @@ const nextConfig: NextConfig = {
   },
   compress: true,
   poweredByHeader: false,
-  // No hay pagina indice de proyectos: quien recorte la URL de un caso de
-  // estudio vuelve a la seccion de la home en vez de ver un 404.
+  experimental: {
+    // Con el root layout bajo `app/[lang]`, las URLs sin ruta necesitan
+    // `app/global-not-found.tsx` para mostrar el 404 propio.
+    globalNotFound: true,
+  },
+  // Redirects: indices de proyectos sin pagina propia (→ seccion de la home)
+  // y la version con prefijo del idioma por defecto (`/es/...` → `/...`).
   async redirects() {
-    return [
-      { source: "/proyectos", destination: "/#projects", permanent: false },
-    ];
+    return getI18nRedirects();
+  },
+  // El idioma por defecto se sirve sin prefijo: `/` → `/es` internamente.
+  async rewrites() {
+    return { beforeFiles: getI18nRewrites(), afterFiles: [], fallback: [] };
   },
 };
 

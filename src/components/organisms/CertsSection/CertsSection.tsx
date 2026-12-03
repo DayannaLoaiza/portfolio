@@ -1,21 +1,28 @@
 import { SectionTitle } from "@/components/atoms/SectionTitle/SectionTitle";
 import { FeaturedCertCard } from "@/components/molecules/FeaturedCertCard/FeaturedCertCard";
 import { CertCard } from "@/components/molecules/CertCard/CertCard";
-import { featuredCert, listCerts } from "@/data/certifications";
+import type { Certification, FeaturedCertification } from "@/types/common";
+import type { Dictionary } from "@/types/i18n";
 import "./CertsSection.css";
 
-export function CertsSection() {
+interface CertsSectionProps {
+  t: Dictionary["certs"];
+  featured: FeaturedCertification;
+  certs: Certification[];
+}
+
+export function CertsSection({ t, featured, certs }: CertsSectionProps) {
   return (
     <section id="certs" className="certs-section" aria-labelledby="certs-title">
-      <SectionTitle id="certs-title" title="Certificaciones" />
+      <SectionTitle id="certs-title" title={t.title} />
 
       <div className="certs-section__layout">
         <div className="certs-section__featured">
-          <FeaturedCertCard cert={featuredCert} />
+          <FeaturedCertCard cert={featured} diplomaTag={t.diplomaTag} />
         </div>
 
         <div className="certs-section__list">
-          {listCerts.map((cert) => (
+          {certs.map((cert) => (
             <CertCard key={cert.name} cert={cert} />
           ))}
         </div>
@@ -23,9 +30,7 @@ export function CertsSection() {
 
       <div className="certs-section__hint">
         <div className="certs-section__hint-line" />
-        <span className="certs-section__hint-text">
-          {"// todas las certificaciones disponibles a solicitud"}
-        </span>
+        <span className="certs-section__hint-text">{t.availableOnRequest}</span>
         <div className="certs-section__hint-line" />
       </div>
     </section>

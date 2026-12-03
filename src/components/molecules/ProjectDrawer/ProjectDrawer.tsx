@@ -1,13 +1,20 @@
 import Link from "next/link";
-import { Project } from "@/types/project";
+import type { ProjectSummary } from "@/types/project";
 import { StatusPill } from "@/components/atoms/StatusPill/StatusPill";
 import { ProjectMetrics } from "@/components/molecules/ProjectMetrics/ProjectMetrics";
 import { TechStack } from "@/components/molecules/TechStack/TechStack";
-import { getProjectPath } from "@/lib/projects";
 import "./ProjectDrawer.css";
 
+export interface ProjectDrawerLabels {
+  /** Nombre accesible del boton de cierre, ya con el titulo del proyecto. */
+  close: string;
+  viewCaseStudy: string;
+  privateCode: string;
+}
+
 interface ProjectDrawerProps {
-  project: Project;
+  project: ProjectSummary;
+  labels: ProjectDrawerLabels;
   /** Id del contenedor; la fila lo referencia con `aria-controls`. */
   id: string;
   visible: boolean;
@@ -19,7 +26,7 @@ interface ProjectDrawerProps {
   onClose: () => void;
 }
 
-export function ProjectDrawer({ project, id, visible, index, inactive, onClose }: ProjectDrawerProps) {
+export function ProjectDrawer({ project, labels, id, visible, index, inactive, onClose }: ProjectDrawerProps) {
   const className = [
     "project-drawer__inner",
     visible ? "project-drawer__inner--visible" : "",
@@ -34,7 +41,7 @@ export function ProjectDrawer({ project, id, visible, index, inactive, onClose }
           type="button"
           className="project-drawer__close"
           onClick={(e) => { e.stopPropagation(); onClose(); }}
-          aria-label={`Cerrar detalle de ${project.title}`}
+          aria-label={labels.close}
         >
           ✕
         </button>
@@ -70,17 +77,17 @@ export function ProjectDrawer({ project, id, visible, index, inactive, onClose }
         {/* Enlace real (no JS) al caso de estudio: enlazado interno para los
             buscadores y URL compartible para reclutadores. */}
         <Link
-          href={getProjectPath(project.slug)}
+          href={project.href}
           className="project-drawer__link project-drawer__link--primary"
         >
-          Ver caso de estudio →
+          {labels.viewCaseStudy}
         </Link>
         {project.private && (
           <span className="project-drawer__private">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z" fill="currentColor"/>
             </svg>
-            Código privado
+            {labels.privateCode}
           </span>
         )}
         {project.links.map((link) => (

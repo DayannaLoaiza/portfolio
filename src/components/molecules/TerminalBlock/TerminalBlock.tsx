@@ -1,7 +1,6 @@
 "use client";
 
 import { useTypewriter } from "@/hooks/useTypewriter";
-import { terminalLines } from "@/data/social";
 import type { TerminalLine } from "@/types/common";
 import "./TerminalBlock.css";
 
@@ -13,15 +12,22 @@ function Output({ highlight, text }: Pick<TerminalLine, "highlight" | "text">) {
   );
 }
 
-/** Resumen en texto plano: va en el HTML pre-renderizado, sin esperar al JS. */
-const summary = terminalLines
-  .filter((line) => line.type === "out")
-  .map((line) => [line.highlight, line.text].filter(Boolean).join(" "))
-  .join(" · ");
+interface TerminalBlockProps {
+  lines: TerminalLine[];
+}
 
-export function TerminalBlock() {
+/** Resumen en texto plano: va en el HTML pre-renderizado, sin esperar al JS. */
+function getSummary(lines: TerminalLine[]): string {
+  return lines
+    .filter((line) => line.type === "out")
+    .map((line) => [line.highlight, line.text].filter(Boolean).join(" "))
+    .join(" · ");
+}
+
+export function TerminalBlock({ lines }: TerminalBlockProps) {
+  const summary = getSummary(lines);
   const { visibleLines, isComplete } = useTypewriter({
-    lines: terminalLines,
+    lines,
     typingSpeed: 58,
     lineDelay: 200,
     startDelay: 800,
@@ -41,7 +47,7 @@ export function TerminalBlock() {
         </div>
         <div className="terminal__body">
           <noscript>
-            {terminalLines.map((line, i) => (
+            {lines.map((line, i) => (
               <div key={i} className="terminal__line terminal__line--visible">
                 {line.type === "cmd" ? (
                   <>

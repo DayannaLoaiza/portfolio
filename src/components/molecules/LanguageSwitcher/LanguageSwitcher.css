@@ -1,0 +1,31 @@
+.language-switcher {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.language-switcher__item {
+  display: flex;
+  align-items: center;
+}
+
+.language-switcher__sep {
+  margin: 0 var(--space-2);
+  color: var(--color-border);
+}
+
+.language-switcher__link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a.language-switcher__link:hover,
+a.language-switcher__link:focus-visible {
+  color: var(--color-accent);
+}
+
+.language-switcher__link--active {
+  color: var(--color-accent);
+}

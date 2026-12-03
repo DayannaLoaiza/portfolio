@@ -10,6 +10,8 @@ interface ProjectRowProps {
   isOpen: boolean;
   /** Id del drawer que esta fila expande. */
   controlsId: string;
+  /** Pista visible para abrir el detalle ("ver detalle ↗"). */
+  hint: string;
   onClick: () => void;
 }
 
@@ -21,6 +23,7 @@ export function ProjectRow({
   isActive,
   isOpen,
   controlsId,
+  hint,
   onClick,
 }: ProjectRowProps) {
   const cls = [
@@ -63,7 +66,7 @@ export function ProjectRow({
             <span className="project-row__year">{year}</span>
             {!isOpen && (
               <span className="project-row__hint" aria-hidden="true">
-                ver detalle ↗
+                {hint}
               </span>
             )}
           </span>

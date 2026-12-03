@@ -8,12 +8,13 @@ export interface BreadcrumbItem {
 }
 
 interface BreadcrumbProps {
+  label: string;
   items: BreadcrumbItem[];
 }
 
-export function Breadcrumb({ items }: BreadcrumbProps) {
+export function Breadcrumb({ label, items }: BreadcrumbProps) {
   return (
-    <nav className="breadcrumb" aria-label="Ruta de navegación">
+    <nav className="breadcrumb" aria-label={label}>
       <ol className="breadcrumb__list">
         {items.map((item) => (
           <li key={item.label} className="breadcrumb__item">

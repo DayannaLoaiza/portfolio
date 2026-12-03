@@ -1,7 +1,12 @@
 import Image from "next/image";
 import "./PhotoHex.css";
 
-export function PhotoHex() {
+interface PhotoHexProps {
+  alt: string;
+  status: string;
+}
+
+export function PhotoHex({ alt, status }: PhotoHexProps) {
   return (
     <div className="photo-hex">
       <div className="photo-hex__wrap">
@@ -33,7 +38,7 @@ export function PhotoHex() {
           <div className="photo-hex__photo">
             <Image
               src="/og-image.webp"
-              alt="Linda Dayanna Loaiza, Software Engineer y Full Stack Developer"
+              alt={alt}
               width={176}
               height={194}
               className="photo-hex__img"
@@ -52,7 +57,7 @@ export function PhotoHex() {
         <span className="photo-hex__role">Software Engineer</span>
         <div className="photo-hex__status">
           <span className="photo-hex__status-dot" />
-          <span className="photo-hex__status-text">conectemos</span>
+          <span className="photo-hex__status-text">{status}</span>
         </div>
       </div>
     </div>

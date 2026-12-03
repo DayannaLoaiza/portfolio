@@ -8,40 +8,59 @@ import type {
   ProfilePage,
   WebSite,
 } from "schema-dts";
-import { projects } from "@/data/projects";
-import { featuredCert, listCerts } from "@/data/certifications";
-import { socialLinks } from "@/data/social";
-import { experiences } from "@/data/experience";
+import { CONTACT_EMAIL, socialLinks } from "@/data/social";
+import { DEFAULT_LOCALE, LOCALES, LOCALE_META, type Locale } from "@/i18n/config";
+import { formatMessage } from "@/i18n/localize";
+import { homePath } from "@/i18n/routing";
+import { getExperiences, getFeaturedCert, getListCerts } from "@/lib/content";
+import { getProjectPathResolver, getProjects, stripHtml } from "@/lib/projects";
 import { techNames } from "@/lib/tech-names";
-import { getProjectPath, stripHtml } from "@/lib/projects";
 import {
   FULL_NAME,
   OG_IMAGE,
   SHORT_NAME,
   SITE_CREATED_AT,
-  SITE_LANG,
   SITE_NAME,
   SITE_UPDATED_AT,
   absoluteUrl,
 } from "@/lib/site";
+import type { Dictionary } from "@/types/i18n";
 import type { Project } from "@/types/project";
 
 /*
  * Las entidades se identifican con `@id` para que los bloques de cada pagina
  * (layout + pagina) se refieran a la misma persona y al mismo sitio en vez de
- * declarar entidades sueltas.
+ * declarar entidades sueltas. Person y WebSite son unicos para todos los
+ * idiomas; las paginas (ProfilePage, ItemList, CreativeWork) tienen un `@id`
+ * por idioma porque cada version vive en su propia URL.
  */
 const PERSON_ID = absoluteUrl("/#person");
 const WEBSITE_ID = absoluteUrl("/#website");
-const PROJECTS_LIST_ID = absoluteUrl("/#projects");
 
 const personRef = { "@id": PERSON_ID };
+
+function inLanguage(locale: Locale): string {
+  return LOCALE_META[locale].htmlLang;
+}
+
+function homeUrl(locale: Locale): string {
+  return absoluteUrl(homePath(locale));
+}
+
+function projectsListId(locale: Locale): string {
+  return `${homeUrl(locale)}#projects`;
+}
+
+function projectWorkId(id: string, locale: Locale): string {
+  return `${absoluteUrl(getProjectPathResolver(id)(locale))}#work`;
+}
 
 function projectKeywords(project: Project): string {
   return project.techKeys.map((k) => techNames[k] ?? k).join(", ");
 }
 
-function getCredentials(): EducationalOccupationalCredential[] {
+function getCredentials(locale: Locale, t: Dictionary["meta"]): EducationalOccupationalCredential[] {
+  const featuredCert = getFeaturedCert(locale);
   // `issuer` del destacado incluye el año ("MinTic · UdeA · 2022"): se descarta.
   const featuredIssuer = featuredCert.issuer
     .split(" · ")
@@ -52,14 +71,14 @@ function getCredentials(): EducationalOccupationalCredential[] {
     ...featuredCert.diplomas.map((d) => ({
       "@type": "EducationalOccupationalCredential" as const,
       name: d.name,
-      credentialCategory: "Diplomado",
+      credentialCategory: t.credentialDiploma,
       recognizedBy: { "@type": "Organization" as const, name: featuredIssuer },
       dateCreated: featuredCert.year,
     })),
-    ...listCerts.map((c) => ({
+    ...getListCerts(locale).map((c) => ({
       "@type": "EducationalOccupationalCredential" as const,
       name: c.name,
-      credentialCategory: "Certificación",
+      credentialCategory: t.credentialCertificate,
       recognizedBy: { "@type": "Organization" as const, name: c.issuer },
       dateCreated: c.year,
     })),
@@ -70,8 +89,8 @@ function getCredentials(): EducationalOccupationalCredential[] {
  * Empleos anteriores como `OrganizationRole` (patron Role de schema.org):
  * cargo, fechas y funciones del CV sin mostrarlos en la interfaz.
  */
-function getPastRoles() {
-  return experiences
+function getPastRoles(locale: Locale, dict: Dictionary) {
+  return getExperiences(locale, dict.experience)
     .filter((exp) => !exp.current)
     .map((exp) => ({
       "@type": "OrganizationRole" as const,
@@ -89,7 +108,7 @@ function getPastRoles() {
     }));
 }
 
-function getPerson(): Person {
+function getPerson(locale: Locale, dict: Dictionary): Person {
   return {
     "@type": "Person",
     "@id": PERSON_ID,
@@ -98,8 +117,7 @@ function getPerson(): Person {
     alternateName: SHORT_NAME,
     // Como array los tres roles se resuelven por separado.
     jobTitle: ["Software Engineer", "Full Stack Developer", "Tech Lead"],
-    description:
-      "Software Engineer y Full Stack Developer. Construyo plataformas web para el sector construcción (BIM y Autodesk Platform Services), logística de última milla y banca.",
+    description: dict.meta.personDescription,
     url: absoluteUrl(),
     image: absoluteUrl(OG_IMAGE.url),
     sameAs: socialLinks
@@ -109,9 +127,9 @@ function getPerson(): Person {
     worksFor: {
       "@type": "Organization",
       name: "Amarilo S.A.S",
-      description: "Constructora · sector construcción e infraestructura",
+      description: dict.meta.employerDescription,
     },
-    alumniOf: getPastRoles(),
+    alumniOf: getPastRoles(locale, dict),
     address: {
       "@type": "PostalAddress",
       addressLocality: "Bogotá",
@@ -126,14 +144,16 @@ function getPerson(): Person {
       "PostgreSQL",
       "Docker",
       "Azure",
+      "Azure Databricks",
+      "ETL",
       "DevOps",
       "BIM",
       "Autodesk Platform Services",
       "Forge Viewer",
       "AEC",
     ],
-    hasCredential: getCredentials(),
-    email: "lindadayannaloaiza@gmail.com",
+    hasCredential: getCredentials(locale, dict.meta),
+    email: CONTACT_EMAIL,
   };
 }
 
@@ -143,27 +163,32 @@ function getWebSite(): WebSite {
     "@id": WEBSITE_ID,
     name: SITE_NAME,
     url: absoluteUrl(),
-    inLanguage: SITE_LANG,
+    inLanguage: LOCALES.map(inLanguage),
     publisher: personRef,
   };
 }
 
-/** Entidades globales: se inyectan en el layout para todas las paginas. */
-export function getSiteGraph(): Graph {
-  return { "@context": "https://schema.org", "@graph": [getPerson(), getWebSite()] };
+/** Entidades globales: se inyectan en el layout de cada idioma. */
+export function getSiteGraph(locale: Locale, dict: Dictionary): Graph {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [getPerson(locale, dict), getWebSite()],
+  };
 }
 
 /**
  * Home. Google admite `ProfilePage` en paginas cuyo foco principal es una
  * persona afiliada al sitio: todo el portfolio trata de ella.
  */
-export function getHomeGraph(): Graph {
+export function getHomeGraph(locale: Locale, dict: Dictionary): Graph {
+  const url = homeUrl(locale);
+
   const profilePage: ProfilePage = {
     "@type": "ProfilePage",
-    "@id": absoluteUrl("/#profilepage"),
-    url: absoluteUrl(),
+    "@id": `${url}#profilepage`,
+    url,
     name: SITE_NAME,
-    inLanguage: SITE_LANG,
+    inLanguage: inLanguage(locale),
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: personRef,
     dateCreated: SITE_CREATED_AT,
@@ -172,12 +197,12 @@ export function getHomeGraph(): Graph {
 
   const projectList: ItemList = {
     "@type": "ItemList",
-    "@id": PROJECTS_LIST_ID,
-    name: `Proyectos de ${FULL_NAME}`,
-    itemListElement: projects.map((project, index) => ({
+    "@id": projectsListId(locale),
+    name: formatMessage(dict.meta.projectListName, { name: FULL_NAME }),
+    itemListElement: getProjects(locale).map((project, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: absoluteUrl(getProjectPath(project.slug)),
+      url: absoluteUrl(project.href),
       name: `${project.title} — ${project.subtitle}`,
     })),
   };
@@ -185,9 +210,12 @@ export function getHomeGraph(): Graph {
   return { "@context": "https://schema.org", "@graph": [profilePage, projectList] };
 }
 
-/** Pagina /proyectos/[slug]: el caso de estudio y su ruta de navegacion. */
-export function getProjectGraph(project: Project): Graph {
-  const url = absoluteUrl(getProjectPath(project.slug));
+/** Caso de estudio: la obra, sus traducciones y su ruta de navegacion. */
+export function getProjectGraph(project: Project, locale: Locale, dict: Dictionary): Graph {
+  const url = absoluteUrl(project.href);
+  const translations = LOCALES.filter((l) => l !== locale).map((l) => ({
+    "@id": projectWorkId(project.id, l),
+  }));
 
   const work: CreativeWork = {
     "@type": "CreativeWork",
@@ -202,17 +230,21 @@ export function getProjectGraph(project: Project): Graph {
     // `year` admite rangos ("2024 - 2025"), que no son fechas validas para
     // `dateCreated`; `temporalCoverage` si acepta texto.
     temporalCoverage: project.year,
-    inLanguage: SITE_LANG,
+    inLanguage: inLanguage(locale),
     image: absoluteUrl(OG_IMAGE.url),
     creator: personRef,
     sourceOrganization: { "@type": "Organization", name: project.company },
-    isPartOf: { "@id": PROJECTS_LIST_ID },
+    isPartOf: { "@id": projectsListId(locale) },
+    // El original esta en el idioma por defecto; las demas versiones son traducciones.
+    ...(locale === DEFAULT_LOCALE
+      ? { workTranslation: translations }
+      : { translationOfWork: { "@id": projectWorkId(project.id, DEFAULT_LOCALE) } }),
   };
 
   const breadcrumb: BreadcrumbList = {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Inicio", item: absoluteUrl() },
+      { "@type": "ListItem", position: 1, name: dict.common.home, item: homeUrl(locale) },
       // El ultimo elemento puede omitir `item`: Google usa la URL de la pagina.
       { "@type": "ListItem", position: 2, name: project.title },
     ],

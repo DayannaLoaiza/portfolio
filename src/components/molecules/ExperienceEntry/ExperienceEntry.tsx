@@ -1,30 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { Experience, ExperienceProjectLink } from "@/types/experience";
+import type { ExperienceEntryData, ExperienceProjectLink } from "@/types/experience";
 import { Badge } from "@/components/atoms/Badge/Badge";
 import { useInView } from "@/hooks/useInView";
 import "./ExperienceEntry.css";
 
 interface ExperienceEntryProps {
-  experience: Experience;
+  experience: ExperienceEntryData;
   projectLinks?: ExperienceProjectLink[];
+  /** Etiqueta antes de los enlaces ("Casos de estudio:"). */
+  caseStudiesLabel: string;
   delay?: number;
 }
 
 /** "Feb 2024 — Actualidad" se marca con <time> en cada extremo con fecha. */
-function Period({ experience }: { experience: Experience }) {
-  const [startLabel, endLabel] = experience.period.split(" — ");
+function Period({ experience }: { experience: ExperienceEntryData }) {
+  const { start, end } = experience.period;
   return (
     <span className="experience-entry__period">
-      <time dateTime={experience.startDate}>{startLabel}</time>
+      <time dateTime={experience.startDate}>{start}</time>
       {" — "}
-      {experience.endDate ? <time dateTime={experience.endDate}>{endLabel}</time> : endLabel}
+      {experience.endDate ? <time dateTime={experience.endDate}>{end}</time> : end}
     </span>
   );
 }
 
-export function ExperienceEntry({ experience, projectLinks = [], delay = 0 }: ExperienceEntryProps) {
+export function ExperienceEntry({
+  experience,
+  projectLinks = [],
+  caseStudiesLabel,
+  delay = 0,
+}: ExperienceEntryProps) {
   const { ref, isInView } = useInView({ threshold: 0.15 });
 
   return (
@@ -50,7 +57,7 @@ export function ExperienceEntry({ experience, projectLinks = [], delay = 0 }: Ex
 
       {projectLinks.length > 0 && (
         <p className="experience-entry__projects">
-          <span className="experience-entry__projects-label">Casos de estudio:</span>
+          <span className="experience-entry__projects-label">{caseStudiesLabel}</span>
           {projectLinks.map((link) => (
             <Link key={link.href} href={link.href} className="experience-entry__project-link">
               {link.title}

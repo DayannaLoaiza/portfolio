@@ -3,13 +3,19 @@ import { ConstellationStrip } from "@/components/molecules/ConstellationStrip/Co
 import { LogoChip } from "@/components/molecules/LogoChip/LogoChip";
 import { TechMarquee } from "@/components/molecules/TechMarquee/TechMarquee";
 import { skillCategories } from "@/data/skills";
+import { formatMessage } from "@/i18n/localize";
 import { getTechIcon } from "@/lib/tech-icons";
+import type { Dictionary } from "@/types/i18n";
 import "./SkillsSection.css";
 
-export function SkillsSection() {
+interface SkillsSectionProps {
+  t: Dictionary["skills"];
+}
+
+export function SkillsSection({ t }: SkillsSectionProps) {
   return (
     <section id="skills" className="skills-section" aria-labelledby="skills-title">
-      <SectionTitle id="skills-title" title="Skills" />
+      <SectionTitle id="skills-title" title={t.title} />
 
       <ConstellationStrip>
         {skillCategories.map((category) => (
@@ -41,7 +47,7 @@ export function SkillsSection() {
               <div className="constellation-zone__divider" />
               <span className="constellation-zone__cat">{category.name}</span>
               <span className="constellation-zone__count">
-                {category.skills.length} tecnologías
+                {formatMessage(t.technologiesCount, { count: category.skills.length })}
               </span>
             </div>
           </div>

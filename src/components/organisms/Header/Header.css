@@ -3,4 +3,24 @@
   top: 16px;
   right: 20px;
   z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Con el selector de idioma, el menu en espanol mide ~300px: a 320px solo
+   cabe en una linea con separaciones mas cortas. */
+@media (max-width: 480px) {
+  .header {
+    right: var(--space-3);
+    gap: var(--space-3);
+  }
+
+  .header .nav-links {
+    gap: 10px;
+  }
+
+  .header .language-switcher__sep {
+    margin: 0 4px;
+  }
 }

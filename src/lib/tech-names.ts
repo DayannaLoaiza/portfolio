@@ -14,4 +14,8 @@ export const techNames: Record<string, string> = {
   nestjs: "NestJS",
   css3: "CSS3",
   tailwind: "Tailwind CSS",
+  python: "Python",
+  pyspark: "PySpark",
+  databricks: "Azure Databricks",
+  sqlserver: "SQL Server",
 };

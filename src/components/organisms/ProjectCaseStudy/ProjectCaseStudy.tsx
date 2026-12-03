@@ -8,14 +8,19 @@ import {
   ProjectNav,
   type ProjectNavLink,
 } from "@/components/molecules/ProjectNav/ProjectNav";
+import { formatMessage } from "@/i18n/localize";
+import type { CvLink } from "@/lib/cv";
+import type { Dictionary } from "@/types/i18n";
 import "./ProjectCaseStudy.css";
 
 interface ProjectCaseStudyProps {
   project: Project;
   prev: ProjectNavLink;
   next: ProjectNavLink;
+  t: Dictionary["caseStudy"];
+  privateCode: string;
   contactHref: string;
-  cvHref: string;
+  cv: CvLink;
 }
 
 interface CaseSectionProps {
@@ -51,8 +56,10 @@ export function ProjectCaseStudy({
   project,
   prev,
   next,
+  t,
+  privateCode,
   contactHref,
-  cvHref,
+  cv,
 }: ProjectCaseStudyProps) {
   const { caseStudy } = project;
 
@@ -73,7 +80,7 @@ export function ProjectCaseStudy({
           <span className="case-study__role">{project.role}</span>
           <StatusPill status={project.status} />
           {project.private && (
-            <span className="case-study__private">Código privado</span>
+            <span className="case-study__private">{privateCode}</span>
           )}
         </div>
 
@@ -81,11 +88,11 @@ export function ProjectCaseStudy({
       </header>
 
       <div className="case-study__body">
-        <CaseSection id="cs-challenge" title="El reto">
+        <CaseSection id="cs-challenge" title={t.challenge}>
           <p className="case-study__text">{caseStudy.challenge}</p>
         </CaseSection>
 
-        <CaseSection id="cs-solution" title="La solución">
+        <CaseSection id="cs-solution" title={t.solution}>
           <p
             className="case-study__text"
             dangerouslySetInnerHTML={{ __html: project.description }}
@@ -93,22 +100,22 @@ export function ProjectCaseStudy({
           <CaseList items={caseStudy.solution} />
         </CaseSection>
 
-        <CaseSection id="cs-role" title={`Mi rol: ${project.role} en ${project.company}`}>
+        <CaseSection id="cs-role" title={formatMessage(t.role, { role: project.role, company: project.company })}>
           <CaseList items={caseStudy.responsibilities} />
         </CaseSection>
 
-        <CaseSection id="cs-architecture" title="Arquitectura y stack">
+        <CaseSection id="cs-architecture" title={t.architecture}>
           <CaseList items={caseStudy.architecture} />
           <TechStack
             techKeys={project.techKeys}
             scope={`case-${project.slug}`}
-            label="Tecnologías utilizadas"
+            label={t.technologiesUsed}
             showLabel={false}
           />
         </CaseSection>
 
         {caseStudy.infrastructure && caseStudy.infrastructure.length > 0 && (
-          <CaseSection id="cs-infrastructure" title="Infraestructura cloud y buenas prácticas">
+          <CaseSection id="cs-infrastructure" title={t.infrastructure}>
             <dl className="case-study__infra">
               {caseStudy.infrastructure.map((item) => (
                 <div key={item.name} className="case-study__infra-item">
@@ -120,29 +127,29 @@ export function ProjectCaseStudy({
           </CaseSection>
         )}
 
-        <CaseSection id="cs-results" title="Resultados">
+        <CaseSection id="cs-results" title={t.results}>
           <CaseList items={caseStudy.results} />
         </CaseSection>
       </div>
 
       <aside className="case-study__cta" aria-labelledby="cs-cta">
         <h2 id="cs-cta" className="case-study__cta-title">
-          ¿Buscas a alguien que lleve un producto de la idea a producción?
+          {t.ctaTitle}
         </h2>
-        <p className="case-study__cta-text">
-          Puedo sumarme a tu equipo como Software Engineer, Full Stack Developer
-          o Tech Lead, o acompañar tu proyecto desde la arquitectura hasta el
-          despliegue. Conversemos.
-        </p>
+        <p className="case-study__cta-text">{t.ctaText}</p>
         <div className="case-study__cta-actions">
-          <Button href={contactHref}>Escríbeme</Button>
-          <Button variant="ghost" href={cvHref} download>
-            Descargar CV
+          <Button href={contactHref}>{t.ctaContact}</Button>
+          <Button variant="ghost" href={cv.href} hrefLang={cv.hrefLang} download>
+            {cv.label}
           </Button>
         </div>
       </aside>
 
-      <ProjectNav prev={prev} next={next} />
+      <ProjectNav
+        prev={prev}
+        next={next}
+        labels={{ nav: t.otherProjects, previous: t.previous, next: t.next }}
+      />
     </article>
   );
 }

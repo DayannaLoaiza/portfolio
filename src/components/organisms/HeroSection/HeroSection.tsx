@@ -1,23 +1,34 @@
+import type { ReactNode } from "react";
 import { Button } from "@/components/atoms/Button/Button";
 import { PhotoHex } from "@/components/molecules/PhotoHex/PhotoHex";
 import { TerminalBlock } from "@/components/molecules/TerminalBlock/TerminalBlock";
-import { Header } from "@/components/organisms/Header/Header";
-import { CV_URL } from "@/data/social";
+import type { CvLink } from "@/lib/cv";
+import type { TerminalLine } from "@/types/common";
+import type { Dictionary } from "@/types/i18n";
 import "./HeroSection.css";
 
-export function HeroSection() {
+interface HeroSectionProps {
+  t: Dictionary["hero"];
+  photo: Dictionary["photo"];
+  /** Cabecera con la navegacion y el selector de idioma. */
+  header: ReactNode;
+  terminalLines: TerminalLine[];
+  cv: CvLink;
+}
+
+export function HeroSection({ t, photo, header, terminalLines, cv }: HeroSectionProps) {
   return (
-    <section id="home" className="hero-section" aria-label="Presentación">
+    <section id="home" className="hero-section" aria-label={t.label}>
       <div className="hero-section__glow" />
-      <Header />
+      {header}
 
       <div className="hero-section__grid">
-        <PhotoHex />
+        <PhotoHex alt={photo.alt} status={photo.status} />
 
         <div className="hero-section__text">
           <div className="hero-section__badge">
             <span className="hero-section__badge-dot" />
-            Lista para construir
+            {t.badge}
           </div>
 
           <div className="hero-section__name-block">
@@ -34,20 +45,26 @@ export function HeroSection() {
           </div>
 
           <div className="hero-section__tagline">
-            <span className="hero-section__tagline-top">
-              Construyo productos digitales de nueva generaci&oacute;n
-            </span>
+            <span className="hero-section__tagline-top">{t.taglineTop}</span>
             <span className="hero-section__tagline-bottom">
-              donde el <span className="hero-section__tagline-highlight">c&oacute;digo limpio</span>, el <span className="hero-section__tagline-highlight">dise&ntilde;o inteligente</span> y la <span className="hero-section__tagline-highlight">automatizaci&oacute;n</span> convergen.
+              {t.taglineBottom.map((segment, i) =>
+                segment.highlight ? (
+                  <span key={i} className="hero-section__tagline-highlight">
+                    {segment.text}
+                  </span>
+                ) : (
+                  segment.text
+                ),
+              )}
             </span>
           </div>
 
-          <TerminalBlock />
+          <TerminalBlock lines={terminalLines} />
 
           <div className="hero-section__cta">
-            <Button href="#projects">Ver proyectos ↓</Button>
-            <Button variant="ghost" href={CV_URL} download>
-              Descargar CV
+            <Button href="#projects">{t.viewProjects}</Button>
+            <Button variant="ghost" href={cv.href} hrefLang={cv.hrefLang} download>
+              {cv.label}
             </Button>
           </div>
         </div>

@@ -1,9 +1,10 @@
+import type { ExperienceBadge } from "@/types/experience";
 import "./Badge.css";
 
 interface BadgeProps {
   children: React.ReactNode;
   variant?: "available" | "status" | "experience";
-  experienceVariant?: "lead" | "fullstack" | "analyst" | "frontend";
+  experienceVariant?: ExperienceBadge["variant"];
 }
 
 export function Badge({

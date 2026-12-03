@@ -5,6 +5,7 @@
 }
 
 .nav-links__item {
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
