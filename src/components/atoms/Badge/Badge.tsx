@@ -3,13 +3,13 @@ import "./Badge.css";
 
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: "available" | "status" | "experience";
+  variant?: "experience";
   experienceVariant?: ExperienceBadge["variant"];
 }
 
 export function Badge({
   children,
-  variant = "available",
+  variant = "experience",
   experienceVariant,
 }: BadgeProps) {
   const className = [

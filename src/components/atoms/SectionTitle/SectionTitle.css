@@ -1,18 +1,16 @@
 .section-label {
   display: flex;
   flex-direction: column;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 
 .section-label__title {
-  font-family: var(--font-mono);
-  font-size: 40px;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 48px;
+  font-weight: 800;
   color: var(--color-text-primary);
   line-height: 1;
-  letter-spacing: -0.02em;
-  overflow: hidden;
-  white-space: nowrap;
+  letter-spacing: var(--tracking-display);
 }
 
 .section-label__dot {
@@ -21,10 +19,10 @@
 
 .section-label__render {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
-  color: rgba(0, 255, 200, 0.22);
-  margin-top: 3px;
+  color: rgba(var(--color-accent-rgb), 0.45);
+  margin-top: 6px;
   transition: color 300ms ease;
 }
 
@@ -34,19 +32,33 @@
   background: linear-gradient(
     to right,
     var(--color-accent),
-    rgba(0, 255, 200, 0.15),
+    rgba(var(--color-accent-rgb), 0.15),
     transparent
   );
-  margin-top: 7px;
+  margin-top: 10px;
 }
 
-/* Parent section hover reveals return */
+/* Al pasar por la seccion, `return()` se aviva. */
 section:hover .section-label__render {
-  color: rgba(0, 255, 200, 0.5);
+  color: rgba(var(--color-accent-rgb), 0.8);
+}
+
+/* Secciones del caso de estudio: titulo mas chico, sin regla (la da el bloque). */
+.section-label--sm {
+  margin-bottom: 0;
+}
+
+.section-label--sm .section-label__title {
+  font-size: 30px;
+  letter-spacing: var(--tracking-title);
 }
 
 @media (max-width: 768px) {
   .section-label__title {
-    font-size: 32px;
+    font-size: 36px;
+  }
+
+  .section-label--sm .section-label__title {
+    font-size: 26px;
   }
 }

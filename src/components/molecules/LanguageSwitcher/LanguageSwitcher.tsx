@@ -14,13 +14,8 @@ interface LanguageSwitcherProps {
 export function LanguageSwitcher({ label, links }: LanguageSwitcherProps) {
   return (
     <nav className="language-switcher" aria-label={label}>
-      {links.map((link, i) => (
+      {links.map((link) => (
         <span key={link.locale} className="language-switcher__item">
-          {i > 0 && (
-            <span className="language-switcher__sep" aria-hidden="true">
-              /
-            </span>
-          )}
           {link.current ? (
             <span
               className="language-switcher__link language-switcher__link--active"

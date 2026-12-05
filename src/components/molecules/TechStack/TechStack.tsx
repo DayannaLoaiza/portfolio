@@ -9,12 +9,31 @@ interface TechStackProps {
   label?: string;
   /** Si la seccion ya tiene un encabezado visible, se omite la etiqueta. */
   showLabel?: boolean;
+  /** Muestra junto a la etiqueta cuantas tecnologias hay. */
+  showCount?: boolean;
+  /**
+   * `chips`: pildoras en linea. `grid`: lista en dos columnas (detalle de
+   * proyecto). `tiles`: mosaicos con icono grande (caso de estudio).
+   */
+  variant?: "chips" | "grid" | "tiles";
 }
 
-export function TechStack({ techKeys, scope, label = "Stack", showLabel = true }: TechStackProps) {
+export function TechStack({
+  techKeys,
+  scope,
+  label = "Stack",
+  showLabel = true,
+  showCount = false,
+  variant = "chips",
+}: TechStackProps) {
   return (
-    <>
-      {showLabel && <span className="tech-stack__label">{label}</span>}
+    <div className={`tech-stack tech-stack--${variant}`}>
+      {showLabel && (
+        <span className="tech-stack__label">
+          {label}
+          {showCount && <span className="tech-stack__count">{techKeys.length}</span>}
+        </span>
+      )}
       <ul className="tech-stack__list" aria-label={showLabel ? undefined : label}>
         {techKeys.map((k) => {
           const name = techNames[k] ?? k;
@@ -26,6 +45,6 @@ export function TechStack({ techKeys, scope, label = "Stack", showLabel = true }
           );
         })}
       </ul>
-    </>
+    </div>
   );
 }

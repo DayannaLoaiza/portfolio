@@ -79,7 +79,7 @@ export const en: Dictionary = {
   },
   contact: {
     title: "Contact",
-    headline: "Let's build something together.",
+    headline: [{ text: "Let's build something " }, { text: "together.", highlight: true }],
     text: "Whether you want to improve a project, have a job opportunity, or just want to say hi, feel free to reach out.",
   },
   footer: {
@@ -91,11 +91,16 @@ export const en: Dictionary = {
     challenge: "The challenge",
     solution: "The solution",
     role: "My role: {role} at {company}",
+    roleNav: "My role",
     architecture: "Architecture and stack",
     technologiesUsed: "Technologies used",
     infrastructure: "Cloud infrastructure and best practices",
     results: "Results",
-    ctaTitle: "Looking for someone to take a product from idea to production?",
+    ctaTitle: [
+      { text: "Looking for someone to take a product " },
+      { text: "from idea to production", highlight: true },
+      { text: "?" },
+    ],
     ctaText:
       "I can join your team as a Software Engineer, Full Stack Developer, or Tech Lead, or support your project from architecture through deployment. Let's talk.",
     ctaContact: "Email me",

@@ -1,13 +1,13 @@
 .nav-links {
   display: flex;
-  gap: 24px;
+  gap: 28px;
   align-items: center;
 }
 
 .nav-links__item {
   white-space: nowrap;
   font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  font-size: 13px;
   color: var(--color-text-muted);
   cursor: pointer;
   transition: color 200ms;
@@ -20,4 +20,10 @@
 
 .nav-links__item--active {
   color: var(--color-accent);
+}
+
+@media (max-width: 480px) {
+  .nav-links__item {
+    font-size: 12px;
+  }
 }

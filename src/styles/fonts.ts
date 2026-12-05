@@ -1,21 +1,21 @@
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Inter_Tight } from "next/font/google";
 
 /*
  * Archivo unico de fuentes (patron documentado de next/font): lo usan el root
  * layout de cada idioma y global-not-found, que renderiza su propio <html>.
+ * Inter Tight es variable (sin `weight`); IBM Plex Mono necesita sus pesos.
  */
-const jetbrainsMono = JetBrains_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-plex-mono",
   display: "swap",
   weight: ["400", "500", "600"],
 });
 
-const inter = Inter({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-inter-tight",
   display: "swap",
-  weight: ["400", "500", "600"],
 });
 
-export const fontVariables = `${jetbrainsMono.variable} ${inter.variable}`;
+export const fontVariables = `${plexMono.variable} ${interTight.variable}`;

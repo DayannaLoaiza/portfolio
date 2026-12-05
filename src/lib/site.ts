@@ -18,7 +18,7 @@ export const SITE_CREATED_AT = "2026-03-16";
  * `lastmod` del sitemap reflejen cambios reales, no la fecha de cada build:
  * actualizala al editar `src/data/` o los diccionarios.
  */
-export const SITE_UPDATED_AT = "2026-12-03";
+export const SITE_UPDATED_AT = "2026-12-04";
 
 export const OG_IMAGE = {
   url: "/og-image.png",

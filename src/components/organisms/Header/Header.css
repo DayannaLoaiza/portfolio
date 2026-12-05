@@ -1,26 +1,27 @@
 .header {
-  position: absolute;
-  top: 16px;
-  right: 20px;
+  position: relative;
   z-index: 5;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 24px;
+  min-height: 72px;
 }
 
 /* Con el selector de idioma, el menu en espanol mide ~300px: a 320px solo
    cabe en una linea con separaciones mas cortas. */
 @media (max-width: 480px) {
+  /* A 320px el menu y el selector no caben en una linea: el selector baja. */
   .header {
-    right: var(--space-3);
-    gap: var(--space-3);
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px var(--space-3);
+    min-height: 0;
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-2);
   }
 
   .header .nav-links {
-    gap: 10px;
-  }
-
-  .header .language-switcher__sep {
-    margin: 0 4px;
+    gap: 12px;
   }
 }

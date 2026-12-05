@@ -10,6 +10,7 @@ import { ExperienceSection } from "@/components/organisms/ExperienceSection/Expe
 import { CertsSection } from "@/components/organisms/CertsSection/CertsSection";
 import { ContactSection } from "@/components/organisms/ContactSection/ContactSection";
 import { Footer } from "@/components/organisms/Footer/Footer";
+import { marqueeItems, skillCategories } from "@/data/skills";
 import { socialLinks } from "@/data/social";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -26,6 +27,9 @@ import { getProjects, toProjectSummary } from "@/lib/projects";
 import { getHomeGraph } from "@/lib/structured-data";
 import { HOME_TITLE, baseOpenGraph, baseTwitter } from "@/lib/site";
 import "./page.css";
+
+/** Ids de las secciones de la home, en orden; la etiqueta sale del diccionario. */
+const HOME_SECTION_IDS = ["home", "projects", "skills", "experience", "certs", "contact"] as const;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -59,7 +63,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <JsonLd data={getHomeGraph(lang, t)} />
-      <Sidebar t={t.sidebar} socialLinks={socialLinks} />
+      <Sidebar
+        label={t.sidebar.label}
+        sectionsLabel={t.sidebar.sections}
+        sections={HOME_SECTION_IDS.map((id) => ({ id, label: t.sidebar.items[id] }))}
+        socialLinks={socialLinks}
+      />
       <main id="main-content" className="main-content">
         <HeroSection
           t={t.hero}
@@ -80,14 +89,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           t={t.projects}
           privateCode={t.common.privateCode}
         />
-        <SkillsSection t={t.skills} />
+        <SkillsSection t={t.skills} categories={skillCategories} marqueeItems={marqueeItems} />
         <ExperienceSection
           t={t.experience}
           experiences={getExperiences(lang, t.experience)}
           projects={projects}
         />
         <CertsSection t={t.certs} featured={getFeaturedCert(lang)} certs={getListCerts(lang)} />
-        <ContactSection t={t.contact} cv={cv} />
+        <ContactSection t={t.contact} cv={cv} socialLinks={socialLinks} />
         <Footer builtBy={t.footer.builtBy} />
       </main>
     </>

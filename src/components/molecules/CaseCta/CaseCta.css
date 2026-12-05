@@ -1,0 +1,129 @@
+.case-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 56px;
+  align-items: end;
+  padding: 52px 0 48px;
+  border-top: 0.5px solid var(--color-border);
+  border-bottom: 0.5px solid var(--color-border);
+}
+
+.case-cta__title {
+  margin: 0;
+  max-width: 17ch;
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+}
+
+.case-cta__text {
+  margin: 20px 0 0;
+  max-width: 58ch;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.case-cta__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.case-cta__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 64px;
+  padding: 0 10px 0 26px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-bg-primary);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: box-shadow 240ms, transform 240ms var(--ease-out);
+}
+
+.case-cta__button i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-bg-primary);
+  color: var(--color-accent);
+  font-style: normal;
+  transition: transform 260ms var(--ease-out);
+}
+
+.case-cta__button:hover {
+  box-shadow: 0 0 0 6px rgba(var(--color-accent-rgb), 0.18);
+  transform: translateY(-2px);
+}
+
+.case-cta__button:hover i {
+  transform: rotate(-45deg);
+}
+
+.case-cta__secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.case-cta__secondary a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 200ms;
+}
+
+.case-cta__secondary a:hover {
+  color: var(--color-accent);
+}
+
+.case-cta__secondary svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+@media (max-width: 1024px) {
+  .case-cta {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .case-cta__title {
+    font-size: 40px;
+  }
+
+  .case-cta__actions {
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 768px) {
+  .case-cta {
+    padding: 40px 0 36px;
+  }
+
+  .case-cta__title {
+    font-size: 32px;
+  }
+
+  .case-cta__text {
+    font-size: 16px;
+  }
+}

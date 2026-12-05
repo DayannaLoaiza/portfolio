@@ -1,68 +1,190 @@
 .project-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-  margin-bottom: 18px;
+  margin: 0;
 }
 
 .project-metrics__item {
-  background: var(--color-bg-secondary);
-  border: 0.5px solid var(--color-border);
-  border-radius: 7px;
-  padding: 10px 11px;
   display: flex;
   flex-direction: column-reverse;
-  /* En column-reverse, flex-end es arriba: el contenido no se va al fondo
-     cuando una celda es mas alta que su contenido. */
+  /* En column-reverse, flex-end es arriba. */
   justify-content: flex-end;
-  gap: 2px;
-  transition: border-color 200ms;
-}
-
-.project-metrics__item:hover {
-  border-color: rgba(0, 255, 200, 0.18);
 }
 
 .project-metrics__value {
-  font-family: var(--font-mono);
-  font-size: 17px;
-  font-weight: 600;
+  margin: 0;
+  color: var(--mc);
+  font-family: var(--font-sans);
+  font-weight: 700;
   line-height: 1;
+  letter-spacing: var(--tracking-title);
 }
 
 .project-metrics__label {
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
+  line-height: 1.5;
   color: var(--color-text-muted);
 }
 
-@media (max-width: 768px) {
-  /* Se mantienen las 3 columnas; con menos padding la celda gana ancho util y
-     la etiqueta envuelve en vez de desbordar. */
-  .project-metrics__item {
-    padding: 8px;
-  }
+/* ── rail: columna del detalle de proyecto ── */
 
-  .project-metrics__label {
-    overflow-wrap: anywhere;
-  }
+.project-metrics--rail {
+  display: flex;
+  flex-direction: column;
+  margin-top: 22px;
 }
 
-/* Variante para la pagina del caso de estudio: mas aire y etiquetas legibles. */
-.project-metrics--large {
-  gap: 12px;
-  margin-bottom: 0;
-}
-
-.project-metrics--large .project-metrics__item {
-  padding: 16px;
+.project-metrics--rail .project-metrics__item {
   gap: 6px;
+  padding: 16px 0;
+  border-top: 0.5px solid var(--color-border);
 }
 
-.project-metrics--large .project-metrics__value {
-  font-size: 26px;
+.project-metrics--rail .project-metrics__item:last-child {
+  border-bottom: 0.5px solid var(--color-border);
 }
 
-.project-metrics--large .project-metrics__label {
-  font-size: 11px;
+.project-metrics--rail .project-metrics__value {
+  font-size: 38px;
+}
+
+/* ── display: cifras tipograficas del caso de estudio ── */
+
+@property --metric-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes metric-count {
+  from { --metric-n: 0; }
+}
+
+@keyframes metric-bar {
+  from { transform: scaleX(0); }
+}
+
+@keyframes metric-fill {
+  from { color: transparent; -webkit-text-stroke-width: 1px; }
+}
+
+@keyframes metric-appear {
+  from { opacity: 0; }
+}
+
+.project-metrics--display {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 0.5px solid var(--color-border);
+}
+
+.project-metrics--display .project-metrics__item {
+  position: relative;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+  padding-right: 28px;
+}
+
+.project-metrics--display .project-metrics__item + .project-metrics__item {
+  padding-left: 28px;
+  border-left: 0.5px solid var(--color-border);
+}
+
+/* Barra de progreso sobre la regla superior (se llena con el conteo). */
+.project-metrics--display .project-metrics__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 28px;
+  top: -25px;
+  height: 2px;
+  background: var(--mc);
+  transform-origin: left;
+  animation: metric-bar 1400ms cubic-bezier(0.33, 1, 0.68, 1) 500ms backwards;
+}
+
+.project-metrics--display .project-metrics__item + .project-metrics__item::before {
+  left: 28px;
+}
+
+.project-metrics--display .project-metrics__value {
+  order: -1;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+  /* Contorno mientras cuenta; al terminar se rellena y el contorno se quita
+     (sumado al relleno engrosaria las letras hasta juntarlas). */
+  -webkit-text-stroke: 0 var(--mc);
+  transition: color 600ms var(--ease-out), text-shadow 600ms var(--ease-out);
+  animation: metric-fill 600ms var(--ease-out) 1900ms backwards;
+}
+
+.project-metrics--display .project-metrics__item:hover .project-metrics__value {
+  color: transparent;
+  -webkit-text-stroke-width: 1px;
+  text-shadow: 0 0 28px rgba(var(--color-accent-rgb), 0.25);
+}
+
+.project-metrics__count {
+  --metric-n: var(--to);
+  counter-reset: metric var(--metric-n);
+  animation: metric-count 1400ms cubic-bezier(0.33, 1, 0.68, 1) 500ms backwards;
+}
+
+.project-metrics__count::after {
+  content: counter(metric);
+}
+
+.project-metrics__suffix {
+  animation: metric-appear 200ms ease 1900ms backwards;
+}
+
+.project-metrics--display .project-metrics__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 32ch;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.project-metrics--display .project-metrics__label::before {
+  content: "";
+  flex-shrink: 0;
+  width: 22px;
+  height: 2px;
+  margin-top: 10px;
+  background: var(--mc);
+}
+
+@media (max-width: 768px) {
+  .project-metrics--display {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .project-metrics--display .project-metrics__item,
+  .project-metrics--display .project-metrics__item + .project-metrics__item {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .project-metrics--display .project-metrics__item::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-metrics--display *,
+  .project-metrics--display *::before,
+  .project-metrics--display *::after,
+  .project-metrics--display .project-metrics__item::before {
+    animation: none !important;
+  }
 }

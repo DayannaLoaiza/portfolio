@@ -22,7 +22,6 @@ export function Button({
 
   if (href) {
     const isExternal = href.startsWith("http") || href.startsWith("//");
-    const isAnchor = href.startsWith("#");
 
     return (
       <a

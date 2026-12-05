@@ -1,11 +1,16 @@
 body {
   font-family: var(--font-sans);
   background-color: var(--color-bg-primary);
+  /* Luz turquesa arriba a la izquierda y azul claro a la derecha (diseño L). */
+  background-image:
+    radial-gradient(900px 600px at 15% -10%, rgba(var(--color-accent-rgb), 0.1), transparent 60%),
+    radial-gradient(800px 500px at 100% 20%, rgba(169, 196, 224, 0.08), transparent 60%);
+  background-repeat: no-repeat;
   color: var(--color-text-primary);
 }
 
 ::selection {
-  background-color: rgba(0, 255, 200, 0.2);
+  background-color: rgba(var(--color-accent-rgb), 0.25);
   color: var(--color-text-primary);
 }
 
@@ -15,5 +20,5 @@ body {
 }
 
 section {
-  scroll-margin-top: var(--space-16);
+  scroll-margin-top: var(--space-8);
 }

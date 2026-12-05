@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/atoms/Button/Button";
+import { RichText } from "@/components/atoms/RichText/RichText";
+import { SocialGlyph } from "@/components/atoms/SocialIcon/SocialIcon";
 import { PhotoHex } from "@/components/molecules/PhotoHex/PhotoHex";
 import { TerminalBlock } from "@/components/molecules/TerminalBlock/TerminalBlock";
 import type { CvLink } from "@/lib/cv";
@@ -19,10 +21,9 @@ interface HeroSectionProps {
 export function HeroSection({ t, photo, header, terminalLines, cv }: HeroSectionProps) {
   return (
     <section id="home" className="hero-section" aria-label={t.label}>
-      <div className="hero-section__glow" />
       {header}
 
-      <div className="hero-section__grid">
+      <div className="hero-section__grid u-container">
         <PhotoHex alt={photo.alt} status={photo.status} />
 
         <div className="hero-section__text">
@@ -47,15 +48,10 @@ export function HeroSection({ t, photo, header, terminalLines, cv }: HeroSection
           <div className="hero-section__tagline">
             <span className="hero-section__tagline-top">{t.taglineTop}</span>
             <span className="hero-section__tagline-bottom">
-              {t.taglineBottom.map((segment, i) =>
-                segment.highlight ? (
-                  <span key={i} className="hero-section__tagline-highlight">
-                    {segment.text}
-                  </span>
-                ) : (
-                  segment.text
-                ),
-              )}
+              <RichText
+                segments={t.taglineBottom}
+                highlightClassName="hero-section__tagline-highlight"
+              />
             </span>
           </div>
 
@@ -64,6 +60,7 @@ export function HeroSection({ t, photo, header, terminalLines, cv }: HeroSection
           <div className="hero-section__cta">
             <Button href="#projects">{t.viewProjects}</Button>
             <Button variant="ghost" href={cv.href} hrefLang={cv.hrefLang} download>
+              <SocialGlyph type="cv" />
               {cv.label}
             </Button>
           </div>

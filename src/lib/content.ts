@@ -12,7 +12,7 @@ import type {
   NotFoundMessage,
   TerminalLine,
 } from "@/types/common";
-import type { Experience } from "@/types/experience";
+import type { Experience, Sector } from "@/types/experience";
 import type { Dictionary } from "@/types/i18n";
 
 /** "2024-02" → "Feb 2024" con las abreviaturas del diccionario (no `Intl`: en es daria "feb"/"sept"). */
@@ -26,6 +26,7 @@ export function getExperiences(locale: Locale, t: Dictionary["experience"]): Exp
     role: localize(exp.role, locale),
     company: exp.company,
     sector: localize(exp.sector, locale),
+    sectorKey: exp.sectorKey,
     startDate: exp.startDate,
     endDate: exp.endDate,
     current: exp.current,
@@ -37,6 +38,15 @@ export function getExperiences(locale: Locale, t: Dictionary["experience"]): Exp
     responsibilities: exp.responsibilities?.map((r) => localize(r, locale)),
     projectIds: exp.projectIds,
   }));
+}
+
+/**
+ * Sector de un proyecto: el de la experiencia que lo enlaza en `projectIds`
+ * (no se duplica el dato en `projects.ts`).
+ */
+export function getProjectSector(locale: Locale, projectId: string): Sector | undefined {
+  const exp = experiences.find((e) => e.projectIds?.includes(projectId));
+  return exp && { key: exp.sectorKey, name: localize(exp.sector, locale) };
 }
 
 export function getFeaturedCert(locale: Locale): FeaturedCertification {

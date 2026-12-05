@@ -15,10 +15,10 @@ export function PhotoHex({ alt, status }: PhotoHexProps) {
             <polygon
               points="95,3 183,49 183,161 95,207 7,161 7,49"
               fill="none"
-              stroke="#00FFC8"
+              stroke="currentColor"
               strokeWidth="1"
               strokeDasharray="7 5"
-              opacity="0.38"
+              opacity="0.5"
             />
           </svg>
         </div>
@@ -27,10 +27,10 @@ export function PhotoHex({ alt, status }: PhotoHexProps) {
             <polygon
               points="95,13 173,56 173,154 95,197 17,154 17,56"
               fill="none"
-              stroke="#7B61FF"
+              stroke="currentColor"
               strokeWidth="0.75"
               strokeDasharray="3 9"
-              opacity="0.22"
+              opacity="0.45"
             />
           </svg>
         </div>
@@ -39,8 +39,8 @@ export function PhotoHex({ alt, status }: PhotoHexProps) {
             <Image
               src="/og-image.webp"
               alt={alt}
-              width={176}
-              height={194}
+              width={222}
+              height={245}
               className="photo-hex__img"
               priority
             />

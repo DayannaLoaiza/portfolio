@@ -1,44 +1,27 @@
 .hero-section {
-  min-height: 100vh;
   position: relative;
-  overflow: hidden;
-}
-
-.hero-section__glow {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(0, 255, 200, 0.05) 0%,
-    rgba(123, 97, 255, 0.025) 50%,
-    transparent 70%
-  );
-  pointer-events: none;
-  z-index: 0;
 }
 
 .hero-section__grid {
+  /* La foto escala con esta unica medida (ver PhotoHex). */
+  --hex-w: 240px;
+
   position: relative;
   z-index: 1;
-  min-height: 100vh;
   display: grid;
-  grid-template-columns: 210px 1fr;
+  grid-template-columns: var(--hex-w) minmax(0, 1fr);
   align-items: center;
-  gap: 52px;
-  max-width: 920px;
-  margin: 0 auto;
-  padding: 52px 52px 52px 40px;
+  gap: 64px;
+  max-width: calc(1000px + 2 * var(--section-padding-x));
+  padding-top: 12px;
+  padding-bottom: 56px;
 }
 
 .hero-section__text {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
+  min-width: 0;
   opacity: 0;
   animation: fade-right 0.65s ease 0.25s forwards;
 }
@@ -47,15 +30,15 @@
 .hero-section__badge {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background-color: rgba(0, 255, 200, 0.07);
-  border: 0.5px solid rgba(0, 255, 200, 0.22);
-  border-radius: var(--radius-full);
-  padding: 5px 14px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-accent);
+  gap: 8px;
   width: fit-content;
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(var(--color-accent-rgb), 0.08);
+  border: 0.5px solid rgba(var(--color-accent-rgb), 0.3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-accent);
 }
 
 .hero-section__badge-dot {
@@ -83,12 +66,12 @@
 }
 
 .hero-section__name {
-  font-family: var(--font-mono);
-  font-size: 44px;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
   color: var(--color-text-primary);
-  line-height: 1.0;
-  letter-spacing: -0.015em;
 }
 
 .hero-section__name-accent {
@@ -96,97 +79,86 @@
 }
 
 .hero-section__role {
-  font-family: var(--font-mono);
-  font-size: var(--text-base);
-  color: var(--color-text-muted);
-  margin-top: 9px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  /* Ahora vive dentro del h1: hay que neutralizar lo que heredaria de el
-     (600, line-height 1.0 y letter-spacing negativo) para no cambiar el aspecto. */
+  gap: 12px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  /* Vive dentro del h1: se neutraliza lo que heredaria de el. */
   font-weight: 400;
   line-height: 1.5;
-  letter-spacing: normal;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
 }
 
 .hero-section__role::before {
   content: "";
-  width: 18px;
-  height: 0.5px;
+  width: 22px;
+  height: 1px;
   background-color: var(--color-border);
   flex-shrink: 0;
 }
 
 /* Tagline */
 .hero-section__tagline {
-  border-left: 2px solid var(--color-bg-tertiary);
-  padding-left: 14px;
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  font-family: var(--font-mono);
-}
-
-.hero-section__tagline-top {
-  font-size: 14px;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 2px solid var(--color-border);
+  font-size: 17px;
+  line-height: 1.65;
   color: var(--color-text-muted);
-  line-height: 1.7;
 }
 
-.hero-section__tagline-bottom {
-  font-size: 14px;
-  color: var(--color-text-muted);
-  line-height: 1.7;
-}
-
+.hero-section__tagline-top,
 .hero-section__tagline-highlight {
   color: var(--color-text-primary);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* CTA */
 .hero-section__cta {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .hero-section__grid {
+    --hex-w: 200px;
+    gap: 40px;
+  }
+
+  .hero-section__name {
+    font-size: 56px;
+  }
 }
 
 @media (max-width: 768px) {
-  /* Sin altura forzada: con `min-height: 100vh` el contenido queda centrado y
-     el sobrante se reparte como espacio muerto arriba y abajo. En movil el
-     hero mide exactamente lo que mide su contenido. */
-  .hero-section,
+  /* La foto pasa a ser un avatar a la izquierda del nombre. Para alinearla
+     solo con el se disuelve __text con `display:contents` y sus hijos van
+     directamente en el grid. */
   .hero-section__grid {
-    min-height: auto;
-  }
-
-  /* La foto pasa a ser un avatar a la izquierda del badge y el nombre. Para
-     poder alinearla solo con esos dos se disuelve __text con `display:contents`
-     y se colocan sus hijos directamente en el grid. */
-  .hero-section__grid {
+    --hex-w: 88px;
     grid-template-columns: auto 1fr;
-    /* La fila de 20px reproduce el gap que tenia .hero-section__text. */
     gap: 20px 16px;
     align-items: start;
-    /* El menu va en position:absolute a top:16px y mide ~16px de alto, asi que
-       termina sobre los 32px. 48px arriba deja aire entre el y el badge. */
-    padding: var(--space-12) var(--space-4) var(--space-8);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-8);
   }
 
   .hero-section__text {
     display: contents;
   }
 
-  /* El badge ocupa su propia linea al borde izquierdo (es `width: fit-content`,
-     asi que sigue siendo una pildora). La foto arranca en el borde superior del
-     nombre, no flotando entre las dos filas. */
   .hero-section__badge {
     grid-column: 1 / -1;
     grid-row: 1;
   }
 
   .photo-hex {
-    --hex-w: 80px;
     grid-column: 1;
     grid-row: 2;
     align-self: start;
@@ -195,18 +167,18 @@
   .hero-section__name-block {
     grid-column: 2;
     grid-row: 2;
+    align-self: center;
   }
 
-  /* `display:contents` solo altera el arbol de cajas, no el DOM: .terminal
-     sigue siendo descendiente de __text, asi que no vale el selector hijo. */
+  /* `display:contents` no altera el DOM: .terminal sigue siendo descendiente
+     de __text, asi que no vale el selector hijo. */
   .hero-section__tagline,
   .hero-section__grid .terminal,
   .hero-section__cta {
     grid-column: 1 / -1;
   }
 
-  /* La animacion vivia en __text; al quedarse sin caja hay que pasarla a los
-     hijos o el bloque apareceria de golpe. */
+  /* La animacion vivia en __text; al quedarse sin caja pasa a los hijos. */
   .hero-section__badge,
   .hero-section__name-block,
   .hero-section__tagline,
@@ -216,10 +188,25 @@
     animation: fade-right 0.65s ease 0.25s forwards;
   }
 
-  .hero-section__glow {
+  .hero-section__name {
+    font-size: 38px;
+  }
+
+  .hero-section__role {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  .hero-section__role::before {
     display: none;
   }
 
+  .hero-section__tagline {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
   .hero-section__name {
     font-size: 32px;
   }

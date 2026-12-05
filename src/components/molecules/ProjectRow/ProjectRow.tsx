@@ -28,6 +28,7 @@ export function ProjectRow({
 }: ProjectRowProps) {
   const cls = [
     "project-row",
+    "u-sweep-host",
     isActive ? "project-row--active" : "",
   ].filter(Boolean).join(" ");
 
@@ -48,7 +49,7 @@ export function ProjectRow({
       aria-controls={controlsId}
       style={{ order: index * 2 }}
     >
-      <span className={`project-row__inner ${isOpen ? "project-row__inner--compact" : ""}`}>
+      <span className={`project-row__inner${isOpen ? " project-row__inner--compact" : ""}`}>
         <span
           className={`project-row__idx ${isOpen ? "project-row__idx--compact" : ""}`}
           aria-hidden="true"
@@ -57,7 +58,7 @@ export function ProjectRow({
         </span>
         <span className="project-row__body">
           <span className="project-row__title-wrap">
-            <span className={`project-row__title ${isOpen ? "project-row__title--compact" : ""}`}>
+            <span className={`project-row__title u-sweep-text${isOpen ? " project-row__title--compact" : ""}`}>
               {title}
             </span>
           </span>

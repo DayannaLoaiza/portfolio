@@ -13,7 +13,7 @@ npm run lint     # ESLint (flat config: core-web-vitals + typescript)
 
 ## Architecture
 
-Portfolio web de Linda Loaiza (Full Stack Developer & Tech Lead). Next.js 16 App Router con SSG, TypeScript strict, React 19. Dark theme estilo terminal/GitHub.
+Portfolio web de Linda Loaiza (Full Stack Developer & Tech Lead). Next.js 16 App Router con SSG, TypeScript strict, React 19. Tema oscuro azul del diseño L (canvas de diseño, ronda 5): barra lateral, consola, constelación de skills, experiencia por carriles de sector y casos de estudio tematizados por sector.
 
 Sitio bilingüe (español por defecto, inglés). Rutas públicas:
 - `/` y `/en` — home single-page (`src/app/[lang]/page.tsx`).
@@ -43,9 +43,9 @@ Sitio bilingüe (español por defecto, inglés). Rutas públicas:
 
 Componentes en `src/components/` con archivos `.css` BEM co-ubicados:
 
-- **atoms/** — Badge, Button, Tag, SocialIcon, SectionTitle, StatusPill, JsonLd
-- **molecules/** — ProjectRow, ProjectDrawer, ProjectMetrics, TechStack, Breadcrumb, ProjectNav, TerminalBlock, ExperienceEntry, CertCard, FeaturedCertCard, LogoChip, ConstellationStrip, TechMarquee, NavLinks, PhotoHex, LanguageSwitcher
-- **organisms/** — HeroSection, ProjectsSection, SkillsSection, ExperienceSection, CertsSection, ContactSection, ProjectCaseStudy, Header, Sidebar, Footer, NotFoundView
+- **atoms/** — Badge, Button, Tag, SocialIcon (también exporta `SocialGlyph`), SectionTitle (`size="sm"` en el caso), StatusPill, JsonLd, RichText (segmentos con resaltado), CertCorners
+- **molecules/** — ProjectRow, ProjectDrawer (riel de cifras + ficha), ProjectMetrics (`rail` | `display`, conteo solo CSS), TechStack (`chips` | `grid` | `tiles`), Breadcrumb, ProjectNav, TerminalBlock, ExperienceEntry, ExperienceLaneGraph, CertCard, FeaturedCertCard, LogoChip, ConstellationStrip, TechMarquee, NavLinks, PhotoHex, LanguageSwitcher, CaseHeader, CaseToc, CaseCta, ResultsComparison, CaseFigure
+- **organisms/** — HeroSection, ProjectsSection, SkillsSection, ExperienceSection, CertsSection, ContactSection, ProjectCaseStudy (+ `case-sections.ts`: una sola lista de secciones para encabezados, índice y barra), Header, Sidebar (recibe `sections` por props: home o caso), Footer, NotFoundView
 
 `src/app/[lang]/page.tsx` compone todos los organisms en el portfolio single-page.
 
@@ -54,15 +54,19 @@ Componentes en `src/components/` con archivos `.css` BEM co-ubicados:
 - **Nomenclatura BEM**: `.block__element--modifier`, estados con `.block.is-state`
 - **Design tokens** centralizados en `src/styles/tokens.css` (colores, tipografia, spacing, shadows)
 - **Orden de imports** en `[lang]/layout.tsx` y `global-not-found.tsx`: reset → tokens → global → utilities → animations
-- **Palette**: bg `#0D1117`, card `#161B22`, border `#30363D`, text `#E6EDF3`, accent `#00FFC8`, purple `#7B61FF`
-- **Fuentes**: JetBrains Mono (mono) + Inter (sans) via `next/font` (self-hosted, zero CLS), declaradas una vez en `src/styles/fonts.ts`
+- **Palette (diseño L)**: bg `#123552`, barra `#0F2D47`, superficie `#17406A`, pozo `#0D2740`, border `#2B5682`, text `#EAF2FB`, muted `#A9C4E0` (7:1), rest `#6D8FB5` (solo texto grande/decorativo), accent `#5EEAD4`, purple `#A78BFA`. Colores de sector `--sector-{construction|consulting|logistics|finance|it}` (r,g,b): solo en la experiencia y en los casos de estudio (la home es multisector).
+- **Colores de los datos**: `src/data/` conserva los colores de marca anteriores; `src/lib/theme-colors.ts` (`toThemeColor`, `toThemeRgb`) los traduce a la paleta L con contraste ≥3:1 en cifras grandes. No cambiar los datos para recolorear.
+- **Fuentes**: IBM Plex Mono (mono) + Inter Tight (sans) via `next/font` (self-hosted, zero CLS), declaradas una vez en `src/styles/fonts.ts` (variables `--font-plex-mono`/`--font-inter-tight`, que `tokens.css` expone como `--font-mono`/`--font-sans`)
+- **Utilidades**: `.u-container` (ancho de contenido 1180px + margen lateral), `.u-sweep-text`/`.u-sweep-host` (barrido de color, `@property --sweep-pct` en animations.css)
 - **Animaciones**: CSS keyframes + IntersectionObserver, respeta `prefers-reduced-motion`
 
 ### Data Layer
 
 Datos estaticos tipados en `src/data/` — projects, skills, experience, certifications, social. Para modificar contenido, editar directamente estos archivos (siempre las dos versiones, `es` y `en`).
 
-- Cada proyecto lleva `seoTitle`, `summary` (meta description) y `caseStudy` (reto, solucion, rol, arquitectura, resultados y, opcional, `infrastructure`: la seccion "Infraestructura cloud y buenas prácticas", con servicios y practicas genericas, sin nombres de recursos del cliente). Un proyecto nuevo genera su pagina y su entrada en el sitemap automaticamente.
+- Cada proyecto lleva `seoTitle`, `summary` (meta description) y `caseStudy` (reto, solucion, rol, arquitectura, resultados y, opcional, `infrastructure`: la seccion "Infraestructura cloud y buenas prácticas", con servicios y practicas genericas, sin nombres de recursos del cliente; y opcional `comparison`: antes/despues que ya aparece escrito en un resultado, para la grafica decorativa de Resultados; y opcional `figure`: figura propia del hero). Un proyecto nuevo genera su pagina y su entrada en el sitemap automaticamente.
+- Cada experiencia lleva `sectorKey` (clave no visible del sector). El sector de un proyecto sale de la experiencia que lo enlaza en `projectIds` (`getProjectSector` en `src/lib/content.ts`): define el color del caso y su figura generica (`CaseFigure`).
+- Cada caso puede llevar su figura propia en `caseStudy.figure` (`variant` + rotulos con las mismas palabras de su texto, `es`/`en`); sin ella usa la figura generica de su sector, sin textos. Variantes: `bim-layers` (Visor BIM), `budget-flow` (Presupuestos, con reticula de hoja de calculo), `identity-roles` (Cloud & Auth, sin reticula), `atomic-layers` (Design System, con el encuadre de Visor BIM), `run-trace` (Migración ETL, con matriz de puntos), `offset-cycle` (CO₂ Offset, con curvas de nivel) y `route-perspective` (Geo Normalizer: plano en perspectiva con pines de pie, encuadre de esquinas en el color del sector y fondo de manzanas).
 - `src/lib/site.ts` centraliza `SITE_URL`, nombre, `HOME_TITLE`, `baseOpenGraph(locale)`/`baseTwitter` y `SITE_UPDATED_AT` (actualizarla al editar contenido: alimenta `dateModified` y el sitemap).
 - `src/lib/projects.ts` — `getProjects`, `getProjectBySlug`, `getProjectById`, `getProjectPathResolver`, `getAdjacentProjects`, `toProjectSummary`, `stripHtml` (todas por idioma).
 - `src/lib/content.ts` — experiencia (periodo con los meses del diccionario), certificaciones, terminal, nav y textos del 404.
@@ -70,15 +74,16 @@ Datos estaticos tipados en `src/data/` — projects, skills, experience, certifi
 
 ### Types
 
-Interfaces en `src/types/` — Project, ProjectSummary, ProjectCaseStudy, ProjectInfrastructureItem, ProjectLink, ProjectMetric, ProjectStatus, Skill, SkillCategory, Experience, ExperienceEntryData, ExperienceBadge, ExperienceProjectLink, Certification, FeaturedCertification, SocialLink, TerminalLine, NavLink, NotFoundMessage. Fuentes localizadas: `*Source` (ProjectSource, ExperienceSource, CertificationSource…). i18n: `Locale`, `Localized<T>`, `Text`, `Dictionary` (`src/types/i18n.ts`).
+Interfaces en `src/types/` — Project, ProjectSummary, ProjectCaseStudy, ProjectInfrastructureItem, ProjectComparison, Sector, SectorKey, ProjectLink, ProjectMetric, ProjectStatus, Skill, SkillCategory, Experience, ExperienceEntryData, ExperienceBadge, ExperienceProjectLink, Certification, FeaturedCertification, SocialLink, TerminalLine, NavLink, NotFoundMessage. Fuentes localizadas: `*Source` (ProjectSource, ExperienceSource, CertificationSource…). i18n: `Locale`, `Localized<T>`, `Text`, `Dictionary` (`src/types/i18n.ts`).
 
 ### Client vs Server Components
 
 Componentes con `'use client'`:
 - **TerminalBlock** — animacion de typing (`useTypewriter` hook)
-- **ExperienceEntry** — scroll reveal (`useInView` hook)
+- **ExperienceEntry** — scroll reveal (`useInView` hook); el grafico de carriles es un Server Component que recibe como prop
 - **NavLinks** — estado de link activo
-- **Sidebar** — indicador de seccion activa (IntersectionObserver)
+- **Sidebar** — indicador de seccion activa (`useActiveSection`)
+- **CaseToc** — indice del caso de estudio con la seccion activa (`useActiveSection`)
 - **ProjectsSection** — estado del drawer de proyectos
 - **ConstellationStrip** — interaccion de la constelacion de skills
 

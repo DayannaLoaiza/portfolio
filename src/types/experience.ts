@@ -1,5 +1,17 @@
 import type { Localized, Text } from "./i18n";
 
+/**
+ * Clave estable del sector (no se muestra): elige el color del sector y la
+ * figura del caso de estudio. El nombre visible es `sector`.
+ */
+export type SectorKey = "construction" | "consulting" | "logistics" | "finance" | "it";
+
+/** Sector ya resuelto a un idioma. */
+export interface Sector {
+  key: SectorKey;
+  name: string;
+}
+
 export interface ExperienceBadge {
   label: string;
   variant: "lead" | "fullstack" | "analyst" | "frontend" | "data" | "contract";
@@ -10,6 +22,7 @@ export interface Experience {
   role: string;
   company: string;
   sector: string;
+  sectorKey: SectorKey;
   /** `YYYY-MM`. */
   startDate: string;
   endDate?: string;
@@ -39,6 +52,7 @@ export interface ExperienceSource {
   role: Text;
   company: string;
   sector: Localized<string>;
+  sectorKey: SectorKey;
   startDate: string;
   endDate?: string;
   current?: boolean;

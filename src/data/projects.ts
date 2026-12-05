@@ -215,6 +215,21 @@ export const projects: ProjectSource[] = [
           en: "Platform in production with continuous deployment and no long-lived credentials.",
         },
       ],
+      // Mismas cifras del resultado "36 MB transferidos en lugar de un paquete de 425 MB".
+      comparison: { label: "Revit Cloud (C4R)", unit: "MB", before: 425, after: 36 },
+      // Figura del hero: las mismas palabras del resumen y la solucion.
+      figure: {
+        variant: "bim-layers",
+        labels: {
+          layers: [
+            { es: "Modelos 3D", en: "3D models" },
+            { es: "Planos", en: "Drawings" },
+            { es: "Documentos", en: "Documents" },
+          ],
+          layerNote: { es: "PDF · Office · imágenes", en: "PDF · Office · images" },
+          markers: { es: "incidencias", en: "issues" },
+        },
+      },
     },
   },
   {
@@ -428,6 +443,18 @@ export const projects: ProjectSource[] = [
           en: "Application in production on Azure, with separate environments, monitoring, and backups.",
         },
       ],
+      // Figura del hero: cantidades del modelo Revit y precios de Oracle que
+      // forman el presupuesto (palabras del resumen, la solucion y las cifras).
+      figure: {
+        variant: "budget-flow",
+        labels: {
+          model: { es: "Modelo Revit", en: "Revit model" },
+          measures: { es: "volumen · área · longitud", en: "volume · area · length" },
+          prices: { es: "Precios · Oracle", en: "Oracle prices" },
+          apu: { es: "APU", en: "Unit price analysis" },
+          budget: { es: "Presupuesto", en: "Budget" },
+        },
+      },
     },
   },
   {
@@ -557,6 +584,17 @@ export const projects: ProjectSource[] = [
           en: "Adding someone to or removing them from an Entra ID group changes their access, without touching the code.",
         },
       ],
+      // Figura del hero: Entra ID reparte roles por grupo a las dos apps (cinco
+      // roles y un grupo administrador), sobre Azure PostgreSQL; Supabase queda fuera.
+      figure: {
+        variant: "identity-roles",
+        labels: {
+          roles: { es: "Roles por grupo", en: "Group-based roles" },
+          graph: { es: "Microsoft Graph", en: "Microsoft Graph" },
+          database: { es: "Azure PostgreSQL", en: "Azure PostgreSQL" },
+          retired: { es: "Supabase", en: "Supabase" },
+        },
+      },
     },
   },
   {
@@ -650,6 +688,15 @@ export const projects: ProjectSource[] = [
           en: "Less UI duplication and faster visual delivery.",
         },
       ],
+      // Figura del hero: los tres niveles de Atomic Design que nombra la solucion.
+      figure: {
+        variant: "atomic-layers",
+        labels: {
+          organisms: { es: "Organismos", en: "Organisms" },
+          molecules: { es: "Moléculas", en: "Molecules" },
+          atoms: { es: "Átomos", en: "Atoms" },
+        },
+      },
     },
   },
   {
@@ -852,6 +899,30 @@ export const projects: ProjectSource[] = [
           en: "Loads can be reprocessed, and partial attempts are removed in a controlled way.",
         },
       ],
+      // Figura del hero: la corrida trazable que describen la solucion y los
+      // resultados (etapas y campos registrados, sin cifras).
+      figure: {
+        variant: "run-trace",
+        labels: {
+          source: { es: "SQL Server", en: "SQL Server" },
+          target: { es: "Azure SQL", en: "Azure SQL" },
+          stages: [
+            { es: "Extracción", en: "Extraction" },
+            { es: "Conciliación", en: "Reconciliation" },
+            { es: "Staging", en: "Staging" },
+          ],
+          run: { es: "Corrida", en: "Run" },
+          fields: [
+            { es: "lote", en: "batch" },
+            { es: "objeto", en: "object" },
+            { es: "watermark", en: "watermark" },
+            { es: "métricas", en: "metrics" },
+            { es: "conciliación", en: "reconciliation" },
+          ],
+          errors: { es: "errores", en: "errors" },
+          events: { es: "Log Analytics", en: "Log Analytics" },
+        },
+      },
     },
   },
   {
@@ -944,6 +1015,18 @@ export const projects: ProjectSource[] = [
           en: "About 40% time saved by eliminating manual reconciliation.",
         },
       ],
+      // Figura del hero: el ciclo que describe la solucion, de la ruta de
+      // entrega a la siembra de arboles, con la huella de carbono al centro.
+      figure: {
+        variant: "offset-cycle",
+        labels: {
+          route: { es: "Ruta de entrega", en: "Delivery route" },
+          formulas: { es: "Fórmulas de sostenibilidad", en: "Sustainability formulas" },
+          api: { es: "API de ClimateTrade", en: "ClimateTrade API" },
+          trees: { es: "Siembra de árboles", en: "Tree planting" },
+          footprint: { es: "Huella de carbono", en: "Carbon footprint" },
+        },
+      },
     },
   },
   {
@@ -1050,6 +1133,13 @@ export const projects: ProjectSource[] = [
           en: "Delivery routes visible on a map for the cartography and logistics teams.",
         },
       ],
+      figure: {
+        variant: "route-perspective",
+        labels: {
+          coordinates: { es: "Lat/Lng precisas", en: "Precise lat/lng" },
+          routes: { es: "rutas de entrega", en: "delivery routes" },
+        },
+      },
     },
   },
 ];

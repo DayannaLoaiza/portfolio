@@ -40,7 +40,7 @@ export function ProjectsSection({ projects, t, privateCode }: ProjectsSectionPro
   }, []);
 
   return (
-    <section id="projects" className="projects-section" aria-labelledby="projects-title">
+    <section id="projects" className="projects-section u-container" aria-labelledby="projects-title">
       <SectionTitle id="projects-title" title={t.title} />
 
       <div className={`projects-section__body ${isOpen ? "projects-section__body--open" : ""}`}>

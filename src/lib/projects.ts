@@ -2,7 +2,82 @@ import { projects } from "@/data/projects";
 import type { Locale } from "@/i18n/config";
 import { localize } from "@/i18n/localize";
 import { projectPath } from "@/i18n/routing";
-import type { Project, ProjectSource, ProjectSummary } from "@/types/project";
+import type { Localized } from "@/types/i18n";
+import type { Project, ProjectFigure, ProjectSource, ProjectSummary } from "@/types/project";
+
+/** Resuelve los rotulos de la figura del hero (mismas claves, un idioma). */
+function resolveFigure(figure: ProjectFigure<Localized<string>>, locale: Locale): ProjectFigure {
+  const t = (value: Localized<string>) => localize(value, locale);
+  const opt = (value?: Localized<string>) => value && t(value);
+  switch (figure.variant) {
+    case "bim-layers": {
+      const { layers, layerNote, markers } = figure.labels;
+      return {
+        variant: figure.variant,
+        labels: { layers: layers.map(t), layerNote: opt(layerNote), markers: opt(markers) },
+      };
+    }
+    case "offset-cycle": {
+      const { route, formulas, api, trees, footprint } = figure.labels;
+      return {
+        variant: figure.variant,
+        labels: {
+          route: t(route),
+          formulas: t(formulas),
+          api: t(api),
+          trees: t(trees),
+          footprint: t(footprint),
+        },
+      };
+    }
+    case "route-perspective": {
+      const { coordinates, routes } = figure.labels;
+      return { variant: figure.variant, labels: { coordinates: t(coordinates), routes: t(routes) } };
+    }
+    case "run-trace": {
+      const { source, target, stages, run, fields, errors, events } = figure.labels;
+      return {
+        variant: figure.variant,
+        labels: {
+          source: t(source),
+          target: t(target),
+          stages: stages.map(t),
+          run: t(run),
+          fields: fields.map(t),
+          errors: t(errors),
+          events: t(events),
+        },
+      };
+    }
+    case "atomic-layers": {
+      const { organisms, molecules, atoms } = figure.labels;
+      return {
+        variant: figure.variant,
+        labels: { organisms: t(organisms), molecules: t(molecules), atoms: t(atoms) },
+      };
+    }
+    case "identity-roles": {
+      const { roles, graph, database, retired } = figure.labels;
+      return {
+        variant: figure.variant,
+        labels: { roles: t(roles), graph: t(graph), database: t(database), retired: t(retired) },
+      };
+    }
+    case "budget-flow": {
+      const { model, measures, prices, apu, budget } = figure.labels;
+      return {
+        variant: figure.variant,
+        labels: {
+          model: t(model),
+          measures: t(measures),
+          prices: t(prices),
+          apu: t(apu),
+          budget: t(budget),
+        },
+      };
+    }
+  }
+}
 
 function resolveProject(source: ProjectSource, locale: Locale): Project {
   const t = (value: Parameters<typeof localize>[0]) => localize(value, locale);
@@ -37,6 +112,11 @@ function resolveProject(source: ProjectSource, locale: Locale): Project {
         practice: t(item.practice),
       })),
       results: caseStudy.results.map(t),
+      comparison: caseStudy.comparison && {
+        ...caseStudy.comparison,
+        label: t(caseStudy.comparison.label),
+      },
+      figure: caseStudy.figure && resolveFigure(caseStudy.figure, locale),
     },
   };
 }

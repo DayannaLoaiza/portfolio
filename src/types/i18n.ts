@@ -98,7 +98,8 @@ export interface Dictionary {
   };
   contact: {
     title: string;
-    headline: string;
+    /** Mismo texto de siempre, en segmentos para resaltar el cierre. */
+    headline: RichSegment[];
     text: string;
   };
   footer: {
@@ -111,11 +112,14 @@ export interface Dictionary {
     solution: string;
     /** `{role}` y `{company}`. */
     role: string;
+    /** Etiqueta corta del rol en el indice y en la barra lateral. */
+    roleNav: string;
     architecture: string;
     technologiesUsed: string;
     infrastructure: string;
     results: string;
-    ctaTitle: string;
+    /** Mismo texto de siempre, en segmentos para resaltar una frase. */
+    ctaTitle: RichSegment[];
     ctaText: string;
     ctaContact: string;
     otherProjects: string;

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/atoms/JsonLd/JsonLd";
-import { Breadcrumb } from "@/components/molecules/Breadcrumb/Breadcrumb";
-import { LanguageSwitcher } from "@/components/molecules/LanguageSwitcher/LanguageSwitcher";
+import { CaseHeader } from "@/components/molecules/CaseHeader/CaseHeader";
+import type { ProjectNavLink } from "@/components/molecules/ProjectNav/ProjectNav";
 import { ProjectCaseStudy } from "@/components/organisms/ProjectCaseStudy/ProjectCaseStudy";
+import { getCaseSections } from "@/components/organisms/ProjectCaseStudy/case-sections";
 import { Footer } from "@/components/organisms/Footer/Footer";
-import { CONTACT_EMAIL } from "@/data/social";
+import { Sidebar } from "@/components/organisms/Sidebar/Sidebar";
+import { CONTACT_EMAIL, socialLinks } from "@/data/social";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import {
@@ -15,6 +16,7 @@ import {
   homePath,
   projectsAnchorPath,
 } from "@/i18n/routing";
+import { getProjectSector } from "@/lib/content";
 import { getCvLink } from "@/lib/cv";
 import {
   getAdjacentProjects,
@@ -23,10 +25,9 @@ import {
   getProjects,
 } from "@/lib/projects";
 import { getProjectGraph } from "@/lib/structured-data";
-import { SHORT_NAME, baseOpenGraph, baseTwitter } from "@/lib/site";
+import { baseOpenGraph, baseTwitter } from "@/lib/site";
 import type { Project } from "@/types/project";
 import "../../page.css";
-import "./page.css";
 
 // Solo existen los slugs de cada idioma: cualquier otro responde 404.
 export const dynamicParams = false;
@@ -71,47 +72,55 @@ export default async function ProjectPage({ params }: Props) {
   if (!hasLocale(lang)) notFound();
   const project = getProjectBySlug(lang, slug);
   const adjacent = getAdjacentProjects(lang, slug);
-  if (!project || !adjacent) notFound();
+  const sector = project && getProjectSector(lang, project.id);
+  if (!project || !adjacent || !sector) notFound();
 
   const t = getDictionary(lang);
-  const toNavLink = (p: Project) => ({ title: p.title, href: p.href });
+  const sections = getCaseSections(project, t.caseStudy);
+  const toNavLink = (p: Project): ProjectNavLink => ({
+    title: p.title,
+    href: p.href,
+    category: p.category,
+    year: p.year,
+    summary: p.summary,
+  });
 
   return (
     <>
       <JsonLd data={getProjectGraph(project, lang, t)} />
-      <main id="main-content" className="main-content main-content--standalone">
-        <div className="project-page">
-          <div className="project-page__topbar">
-            <Link href={homePath(lang)} className="project-page__brand">
-              {SHORT_NAME.toLowerCase().replace(" ", ".")}
-              <span className="project-page__brand-dot">_</span>
-            </Link>
-            <div className="project-page__actions">
-              <Link href={projectsAnchorPath(lang)} className="project-page__back">
-                {t.caseStudy.allProjects}
-              </Link>
-              <LanguageSwitcher
-                label={t.common.languageSwitcher}
-                links={getLanguageLinks(lang, getProjectPathResolver(project.id))}
-              />
-            </div>
-          </div>
-
-          <Breadcrumb
-            label={t.caseStudy.breadcrumb}
-            items={[{ label: t.common.home, href: homePath(lang) }, { label: project.title }]}
-          />
-
-          <ProjectCaseStudy
-            project={project}
-            prev={toNavLink(adjacent.prev)}
-            next={toNavLink(adjacent.next)}
-            t={t.caseStudy}
-            privateCode={t.common.privateCode}
-            contactHref={`mailto:${CONTACT_EMAIL}`}
-            cv={getCvLink(lang, t.common)}
-          />
-        </div>
+      <Sidebar
+        label={t.sidebar.label}
+        sectionsLabel={t.sidebar.sections}
+        sections={sections.map((s) => ({ id: s.id, label: s.navLabel }))}
+        socialLinks={socialLinks}
+      />
+      <main id="main-content" className="main-content">
+        <ProjectCaseStudy
+          project={project}
+          sector={sector}
+          sections={sections}
+          header={
+            <CaseHeader
+              breadcrumbLabel={t.caseStudy.breadcrumb}
+              breadcrumb={[
+                { label: t.common.home, href: homePath(lang) },
+                { label: t.projects.title, href: projectsAnchorPath(lang) },
+                { label: project.title },
+              ]}
+              languageLabel={t.common.languageSwitcher}
+              languageLinks={getLanguageLinks(lang, getProjectPathResolver(project.id))}
+              back={{ label: t.caseStudy.allProjects, href: projectsAnchorPath(lang) }}
+            />
+          }
+          prev={toNavLink(adjacent.prev)}
+          next={toNavLink(adjacent.next)}
+          t={t.caseStudy}
+          tocLabel={t.sidebar.sections}
+          privateCode={t.common.privateCode}
+          contactHref={`mailto:${CONTACT_EMAIL}`}
+          socialLinks={socialLinks.filter((link) => link.icon !== "email")}
+          cv={getCvLink(lang, t.common)}
+        />
         <Footer builtBy={t.footer.builtBy} />
       </main>
     </>

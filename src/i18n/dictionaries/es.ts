@@ -78,7 +78,7 @@ export const es: Dictionary = {
   },
   contact: {
     title: "Contacto",
-    headline: "Construyamos algo juntos.",
+    headline: [{ text: "Construyamos algo " }, { text: "juntos.", highlight: true }],
     text: "Si quieres mejorar un proyecto, tienes una oportunidad de trabajo o simplemente quieres saludar, no dudes en contactarme.",
   },
   footer: {
@@ -90,11 +90,16 @@ export const es: Dictionary = {
     challenge: "El reto",
     solution: "La solución",
     role: "Mi rol: {role} en {company}",
+    roleNav: "Mi rol",
     architecture: "Arquitectura y stack",
     technologiesUsed: "Tecnologías utilizadas",
     infrastructure: "Infraestructura cloud y buenas prácticas",
     results: "Resultados",
-    ctaTitle: "¿Buscas a alguien que lleve un producto de la idea a producción?",
+    ctaTitle: [
+      { text: "¿Buscas a alguien que lleve un producto " },
+      { text: "de la idea a producción", highlight: true },
+      { text: "?" },
+    ],
     ctaText:
       "Puedo sumarme a tu equipo como Software Engineer, Full Stack Developer o Tech Lead, o acompañar tu proyecto desde la arquitectura hasta el despliegue. Conversemos.",
     ctaContact: "Escríbeme",

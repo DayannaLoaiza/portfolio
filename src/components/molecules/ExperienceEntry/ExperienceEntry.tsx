@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import type { ExperienceEntryData, ExperienceProjectLink } from "@/types/experience";
 import { Badge } from "@/components/atoms/Badge/Badge";
@@ -11,6 +12,10 @@ interface ExperienceEntryProps {
   projectLinks?: ExperienceProjectLink[];
   /** Etiqueta antes de los enlaces ("Casos de estudio:"). */
   caseStudiesLabel: string;
+  /** Tramo del grafico de carriles (Server Component, decorativo). */
+  graph: ReactNode;
+  /** Indice del carril: enlaza la fila con su guia y su leyenda (resaltado). */
+  lane: number;
   delay?: number;
 }
 
@@ -30,6 +35,8 @@ export function ExperienceEntry({
   experience,
   projectLinks = [],
   caseStudiesLabel,
+  graph,
+  lane,
   delay = 0,
 }: ExperienceEntryProps) {
   const { ref, isInView } = useInView({ threshold: 0.15 });
@@ -37,34 +44,44 @@ export function ExperienceEntry({
   return (
     <article
       ref={ref}
-      className={`experience-entry${experience.current ? " experience-entry--current" : ""}${isInView ? " experience-entry--visible" : ""}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      className={`experience-entry${isInView ? " experience-entry--visible" : ""}`}
+      data-lane={lane}
+      style={{
+        "--rc": `var(--sector-${experience.sectorKey})`,
+        transitionDelay: `${delay}ms`,
+      } as CSSProperties}
     >
-      <div className="experience-entry__top">
-        <span className="experience-entry__company">
-          {experience.company} · {experience.sector}
-        </span>
-        <Period experience={experience} />
-      </div>
-      <h3 className="experience-entry__role">{experience.role}</h3>
-      <div className="experience-entry__badges">
-        {experience.badges.map((badge) => (
-          <Badge key={badge.label} variant="experience" experienceVariant={badge.variant}>
-            {badge.label}
-          </Badge>
-        ))}
-      </div>
+      <div className="experience-entry__graph">{graph}</div>
 
-      {projectLinks.length > 0 && (
-        <p className="experience-entry__projects">
-          <span className="experience-entry__projects-label">{caseStudiesLabel}</span>
-          {projectLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="experience-entry__project-link">
-              {link.title}
-            </Link>
-          ))}
-        </p>
-      )}
+      <div className="experience-entry__body">
+        <div className="experience-entry__top">
+          <h3 className="experience-entry__role">{experience.role}</h3>
+          <Period experience={experience} />
+        </div>
+        <div className="experience-entry__who">
+          <strong className="experience-entry__company">{experience.company}</strong>
+          <span className="experience-entry__sector">{experience.sector}</span>
+        </div>
+        <div className="experience-entry__meta">
+          <span className="experience-entry__badges">
+            {experience.badges.map((badge) => (
+              <Badge key={badge.label} variant="experience" experienceVariant={badge.variant}>
+                {badge.label}
+              </Badge>
+            ))}
+          </span>
+          {projectLinks.length > 0 && (
+            <p className="experience-entry__projects">
+              <span className="experience-entry__projects-label">{caseStudiesLabel}</span>
+              {projectLinks.map((link) => (
+                <Link key={link.href} href={link.href} className="experience-entry__project-link">
+                  {link.title}
+                </Link>
+              ))}
+            </p>
+          )}
+        </div>
+      </div>
     </article>
   );
 }

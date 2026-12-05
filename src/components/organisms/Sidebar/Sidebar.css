@@ -4,14 +4,14 @@
   top: 0;
   bottom: 0;
   width: var(--sidebar-width);
-  border-right: 0.5px solid var(--color-bg-tertiary);
+  border-right: 0.5px solid var(--color-border-subtle);
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 20px 0;
   gap: 20px;
   z-index: 10;
-  background-color: var(--color-bg-primary);
+  background-color: var(--color-bg-sidebar);
 }
 
 .sidebar__dot {
@@ -37,8 +37,16 @@
   background-color: var(--color-border);
   transition: background-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
   cursor: pointer;
+  /* Area tactil sin cambiar el tamaño visible del punto. */
+  position: relative;
   display: block;
   text-decoration: none;
+}
+
+.sidebar__sdot::after {
+  content: "";
+  position: absolute;
+  inset: -4px -10px;
 }
 
 .sidebar__sdot:hover {
@@ -48,7 +56,7 @@
 
 .sidebar__sdot--active {
   background-color: var(--color-accent);
-  box-shadow: 0 0 6px rgba(0, 255, 200, 0.5);
+  box-shadow: 0 0 6px rgba(var(--color-accent-rgb), 0.5);
   transform: scale(1.25);
 }
 

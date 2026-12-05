@@ -23,6 +23,44 @@ export interface ProjectInfrastructureItem {
   practice: string;
 }
 
+/**
+ * Antes/despues que ya aparece en un resultado (mismas cifras y etiqueta).
+ * Solo alimenta la grafica decorativa de Resultados (`aria-hidden`).
+ */
+export interface ProjectComparison {
+  label: string;
+  unit: string;
+  before: number;
+  after: number;
+}
+
+/**
+ * Figura propia del hero de un caso, con sus rotulos (las mismas palabras de
+ * su texto). Sin ella el caso usa la figura generica de su sector.
+ * `T` es `string` en el proyecto resuelto y `Localized<string>` en los datos.
+ */
+export type ProjectFigure<T = string> =
+  /** Modelo explotado en capas (Visor BIM). */
+  | { variant: "bim-layers"; labels: { layers: T[]; layerNote?: T; markers?: T } }
+  /** Del modelo y Oracle al presupuesto (Plataforma Presupuestos). */
+  | {
+      variant: "budget-flow";
+      labels: { model: T; measures: T; prices: T; apu: T; budget: T };
+    }
+  /** Grupos de Entra ID que reparten roles a las apps (Cloud & Auth). */
+  | { variant: "identity-roles"; labels: { roles: T; graph: T; database: T; retired: T } }
+  /** Capas isometricas de Atomic Design con piezas de interfaz (Design System). */
+  | { variant: "atomic-layers"; labels: { organisms: T; molecules: T; atoms: T } }
+  /** Ciclo de compensacion: ruta → CO₂ → ClimateTrade → arboles (CO₂ Offset). */
+  | { variant: "offset-cycle"; labels: { route: T; formulas: T; api: T; trees: T; footprint: T } }
+  /** Plano de mapa en perspectiva con la ruta de entrega y sus paradas (Geo Normalizer). */
+  | { variant: "route-perspective"; labels: { coordinates: T; routes: T } }
+  /** Corrida trazable de origen a destino, con su registro (Migracion ETL). */
+  | {
+      variant: "run-trace";
+      labels: { source: T; target: T; stages: T[]; run: T; fields: T[]; errors: T; events: T };
+    };
+
 /** Contenido de la pagina del caso de estudio. Texto plano, sin HTML. */
 export interface ProjectCaseStudy {
   challenge: string;
@@ -32,6 +70,10 @@ export interface ProjectCaseStudy {
   /** Opcional: si existe, la pagina muestra la seccion de infraestructura cloud. */
   infrastructure?: ProjectInfrastructureItem[];
   results: string[];
+  /** Opcional: grafica antes/despues junto a los resultados. */
+  comparison?: ProjectComparison;
+  /** Opcional: figura propia del hero. */
+  figure?: ProjectFigure;
 }
 
 /** Proyecto ya resuelto a un idioma: lo que reciben los componentes. */
@@ -74,6 +116,8 @@ export interface ProjectCaseStudySource {
   architecture: Localized<string>[];
   infrastructure?: { name: Text; practice: Localized<string> }[];
   results: Localized<string>[];
+  comparison?: Omit<ProjectComparison, "label"> & { label: Text };
+  figure?: ProjectFigure<Localized<string>>;
 }
 
 export interface ProjectSource {

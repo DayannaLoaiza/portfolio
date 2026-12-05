@@ -9,15 +9,15 @@ export function Footer({ builtBy }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="footer">
+    <footer className="footer u-container">
       <div className="footer__bar">
         <div className="footer__left">
           {builtBy} <span className="footer__arrow">▸</span> Linda Loaiza · {year}
         </div>
         <div className="footer__right">
-          <span className="footer__tech">Next.js</span>
-          <span className="footer__tech">TypeScript</span>
-          <span className="footer__tech">CSS BEM</span>
+          <span>Next.js</span>
+          <span>TypeScript</span>
+          <span>CSS BEM</span>
         </div>
       </div>
     </footer>

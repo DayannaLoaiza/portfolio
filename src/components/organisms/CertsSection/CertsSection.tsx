@@ -13,7 +13,7 @@ interface CertsSectionProps {
 
 export function CertsSection({ t, featured, certs }: CertsSectionProps) {
   return (
-    <section id="certs" className="certs-section" aria-labelledby="certs-title">
+    <section id="certs" className="certs-section u-container" aria-labelledby="certs-title">
       <SectionTitle id="certs-title" title={t.title} />
 
       <div className="certs-section__layout">
@@ -29,9 +29,9 @@ export function CertsSection({ t, featured, certs }: CertsSectionProps) {
       </div>
 
       <div className="certs-section__hint">
-        <div className="certs-section__hint-line" />
+        <div className="certs-section__hint-line" aria-hidden="true" />
         <span className="certs-section__hint-text">{t.availableOnRequest}</span>
-        <div className="certs-section__hint-line" />
+        <div className="certs-section__hint-line" aria-hidden="true" />
       </div>
     </section>
   );

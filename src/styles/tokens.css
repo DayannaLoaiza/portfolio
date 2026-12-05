@@ -1,27 +1,54 @@
 :root {
   /* Colors */
-  --color-bg-primary: #0d1117;
-  --color-bg-secondary: #161b22;
-  --color-bg-tertiary: #21262d;
-  --color-border: #30363d;
-  --color-border-hover: rgba(0, 255, 200, 0.25);
-  --color-text-primary: #e6edf3;
-  --color-text-secondary: #c9d1d9;
-  --color-text-muted: #8b949e;
-  --color-accent: #00ffc8;
-  --color-accent-dim: rgba(0, 255, 200, 0.08);
-  --color-accent-border: rgba(0, 255, 200, 0.25);
-  --color-purple: #7b61ff;
-  --color-purple-dim: rgba(123, 97, 255, 0.1);
+  --color-bg-primary: #123552;
+  --color-bg-sidebar: #0f2d47;
+  --color-bg-well: #0d2740;
+  --color-bg-secondary: #17406a;
+  --color-bg-tertiary: #1c4b78;
+  --color-border: #2b5682;
+  --color-border-subtle: #1d4469;
+  --color-border-hover: rgba(94, 234, 212, 0.35);
+  --color-text-primary: #eaf2fb;
+  --color-text-secondary: #d6e5f4;
+  --color-text-muted: #a9c4e0;
+  /* Titulos en reposo (barrido de proyectos) e indices: 3.77:1 sobre el fondo. */
+  --color-text-rest: #6d8fb5;
+  --color-accent: #5eead4;
+  --color-accent-rgb: 94, 234, 212;
+  --color-accent-dim: rgba(94, 234, 212, 0.08);
+  --color-accent-border: rgba(94, 234, 212, 0.35);
+  --color-purple: #a78bfa;
+  --color-purple-rgb: 167, 139, 250;
+  --color-purple-light: #c4b5fd;
+  --color-purple-dim: rgba(167, 139, 250, 0.12);
   --color-amber: #ffbd2e;
   --color-amber-dim: rgba(255, 189, 46, 0.1);
   --color-red: #ff5f57;
   --color-green: #28ca41;
   --color-green-dim: rgba(40, 202, 65, 0.3);
+  /* Comandos de la consola. */
+  --color-cmd: #79c0ff;
+  /* Azul de identidad (Entra ID / Azure) en las figuras. */
+  --color-blue: #60a5fa;
+  --color-blue-rgb: 96, 165, 250;
+  /* Verde de compensacion (arboles) en las figuras. */
+  --color-leaf: #4ade80;
+  --color-leaf-rgb: 74, 222, 128;
+
+  /* Sector (tematiza solo los casos de estudio y la experiencia) */
+  --sector-construction: 45, 212, 191;
+  --sector-consulting: 167, 139, 250;
+  --sector-logistics: 251, 146, 60;
+  --sector-finance: 96, 165, 250;
+  --sector-it: 156, 163, 175;
 
   /* Typography */
-  --font-mono: "JetBrains Mono", monospace;
-  --font-sans: "Inter", sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  --font-sans: var(--font-inter-tight), "Inter Tight", sans-serif;
+  /* Espaciado entre letras: titulos grandes (>= 40px) y titulos medianos.
+     Moderado para que Inter Tight en 700-800 se lea sin que las letras se toquen. */
+  --tracking-display: -0.015em;
+  --tracking-title: -0.01em;
   --text-xs: 0.625rem;
   --text-sm: 0.6875rem;
   --text-base: 0.8125rem;
@@ -43,17 +70,22 @@
   --radius-xl: 10px;
   --radius-2xl: 12px;
   --radius-full: 20px;
+  --radius-3xl: 16px;
+  --radius-panel: 20px;
+  --radius-pill: 999px;
 
   /* Transitions */
   --transition-fast: 180ms ease;
   --transition-base: 250ms ease;
   /* Shadows */
-  --shadow-card-hover: 0 4px 20px rgba(0, 0, 0, 0.25), 0 0 24px rgba(0, 255, 200, 0.07);
-  --shadow-glow: 0 0 20px rgba(0, 255, 200, 0.35);
-  --shadow-glow-sm: 0 0 8px rgba(0, 255, 200, 0.6);
+  --shadow-card-hover: 0 4px 20px rgba(0, 0, 0, 0.25), 0 0 24px rgba(94, 234, 212, 0.07);
+  --shadow-glow: 0 0 20px rgba(94, 234, 212, 0.35);
+  --shadow-glow-sm: 0 0 8px rgba(94, 234, 212, 0.6);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout */
   --sidebar-width: 52px;
-  --section-padding-x: 52px;
+  --section-padding-x: 56px;
+  --content-max: 1180px;
   --section-padding-y: 48px;
 }

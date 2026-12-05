@@ -13,7 +13,7 @@ interface HeaderProps {
 
 export function Header({ navLabel, navLinks, languageLabel, languageLinks }: HeaderProps) {
   return (
-    <header className="header">
+    <header className="header u-container">
       <NavLinks label={navLabel} links={navLinks} />
       <LanguageSwitcher label={languageLabel} links={languageLinks} />
     </header>
