@@ -9,6 +9,7 @@ npm run dev      # Start development server (localhost:3000)
 npm run build    # Production build (SSG — pre-renders all HTML)
 npm run start    # Start production server
 npm run lint     # ESLint (flat config: core-web-vitals + typescript)
+npm run indexnow # Avisa a IndexNow (Bing…) las URLs del sitemap en producción; a mano tras cada deploy con cambios
 ```
 
 ## Architecture
@@ -74,7 +75,7 @@ Datos estaticos tipados en `src/data/` — projects, skills, experience, certifi
 
 ### Types
 
-Interfaces en `src/types/` — Project, ProjectSummary, ProjectCaseStudy, ProjectInfrastructureItem, ProjectComparison, Sector, SectorKey, ProjectLink, ProjectMetric, ProjectStatus, Skill, SkillCategory, Experience, ExperienceEntryData, ExperienceBadge, ExperienceProjectLink, Certification, FeaturedCertification, SocialLink, TerminalLine, NavLink, NotFoundMessage. Fuentes localizadas: `*Source` (ProjectSource, ExperienceSource, CertificationSource…). i18n: `Locale`, `Localized<T>`, `Text`, `Dictionary` (`src/types/i18n.ts`).
+Interfaces en `src/types/` — Project, ProjectSummary, ProjectCaseStudy, ProjectInfrastructureItem, ProjectComparison, Sector, SectorKey, ProjectLink, ProjectMetric, ProjectStatus, Skill, SkillCategory, Experience, ExperienceEntryData, ExperienceBadge, ExperienceProjectLink, Certification, FeaturedCertification, SocialLink, TerminalLine, NavLink, NotFoundMessage. Fuentes localizadas: `*Source` (ProjectSource, ExperienceSource, CertificationSource…). i18n: `Locale`, `Localized<T>`, `Text`, `Dictionary` (`src/types/i18n.ts`). `Crawler` vive junto a su lista en `src/lib/crawlers.ts`.
 
 ### Client vs Server Components
 
@@ -98,15 +99,24 @@ Todo lo demas es Server Component (zero JS al cliente).
 - Heading hierarchy: un solo `<h1>` por pagina, `<h2>` por seccion, `<h3>` en cards.
 - Todo el contenido visible y los aria-labels localizados (`<html lang>` del idioma); ningun texto de interfaz escrito directamente en los componentes.
 
+### Visibilidad en buscadores con IA
+
+Para ChatGPT, Claude, Gemini, Perplexity y Copilot no hace falta nada especial más allá del SEO (Google lo dice explícitamente). Lo que sigue facilita la lectura a los agentes:
+- **robots.txt** (`src/app/robots.ts`): grupo `*` + un grupo explícito con `AI_CRAWLERS` (`src/lib/crawlers.ts`, única lista: token, proveedor y propósito `search`/`user`/`training`, con enlace a la documentación de cada uno). Se permite también el entrenamiento (decisión de la dueña). Un bot con grupo propio **ignora** el grupo `*`: cualquier `disallow` nuevo en `*` hay que repetirlo en el grupo de IA.
+- **Versión Markdown de cada página**: la URL pública + `.md` (`/proyectos/visor-bim.md`; las homes son `/index.md` y `/en/index.md`), o la misma URL con `Accept: text/markdown`. La sirven Route Handlers estáticos (`app/[lang]/md/route.ts`, `app/[lang]/md/projects/[slug]/route.ts`) a través de los rewrites de `src/i18n/routing.ts` (`toMarkdownPath`, `getMarkdownRewrites`, `getMarkdownHeaders`, que pone `Vary: Accept`). El contenido sale de `src/lib/markdown.ts` con los mismos resolvers y textos que la interfaz (`dict.markdown` para las etiquetas propias) y muestra solo lo visible en las páginas o en su meta description (sin `responsibilities` de la experiencia ni textos que solo están en el JSON-LD; el correo va como enlace `mailto:`, igual que en la interfaz). Las respuestas llevan `Link: <html>; rel="canonical"` (`src/lib/text-response.ts`). `getAlternates` añade `<link rel="alternate" type="text/markdown">`. Los `.md` no van en el sitemap.
+- **`/llms.txt`** (`src/app/llms.txt/route.ts`, `getLlmsTxt`): índice con formato llmstxt.org, generado de los datos (un proyecto nuevo aparece solo). Es especulativo: ningún proveedor confirma que lo lea.
+- **IndexNow**: clave pública en `public/<32 hex>.txt` (un solo archivo; el script la encuentra solo) y `scripts/indexnow.mjs`.
+
 ### Path Alias
 
 `@/*` → `./src/*` (tsconfig.json).
 
 ## Verificacion
 
-- `npm run build` debe completar sin errores (lista `/es`, `/en` y 7 casos de estudio por idioma)
+- `npm run build` debe completar sin errores (lista `/es`, `/en`, 7 casos de estudio por idioma, sus versiones `md` y `/llms.txt`)
 - Con `npm run start`: `/es` → 308 `/`, `/es/projects/x` → 308 `/proyectos/x`, URLs desconocidas → 404 bilingüe
 - `view-source:` debe mostrar todo el contenido pre-renderizado (no depender de JS)
+- `/index.md`, `/en/index.md`, `/proyectos/<slug>.md` y la home o un caso con `Accept: text/markdown` → 200 `text/markdown` con `Link rel="canonical"`; sin el header → HTML. `/llms.txt` → 200 `text/plain`
 - Responsive: 320px, 768px, 1024px, 1440px
 - `prefers-reduced-motion` debe desactivar animaciones
 - Lighthouse target: 95+ en Performance, Accessibility, SEO, Best Practices

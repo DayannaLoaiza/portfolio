@@ -126,6 +126,22 @@ export interface Dictionary {
     previous: string;
     next: string;
   };
+  /** Version Markdown de las paginas y `/llms.txt` (lectura de agentes de IA). */
+  markdown: {
+    htmlVersion: string;
+    otherLanguages: string;
+    company: string;
+    role: string;
+    year: string;
+    status: string;
+    stack: string;
+    keyFigures: string;
+    links: string;
+    caseStudy: string;
+    period: string;
+    /** Nota de `/llms.txt` (solo se usa la del idioma x-default). */
+    llmsNote: string;
+  };
   notFound: {
     title: string;
     back: string;

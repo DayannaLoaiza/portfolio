@@ -107,6 +107,21 @@ export const es: Dictionary = {
     previous: "← Anterior",
     next: "Siguiente →",
   },
+  markdown: {
+    htmlVersion: "Versión HTML",
+    otherLanguages: "Otros idiomas",
+    company: "Empresa",
+    role: "Rol",
+    year: "Año",
+    status: "Estado",
+    stack: "Stack",
+    keyFigures: "Cifras clave",
+    links: "Enlaces",
+    caseStudy: "Caso de estudio",
+    period: "Periodo",
+    llmsNote:
+      "Portafolio bilingüe (español e inglés). Cada página tiene una versión Markdown: agrega .md a la URL o pide Accept: text/markdown.",
+  },
   notFound: {
     title: "Página no encontrada",
     back: "← Volver al inicio",

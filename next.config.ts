@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 // Ruta relativa: el alias `@/` no se resuelve al cargar la configuracion.
-import { getI18nRedirects, getI18nRewrites } from "./src/i18n/routing";
+import { getI18nRedirects, getI18nRewrites, getMarkdownHeaders } from "./src/i18n/routing";
 
 const nextConfig: NextConfig = {
   images: {
@@ -18,7 +18,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return getI18nRedirects();
   },
-  // El idioma por defecto se sirve sin prefijo: `/` → `/es` internamente.
+  // `Vary: Accept` en las paginas que tambien se sirven en Markdown.
+  async headers() {
+    return getMarkdownHeaders();
+  },
+  // El idioma por defecto se sirve sin prefijo (`/` → `/es` internamente) y
+  // cada pagina tiene su version Markdown (`.md` o `Accept: text/markdown`).
   async rewrites() {
     return { beforeFiles: getI18nRewrites(), afterFiles: [], fallback: [] };
   },
