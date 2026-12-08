@@ -10,6 +10,10 @@ interface LanguageSwitcherProps {
  * Enlaces a la misma pagina en los otros idiomas. `<a>` y no `<Link>`: el
  * cambio de idioma recarga el documento para que `<html lang>` se actualice.
  * Server Component: no envia JS al cliente.
+ *
+ * El nombre completo va oculto despues del codigo visible (no en `aria-label`):
+ * asi el nombre accesible ("EN English") contiene el texto que se ve, como pide
+ * WCAG 2.5.3, y el control por voz responde a "EN".
  */
 export function LanguageSwitcher({ label, links }: LanguageSwitcherProps) {
   return (
@@ -23,6 +27,7 @@ export function LanguageSwitcher({ label, links }: LanguageSwitcherProps) {
               lang={link.hrefLang}
             >
               {link.code}
+              <span className="u-sr-only"> {link.name}</span>
             </span>
           ) : (
             <a
@@ -30,9 +35,9 @@ export function LanguageSwitcher({ label, links }: LanguageSwitcherProps) {
               href={link.href}
               hrefLang={link.hrefLang}
               lang={link.hrefLang}
-              aria-label={link.name}
             >
               {link.code}
+              <span className="u-sr-only"> {link.name}</span>
             </a>
           )}
         </span>

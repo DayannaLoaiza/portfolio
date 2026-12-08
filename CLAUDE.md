@@ -45,8 +45,8 @@ Sitio bilingüe (español por defecto, inglés). Rutas públicas:
 Componentes en `src/components/` con archivos `.css` BEM co-ubicados:
 
 - **atoms/** — Badge, Button, Tag, SocialIcon (también exporta `SocialGlyph`), SectionTitle (`size="sm"` en el caso), StatusPill, JsonLd, RichText (segmentos con resaltado), CertCorners
-- **molecules/** — ProjectRow, ProjectDrawer (riel de cifras + ficha), ProjectMetrics (`rail` | `display`, conteo solo CSS), TechStack (`chips` | `grid` | `tiles`), Breadcrumb, ProjectNav, TerminalBlock, ExperienceEntry, ExperienceLaneGraph, CertCard, FeaturedCertCard, LogoChip, ConstellationStrip, TechMarquee, NavLinks, PhotoHex, LanguageSwitcher, CaseHeader, CaseToc, CaseCta, ResultsComparison, CaseFigure
-- **organisms/** — HeroSection, ProjectsSection, SkillsSection, ExperienceSection, CertsSection, ContactSection, ProjectCaseStudy (+ `case-sections.ts`: una sola lista de secciones para encabezados, índice y barra), Header, Sidebar (recibe `sections` por props: home o caso), Footer, NotFoundView
+- **molecules/** — ProjectRow, ProjectDrawer (riel de cifras + ficha), ProjectMetrics (`rail` | `display`, conteo solo CSS), TechStack (`chips` | `grid` | `tiles`), Breadcrumb, ProjectNav, TerminalBlock, ExperienceEntry, ExperienceLaneGraph, CertCard, FeaturedCertCard, LogoChip, ConstellationStrip, TechMarquee, NavLinks, PhotoHex, LanguageSwitcher, CaseHeader, CaseToc, CaseCta, ResultsComparison, CaseFigure, ChatMessage (texto de la respuesta: párrafos, listas y solo enlaces del sitio o `mailto:`, nunca HTML)
+- **organisms/** — HeroSection, ProjectsSection, SkillsSection, ExperienceSection, CertsSection, ContactSection, ProjectCaseStudy (+ `case-sections.ts`: una sola lista de secciones para encabezados, índice y barra), Header, Sidebar (recibe `sections` por props: home o caso), Footer, NotFoundView, ChatWidget (botón flotante; carga ChatPanel con `next/dynamic` al abrirlo), ChatPanel (`<dialog>` modal nativo)
 
 `src/app/[lang]/page.tsx` compone todos los organisms en el portfolio single-page.
 
@@ -75,7 +75,7 @@ Datos estaticos tipados en `src/data/` — projects, skills, experience, certifi
 
 ### Types
 
-Interfaces en `src/types/` — Project, ProjectSummary, ProjectCaseStudy, ProjectInfrastructureItem, ProjectComparison, Sector, SectorKey, ProjectLink, ProjectMetric, ProjectStatus, Skill, SkillCategory, Experience, ExperienceEntryData, ExperienceBadge, ExperienceProjectLink, Certification, FeaturedCertification, SocialLink, TerminalLine, NavLink, NotFoundMessage. Fuentes localizadas: `*Source` (ProjectSource, ExperienceSource, CertificationSource…). i18n: `Locale`, `Localized<T>`, `Text`, `Dictionary` (`src/types/i18n.ts`). `Crawler` vive junto a su lista en `src/lib/crawlers.ts`.
+Interfaces en `src/types/` — Project, ProjectSummary, ProjectCaseStudy, ProjectInfrastructureItem, ProjectComparison, Sector, SectorKey, ProjectLink, ProjectMetric, ProjectStatus, Skill, SkillCategory, Experience, ExperienceEntryData, ExperienceBadge, ExperienceProjectLink, Certification, FeaturedCertification, SocialLink, TerminalLine, NavLink, NotFoundMessage. Fuentes localizadas: `*Source` (ProjectSource, ExperienceSource, CertificationSource…). i18n: `Locale`, `Localized<T>`, `Text`, `Dictionary` (`src/types/i18n.ts`). `Crawler` vive junto a su lista en `src/lib/crawlers.ts`. Chat: `ChatMessage`, `ChatErrorCode` (`src/types/chat.ts`).
 
 ### Client vs Server Components
 
@@ -85,6 +85,7 @@ Componentes con `'use client'`:
 - **NavLinks** — estado de link activo
 - **Sidebar** — indicador de seccion activa (`useActiveSection`)
 - **CaseToc** — indice del caso de estudio con la seccion activa (`useActiveSection`)
+- **ChatWidget** / **ChatPanel** — chat con IA (`useChatStream`); el panel se descarga solo al abrirlo
 - **ProjectsSection** — estado del drawer de proyectos
 - **ConstellationStrip** — interaccion de la constelacion de skills
 
@@ -93,7 +94,7 @@ Todo lo demas es Server Component (zero JS al cliente).
 ### SEO
 
 - Metadata por idioma en `[lang]/layout.tsx`; **cada pagina declara sus `alternates` (canonical + hreflang), `openGraph` y `twitter`**. Next fusiona la metadata de forma superficial: si el layout tuviera canonical, todas las subpaginas lo heredarian; si una pagina define `openGraph`, pierde las imagenes del layout (por eso se hace spread de `baseOpenGraph`).
-- JSON-LD con tipos de `schema-dts` en `src/lib/structured-data.ts`, renderizado con el atomo `JsonLd` (escapa `<`). Layout: Person + WebSite (`@id` unico para todos los idiomas, textos localizados). Los empleos anteriores van en `Person.alumniOf` como `OrganizationRole`; las `responsibilities` de `experience.ts` solo viven ahí (no se muestran ni se pasan a `ExperienceEntry`). Home: ProfilePage + ItemList (`@id` por idioma). Proyecto: CreativeWork (con `workTranslation`/`translationOfWork`) + BreadcrumbList.
+- JSON-LD con tipos de `schema-dts` en `src/lib/structured-data.ts`, renderizado con el atomo `JsonLd` (escapa `<`). Layout: Person + WebSite (`@id` unico para todos los idiomas, textos localizados). Los empleos anteriores van en `Person.alumniOf` como `OrganizationRole`; las `responsibilities` de `experience.ts` no se muestran ni se pasan a `ExperienceEntry`: solo viven ahí y en el contexto del chat con IA. Home: ProfilePage + ItemList (`@id` por idioma). Proyecto: CreativeWork (con `workTranslation`/`translationOfWork`) + BreadcrumbList.
 - Sitemap (con `alternates.languages` por URL) y robots.txt generados en `src/app/sitemap.ts` y `src/app/robots.ts` desde los datos.
 - HTML semantico: `<section aria-labelledby>`, `<article>`, `<time datetime>`, skip-to-content link.
 - Heading hierarchy: un solo `<h1>` por pagina, `<h2>` por seccion, `<h3>` en cards.
@@ -107,6 +108,17 @@ Para ChatGPT, Claude, Gemini, Perplexity y Copilot no hace falta nada especial m
 - **`/llms.txt`** (`src/app/llms.txt/route.ts`, `getLlmsTxt`): índice con formato llmstxt.org, generado de los datos (un proyecto nuevo aparece solo). Es especulativo: ningún proveedor confirma que lo lea.
 - **IndexNow**: clave pública en `public/<32 hex>.txt` (un solo archivo; el script la encuentra solo) y `scripts/indexnow.mjs`.
 
+### Chat con IA
+
+Botón flotante en la home y los casos (`ChatWidget` en `[lang]/layout.tsx`) para preguntar sobre el contenido del sitio, incluidas preguntas abiertas (resúmenes, comparaciones, encaje con un rol). Proveedor: **Cloudflare Workers AI, plan gratis** (10.000 neuronas/día; al pasarse falla sin cobrar; no entrena ni guarda los datos). Se eligió frente a Gemini gratis (prohíbe atender usuarios del EEE/UK/CH y usa los datos para entrenar), OpenAI (solo regala tokens si se comparten los datos para entrenar) y Claude API (sin plan gratis; Haiku 5.5 sería la mejora de calidad por unos $5 prepagados).
+- **Flujo**: `useChatStream` → `POST /api/chat` (`src/app/api/chat/route.ts`: mismo origen, validación de `src/lib/chat/validate.ts`, historial de 6 turnos con roles alternados) → `streamChat` (`src/lib/chat/provider.ts`: endpoint compatible con OpenAI, `stream: true`, ignora `reasoning_content`) → texto plano en streaming. Errores al panel solo como `quota` / `unavailable`. **No registrar el contenido** de preguntas ni respuestas (solo códigos de estado).
+- **Contexto** (`src/lib/chat/context.ts`, sin RAG: cabe entero, ~12k tokens por idioma): hechos calculados (`facts.ts`: conteos por tecnología, empresas, credenciales; los años y el total de proyectos se citan de la página, no se calculan), lista de páginas enlazables, el Markdown de la home y de cada caso con `getHomeMarkdown`/`getProjectMarkdown` en modo `{ links: "html" }` y las `responsibilities` de la experiencia. Las reglas del modelo están en `prompt.ts` (en inglés; responde en el idioma del visitante). Un proyecto nuevo entra solo.
+- **Configuración** (`src/lib/chat/config.ts`, `.env.example`): `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_AI_API_TOKEN` (permisos Workers AI Read/Edit, nunca `NEXT_PUBLIC_`); opcionales `CHAT_MODEL` (por defecto `@cf/google/gemma-4-26b-a4b-it`), `CHAT_BASE_URL` y `CHAT_ENABLED=false`. Sin credenciales el widget no se renderiza; como el layout es estático, cambiar estas variables pide un nuevo deploy. Límites compartidos cliente/servidor en `src/lib/chat/limits.ts`.
+- **Seguridad**: cuenta de Cloudflare en Workers Free sin método de pago; regla de rate limit del firewall de Vercel sobre `/api/chat` (Hobby permite 1); `robots.ts` hace `disallow: /api/` en los dos grupos. `next.config.ts` incluye `public/files` en la función del chat porque `getCvLink` comprueba el PDF en tiempo de ejecución.
+- **Razonamiento** (`provider.ts`): Gemma 4 razona por defecto y se deja encendido a propósito (`chat_template_kwargs.enable_thinking: true`, solo para modelos `@cf/`) por la calidad en preguntas abiertas. El razonamiento llega en `reasoning_content` (se ignora, nunca se muestra ni se reenvía en el historial) y **cuenta como tokens de salida**: por eso `max_completion_tokens: 4096` (con 800 el razonamiento lo agotaba y la respuesta llegaba vacía). Muestreo recomendado por Google: `temperature: 1.0`, `top_p: 0.95`. Timeouts: 110 s hacia el proveedor y `maxDuration = 120` (Hobby con Fluid compute permite 300). El panel muestra "Pensando…" hasta el primer fragmento de texto.
+- **Registro** (solo números y códigos): `[chat] neuronas=… tokens_salida=… finish=…` por respuesta (`stream_options.include_usage`), `[chat] Respuesta sin texto (finish_reason=…)` si no llegó texto y el estado y código de error del proveedor. Un 429 con código `3036` (cuota diaria) → `quota`; otros 429 (`3040`, saturación) → `unavailable`.
+- **Cambiar de proveedor**: otra implementación de `streamChat` con la misma firma (para Claude, con el SDK oficial `@anthropic-ai/sdk`, no el endpoint compatible con OpenAI).
+
 ### Path Alias
 
 `@/*` → `./src/*` (tsconfig.json).
@@ -117,6 +129,7 @@ Para ChatGPT, Claude, Gemini, Perplexity y Copilot no hace falta nada especial m
 - Con `npm run start`: `/es` → 308 `/`, `/es/projects/x` → 308 `/proyectos/x`, URLs desconocidas → 404 bilingüe
 - `view-source:` debe mostrar todo el contenido pre-renderizado (no depender de JS)
 - `/index.md`, `/en/index.md`, `/proyectos/<slug>.md` y la home o un caso con `Accept: text/markdown` → 200 `text/markdown` con `Link rel="canonical"`; sin el header → HTML. `/llms.txt` → 200 `text/plain`
+- Chat (con `.env.local`, o `CHAT_BASE_URL` apuntando a un mock compatible con OpenAI): `/api/chat` figura como dinámica (ƒ); POST válido → texto en streaming; `Origin` ajeno → 403; pregunta de más de 500 caracteres, rol `system` o `locale` desconocido → 400; GET → 405; 429 del proveedor → `{"error":"quota"}`. Sin credenciales no hay botón en el HTML. Probar preguntas de conteo, abiertas, fuera de tema y de datos ausentes (salario, inglés) en es y en
 - Responsive: 320px, 768px, 1024px, 1440px
 - `prefers-reduced-motion` debe desactivar animaciones
 - Lighthouse target: 95+ en Performance, Accessibility, SEO, Best Practices

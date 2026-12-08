@@ -122,6 +122,32 @@ export const es: Dictionary = {
     llmsNote:
       "Portafolio bilingüe (español e inglés). Cada página tiene una versión Markdown: agrega .md a la URL o pide Accept: text/markdown.",
   },
+  chat: {
+    open: "Pregúntale a la IA",
+    title: "Asistente del portafolio",
+    intro:
+      "Pregunta lo que quieras sobre los proyectos, la experiencia, las skills o las certificaciones de Linda.",
+    suggestionsLabel: "Preguntas sugeridas",
+    suggestions: [
+      "¿En cuántos proyectos ha usado Next.js?",
+      "Resume su perfil en 3 puntos",
+      "¿Qué ha hecho en el sector construcción?",
+    ],
+    inputLabel: "Tu pregunta",
+    placeholder: "Escribe tu pregunta…",
+    send: "Enviar",
+    stop: "Detener",
+    close: "Cerrar el chat",
+    you: "Tú",
+    assistant: "Asistente",
+    waiting: "Pensando…",
+    disclaimer:
+      "Respuestas generadas con IA a partir del contenido de este sitio; pueden contener errores. No compartas datos personales.",
+    errorQuota: "El asistente alcanzó su límite de uso por hoy. Vuelve mañana o escríbele a Linda.",
+    errorUnavailable: "El asistente no está disponible en este momento. Inténtalo de nuevo o escríbele a Linda.",
+    contactLink: "Enviar un correo",
+    newTab: "(abre en otra pestaña)",
+  },
   notFound: {
     title: "Página no encontrada",
     back: "← Volver al inicio",

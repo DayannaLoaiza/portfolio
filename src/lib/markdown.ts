@@ -19,6 +19,16 @@ import type { Project } from "@/types/project";
  * `responsibilities` de la experiencia ni textos que solo viven en el JSON-LD.
  */
 
+/**
+ * A donde apuntan los enlaces entre paginas: `markdown` (las versiones `.md`,
+ * para agentes) o `html` (las paginas, para el contexto del chat, cuyas
+ * respuestas leen personas). Con `html` se omiten los enlaces a la propia
+ * pagina y a sus otros idiomas.
+ */
+export interface MarkdownOptions {
+  links?: "markdown" | "html";
+}
+
 const link = (label: string, path: string) => `[${label}](${absoluteUrl(path)})`;
 const bullets = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
 const field = (label: string, value: string) => `- **${label}:** ${value}`;
@@ -41,13 +51,18 @@ function heroTagline(t: Dictionary): string {
   return `${t.hero.taglineTop} ${t.hero.taglineBottom.map((s) => s.text).join("")}`;
 }
 
+/** Enlace a otra pagina del sitio segun `MarkdownOptions.links`. */
+function pageLink(label: string, path: string, opts: MarkdownOptions): string {
+  return link(label, opts.links === "html" ? path : toMarkdownPath(path));
+}
+
 function joinBlocks(blocks: (string | false | undefined)[]): string {
   return `${blocks.filter(Boolean).join("\n\n")}\n`;
 }
 
 /* ---------- Home ---------- */
 
-function projectsBlock(projects: Project[], t: Dictionary): string {
+function projectsBlock(projects: Project[], t: Dictionary, opts: MarkdownOptions): string {
   const items = projects.map((p) =>
     [
       `### ${p.title} — ${p.subtitle}`,
@@ -57,7 +72,12 @@ function projectsBlock(projects: Project[], t: Dictionary): string {
         field(t.markdown.role, p.role),
         field(t.markdown.year, p.year),
         field(t.markdown.stack, p.techKeys.map((k) => techNames[k] ?? k).join(", ")),
-        field(t.markdown.caseStudy, `${link(p.title, toMarkdownPath(p.href))} · ${absoluteUrl(p.href)}`),
+        field(
+          t.markdown.caseStudy,
+          opts.links === "html"
+            ? link(p.title, p.href)
+            : `${link(p.title, toMarkdownPath(p.href))} · ${absoluteUrl(p.href)}`,
+        ),
       ].join("\n"),
     ].join("\n\n"),
   );
@@ -71,12 +91,17 @@ function skillsBlock(t: Dictionary): string {
   return [`## ${t.skills.title}`, rows.join("\n")].join("\n\n");
 }
 
-function experienceBlock(locale: Locale, t: Dictionary, projects: Project[]): string {
+function experienceBlock(
+  locale: Locale,
+  t: Dictionary,
+  projects: Project[],
+  opts: MarkdownOptions,
+): string {
   const items = getExperiences(locale, t.experience).map((exp) => {
     const cases = (exp.projectIds ?? [])
       .map((id) => projects.find((p) => p.id === id))
       .filter((p): p is Project => Boolean(p))
-      .map((p) => link(p.title, toMarkdownPath(p.href)));
+      .map((p) => pageLink(p.title, p.href, opts));
     return [
       `### ${exp.role} — ${exp.company}`,
       [
@@ -111,7 +136,7 @@ function contactBlock(locale: Locale, t: Dictionary): string {
   return [`## ${t.contact.title}`, t.contact.text, links.join("\n")].join("\n\n");
 }
 
-export function getHomeMarkdown(locale: Locale): string {
+export function getHomeMarkdown(locale: Locale, opts: MarkdownOptions = {}): string {
   const t = getDictionary(locale);
   const projects = getProjects(locale);
   const facts = getTerminalLines(locale)
@@ -122,10 +147,10 @@ export function getHomeMarkdown(locale: Locale): string {
     `# ${FULL_NAME}`,
     `> ${t.meta.homeDescription}`,
     `${heroTagline(t)}\n\n${bullets(facts)}`,
-    pageLinks(locale, homePath, t.markdown).join("\n"),
-    projectsBlock(projects, t),
+    opts.links !== "html" && pageLinks(locale, homePath, t.markdown).join("\n"),
+    projectsBlock(projects, t, opts),
     skillsBlock(t),
-    experienceBlock(locale, t, projects),
+    experienceBlock(locale, t, projects, opts),
     certsBlock(locale, t),
     contactBlock(locale, t),
   ]);
@@ -151,7 +176,11 @@ function caseSectionBody(id: CaseSectionId, project: Project): string {
   }
 }
 
-export function getProjectMarkdown(project: Project, locale: Locale): string {
+export function getProjectMarkdown(
+  project: Project,
+  locale: Locale,
+  opts: MarkdownOptions = {},
+): string {
   const t = getDictionary(locale);
   const m = t.markdown;
   const externalLinks = project.links.filter((l) => l.type !== "case-study");
@@ -165,8 +194,12 @@ export function getProjectMarkdown(project: Project, locale: Locale): string {
       field(m.year, project.year),
       field(m.status, project.private ? `${project.status.label} · ${t.common.privateCode}` : project.status.label),
       field(m.stack, project.techKeys.map((k) => techNames[k] ?? k).join(", ")),
-      ...pageLinks(locale, getProjectPathResolver(project.id), m),
-      field(t.common.home, link(FULL_NAME, toMarkdownPath(homePath(locale)))),
+      ...(opts.links === "html"
+        ? [field(m.caseStudy, absoluteUrl(project.href))]
+        : [
+            ...pageLinks(locale, getProjectPathResolver(project.id), m),
+            field(t.common.home, link(FULL_NAME, toMarkdownPath(homePath(locale)))),
+          ]),
     ].join("\n"),
     htmlToMarkdown(project.description),
     project.metrics.length > 0 &&

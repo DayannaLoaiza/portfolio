@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   },
   compress: true,
   poweredByHeader: false,
+  // El contexto del chat comprueba en tiempo de ejecucion que exista el CV de
+  // cada idioma (`src/lib/cv.ts`); la funcion de `/api/chat` necesita los PDF.
+  outputFileTracingIncludes: {
+    "/api/chat": ["./public/files/**/*"],
+  },
   experimental: {
     // Con el root layout bajo `app/[lang]`, las URLs sin ruta necesitan
     // `app/global-not-found.tsx` para mostrar el 404 propio.

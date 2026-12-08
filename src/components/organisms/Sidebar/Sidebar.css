@@ -25,49 +25,56 @@
 .sidebar__dots {
   display: flex;
   flex-direction: column;
-  gap: 6px;
   align-items: center;
-  margin-top: 8px;
 }
 
+/*
+ * Cada enlace mide 24x24 (area minima de WCAG 2.5.8); el punto visible es el
+ * ::before. Sin gap: los centros quedan a 24px, la separacion que pide la norma.
+ */
 .sidebar__sdot {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sidebar__sdot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 4px;
   height: 4px;
+  margin: -2px 0 0 -2px;
   border-radius: 50%;
   background-color: var(--color-border);
   transition: background-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
-  cursor: pointer;
-  /* Area tactil sin cambiar el tamaño visible del punto. */
-  position: relative;
-  display: block;
-  text-decoration: none;
 }
 
-.sidebar__sdot::after {
-  content: "";
-  position: absolute;
-  inset: -4px -10px;
-}
-
-.sidebar__sdot:hover {
+.sidebar__sdot:hover::before {
   background-color: var(--color-text-muted);
   transform: scale(1.5);
 }
 
-.sidebar__sdot--active {
+.sidebar__sdot--active::before {
   background-color: var(--color-accent);
   box-shadow: 0 0 6px rgba(var(--color-accent-rgb), 0.5);
   transform: scale(1.25);
 }
 
-.sidebar__sdot--active:hover {
+.sidebar__sdot--active:hover::before {
   background-color: var(--color-accent);
 }
 
 .sidebar__label {
   font-family: var(--font-mono);
   font-size: 9px;
-  color: var(--color-border);
+  /* Texto pequeño: muted (7,8:1 sobre la barra); --color-border daba 1,85:1. */
+  color: var(--color-text-muted);
   writing-mode: vertical-rl;
   text-orientation: mixed;
   transform: rotate(180deg);

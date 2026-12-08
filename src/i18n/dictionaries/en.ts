@@ -123,6 +123,31 @@ export const en: Dictionary = {
     llmsNote:
       "Bilingual portfolio (Spanish and English). Every page has a Markdown version: append .md to the URL or send Accept: text/markdown.",
   },
+  chat: {
+    open: "Ask the AI",
+    title: "Portfolio assistant",
+    intro: "Ask anything about Linda's projects, experience, skills, or certifications.",
+    suggestionsLabel: "Suggested questions",
+    suggestions: [
+      "How many projects has she built with Next.js?",
+      "Summarize her profile in 3 points",
+      "What has she done in the construction sector?",
+    ],
+    inputLabel: "Your question",
+    placeholder: "Type your question…",
+    send: "Send",
+    stop: "Stop",
+    close: "Close the chat",
+    you: "You",
+    assistant: "Assistant",
+    waiting: "Thinking…",
+    disclaimer:
+      "AI-generated answers based on this site's content; they may contain errors. Don't share personal information.",
+    errorQuota: "The assistant has reached today's usage limit. Come back tomorrow or email Linda.",
+    errorUnavailable: "The assistant isn't available right now. Try again or email Linda.",
+    contactLink: "Send an email",
+    newTab: "(opens in a new tab)",
+  },
   notFound: {
     title: "Page not found",
     back: "← Back to home",

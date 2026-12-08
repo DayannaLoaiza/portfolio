@@ -12,6 +12,8 @@
 }
 
 .language-switcher__link {
+  /* Contiene el nombre oculto (.u-sr-only, absoluto). */
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 28px;

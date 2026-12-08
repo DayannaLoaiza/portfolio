@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/atoms/JsonLd/JsonLd";
+import { ChatWidget } from "@/components/organisms/ChatWidget/ChatWidget";
+import { CONTACT_EMAIL } from "@/data/social";
 import { LOCALES, LOCALE_META, hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { isChatEnabled } from "@/lib/chat/config";
 import { getSiteGraph } from "@/lib/structured-data";
 import {
   FULL_NAME,
@@ -82,6 +85,15 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {t.common.skipToContent}
         </a>
         {children}
+        {/* Sin credenciales del proveedor (o con CHAT_ENABLED=false) el chat no se renderiza. */}
+        {isChatEnabled() && (
+          <ChatWidget
+            locale={lang}
+            t={t.chat}
+            contactHref={`mailto:${CONTACT_EMAIL}`}
+            siteUrl={SITE_URL}
+          />
+        )}
       </body>
     </html>
   );

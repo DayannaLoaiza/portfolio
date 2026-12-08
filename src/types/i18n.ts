@@ -142,6 +142,29 @@ export interface Dictionary {
     /** Nota de `/llms.txt` (solo se usa la del idioma x-default). */
     llmsNote: string;
   };
+  /** Chat con IA sobre el contenido del sitio (boton flotante y panel). */
+  chat: {
+    open: string;
+    title: string;
+    intro: string;
+    suggestionsLabel: string;
+    suggestions: [string, string, string];
+    inputLabel: string;
+    placeholder: string;
+    send: string;
+    stop: string;
+    close: string;
+    /** Nombres accesibles de cada turno. */
+    you: string;
+    assistant: string;
+    waiting: string;
+    disclaimer: string;
+    errorQuota: string;
+    errorUnavailable: string;
+    contactLink: string;
+    /** Aviso de que un enlace abre en otra pestaña (lectores de pantalla). */
+    newTab: string;
+  };
   notFound: {
     title: string;
     back: string;

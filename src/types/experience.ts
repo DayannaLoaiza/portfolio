@@ -32,7 +32,8 @@ export interface Experience {
   badges: ExperienceBadge[];
   /**
    * Funciones del CV para roles sin casos de estudio. No se muestran en la
-   * interfaz: alimentan el JSON-LD de Person (`alumniOf` → OrganizationRole).
+   * interfaz: alimentan el JSON-LD de Person (`alumniOf` → OrganizationRole)
+   * y el contexto del chat con IA (`src/lib/chat/context.ts`).
    */
   responsibilities?: string[];
   /** Ids de `projects` hechos en este rol: enlazan a sus casos de estudio. */
