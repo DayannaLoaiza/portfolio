@@ -2,7 +2,7 @@
 
 Portafolio web profesional de **Linda Loaiza**.
 
-Sitio single-page con dark theme estilo terminal/GitHub, construido con enfoque en **SEO**, **rendimiento** y **accesibilidad**.
+Sitio single-page bilingüe (español e inglés) con dark theme estilo terminal/GitHub, construido con enfoque en **SEO**, **rendimiento** y **accesibilidad**.
 
 ## Stack Tecnologico
 
@@ -38,11 +38,15 @@ Abrir [http://localhost:3000](http://localhost:3000) en el navegador.
 ```
 src/
 ├── app/                    # Next.js App Router
-│   ├── layout.tsx          # Root layout: fuentes, metadata, JSON-LD
-│   ├── page.tsx            # Composicion de todas las secciones
-│   ├── sitemap.ts          # Sitemap auto-generado
-│   ├── robots.ts           # robots.txt auto-generado
-│   └── not-found.tsx       # Pagina 404
+│   ├── [lang]/             # Un arbol por idioma: es (sin prefijo) y en (/en)
+│   │   ├── layout.tsx      # Root layout: <html lang>, fuentes, metadata, JSON-LD
+│   │   ├── page.tsx        # Composicion de todas las secciones
+│   │   └── projects/[slug] # Casos de estudio (/proyectos/... y /en/projects/...)
+│   ├── global-not-found.tsx # 404 bilingue
+│   ├── sitemap.ts          # Sitemap con alternativas por idioma
+│   └── robots.ts           # robots.txt auto-generado
+│
+├── i18n/                   # Idiomas, rutas localizadas y diccionarios de interfaz
 │
 ├── components/             # Atomic Design
 │   ├── atoms/              # Badge, Button, Tag, SocialIcon, SectionTitle

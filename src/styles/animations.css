@@ -129,3 +129,20 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Barrido de color del texto (filas de proyecto, "Siguiente" del caso). */
+@property --sweep-pct {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes sweep-in {
+  from { --sweep-pct: 0%; }
+  to { --sweep-pct: 100%; }
+}
+
+@keyframes sweep-out {
+  from { --sweep-pct: 100%; }
+  to { --sweep-pct: 0%; }
+}

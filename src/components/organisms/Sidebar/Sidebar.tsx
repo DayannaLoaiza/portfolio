@@ -1,47 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { SocialIcon } from "@/components/atoms/SocialIcon/SocialIcon";
-import { socialLinks } from "@/data/social";
+import { useActiveSection } from "@/hooks/useActiveSection";
+import type { SocialLink } from "@/types/common";
 import "./Sidebar.css";
 
-const SECTIONS = ["home", "projects", "skills", "experience", "contact"];
+export interface SidebarSection {
+  id: string;
+  label: string;
+}
 
-export function Sidebar() {
-  const [activeIndex, setActiveIndex] = useState(0);
+interface SidebarProps {
+  /** Nombre accesible de la barra completa. */
+  label: string;
+  /** Nombre accesible de la navegacion por secciones. */
+  sectionsLabel: string;
+  /** Secciones de la pagina, en orden (home o caso de estudio). */
+  sections: SidebarSection[];
+  socialLinks: SocialLink[];
+}
 
-  useEffect(() => {
-    const sectionElements = SECTIONS.map((id) => document.getElementById(id));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = SECTIONS.indexOf(entry.target.id);
-            if (index !== -1) setActiveIndex(index);
-          }
-        });
-      },
-      { rootMargin: "-40% 0px -40% 0px", threshold: 0 }
-    );
-
-    sectionElements.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
+export function Sidebar({ label, sectionsLabel, sections, socialLinks }: SidebarProps) {
+  const activeIndex = useActiveSection(sections.map((s) => s.id));
 
   return (
-    <aside className="sidebar" aria-label="Section navigation and social links">
-      <div className="sidebar__dot" />
-      <nav className="sidebar__dots" aria-label="Section indicators">
-        {SECTIONS.map((id, i) => (
+    <aside className="sidebar" aria-label={label}>
+      <div className="sidebar__dot" aria-hidden="true" />
+      <nav className="sidebar__dots" aria-label={sectionsLabel}>
+        {sections.map(({ id, label: sectionLabel }, i) => (
           <a
             key={id}
             href={`#${id}`}
             className={`sidebar__sdot${i === activeIndex ? " sidebar__sdot--active" : ""}`}
-            aria-label={id}
+            aria-label={sectionLabel}
             aria-current={i === activeIndex ? "true" : undefined}
           />
         ))}

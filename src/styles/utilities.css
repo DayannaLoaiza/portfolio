@@ -27,3 +27,52 @@
 .u-skip-link:focus {
   top: 0;
 }
+
+/*
+ * Texto con barrido de color al pasar el cursor por su contenedor
+ * (`.u-sweep-host`). Reposo: --color-text-rest; final: acento.
+ */
+.u-sweep-text {
+  background: linear-gradient(
+    to right,
+    var(--sweep-to, var(--color-accent)) 0%,
+    var(--sweep-to, var(--color-accent)) var(--sweep-pct, 0%),
+    var(--sweep-from, var(--color-text-rest)) var(--sweep-pct, 0%),
+    var(--sweep-from, var(--color-text-rest)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sweep-out 550ms linear forwards;
+}
+
+.u-sweep-host:hover .u-sweep-text,
+.u-sweep-host:focus-visible .u-sweep-text {
+  animation: sweep-in 950ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-sweep-text {
+    background: none;
+    -webkit-text-fill-color: var(--sweep-from, var(--color-text-rest));
+  }
+
+  .u-sweep-host:hover .u-sweep-text,
+  .u-sweep-host:focus-visible .u-sweep-text {
+    -webkit-text-fill-color: var(--sweep-to, var(--color-accent));
+  }
+}
+
+/* Ancho de contenido del diseño L (1180px de contenido + margen lateral). */
+.u-container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--section-padding-x));
+  margin-inline: auto;
+  padding-inline: var(--section-padding-x);
+}
+
+@media (max-width: 768px) {
+  .u-container {
+    padding-inline: var(--space-4);
+  }
+}

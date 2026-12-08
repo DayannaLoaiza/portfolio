@@ -1,7 +1,12 @@
 import Image from "next/image";
 import "./PhotoHex.css";
 
-export function PhotoHex() {
+interface PhotoHexProps {
+  alt: string;
+  status: string;
+}
+
+export function PhotoHex({ alt, status }: PhotoHexProps) {
   return (
     <div className="photo-hex">
       <div className="photo-hex__wrap">
@@ -10,10 +15,10 @@ export function PhotoHex() {
             <polygon
               points="95,3 183,49 183,161 95,207 7,161 7,49"
               fill="none"
-              stroke="#00FFC8"
+              stroke="currentColor"
               strokeWidth="1"
               strokeDasharray="7 5"
-              opacity="0.38"
+              opacity="0.5"
             />
           </svg>
         </div>
@@ -22,10 +27,10 @@ export function PhotoHex() {
             <polygon
               points="95,13 173,56 173,154 95,197 17,154 17,56"
               fill="none"
-              stroke="#7B61FF"
+              stroke="currentColor"
               strokeWidth="0.75"
               strokeDasharray="3 9"
-              opacity="0.22"
+              opacity="0.45"
             />
           </svg>
         </div>
@@ -33,9 +38,9 @@ export function PhotoHex() {
           <div className="photo-hex__photo">
             <Image
               src="/og-image.webp"
-              alt="Linda Dayanna Loaiza, Software Engineer y Full Stack Developer"
-              width={176}
-              height={194}
+              alt={alt}
+              width={222}
+              height={245}
               className="photo-hex__img"
               priority
             />
@@ -52,7 +57,7 @@ export function PhotoHex() {
         <span className="photo-hex__role">Software Engineer</span>
         <div className="photo-hex__status">
           <span className="photo-hex__status-dot" />
-          <span className="photo-hex__status-text">let&apos;s connect</span>
+          <span className="photo-hex__status-text">{status}</span>
         </div>
       </div>
     </div>

@@ -1,0 +1,70 @@
+.chat-widget {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px 10px 14px;
+  border: 0.5px solid var(--color-accent-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-sidebar);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(var(--color-accent-rgb), 0.12);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-accent);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.chat-widget:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35), var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+.chat-widget:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.chat-widget__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* En movil queda solo el icono; el texto sigue siendo el nombre accesible. */
+@media (max-width: 600px) {
+  .chat-widget {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .chat-widget__icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .chat-widget__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-widget,
+  .chat-widget:hover {
+    transition: none;
+    transform: none;
+  }
+}

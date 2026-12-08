@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import { useState, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { TerminalLine } from "@/types/common";
 
 interface UseTypewriterOptions {
@@ -11,7 +11,12 @@ interface UseTypewriterOptions {
 }
 
 interface TypewriterState {
-  visibleLines: { text: string; type: "cmd" | "out"; complete: boolean }[];
+  visibleLines: {
+    text: string;
+    type: "cmd" | "out";
+    highlight?: string;
+    complete: boolean;
+  }[];
   isComplete: boolean;
 }
 
@@ -31,24 +36,33 @@ export function useTypewriter({
   lineDelay = 550,
   startDelay = 900,
 }: UseTypewriterOptions): TypewriterState {
+  /*
+   * Durante la hidratacion vale `false` (snapshot del servidor) y despues el
+   * valor real del navegador. Por eso las lineas completas se derivan en cada
+   * render en vez de fijarse en el estado inicial: si se inicializara el
+   * estado con este valor, quedaria vacio para siempre con movimiento reducido.
+   */
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotion,
     () => false
   );
 
+  const allLines = useMemo<TypewriterState["visibleLines"]>(
+    () =>
+      lines.map((line) => ({
+        text: line.text,
+        type: line.type,
+        highlight: line.highlight,
+        complete: true,
+      })),
+    [lines]
+  );
+
   const [visibleLines, setVisibleLines] = useState<
     TypewriterState["visibleLines"]
-  >(() =>
-    prefersReducedMotion
-      ? lines.map((line) => ({
-          text: line.text,
-          type: line.type,
-          complete: true,
-        }))
-      : []
-  );
-  const [isComplete, setIsComplete] = useState(prefersReducedMotion);
+  >([]);
+  const [isComplete, setIsComplete] = useState(false);
   const abortRef = useRef(false);
 
   useEffect(() => {
@@ -102,7 +116,12 @@ export function useTypewriter({
           flushToState();
           await sleep(lineDelay);
         } else {
-          linesBuffer.push({ text: line.text, type: "out", complete: true });
+          linesBuffer.push({
+            text: line.text,
+            type: "out",
+            highlight: line.highlight,
+            complete: true,
+          });
           flushToState();
           await sleep(120);
         }
@@ -118,6 +137,11 @@ export function useTypewriter({
       cancelAnimationFrame(rafId);
     };
   }, [lines, typingSpeed, lineDelay, startDelay, prefersReducedMotion]);
+
+  // Movimiento reducido: todas las lineas de una vez, sin animacion.
+  if (prefersReducedMotion) {
+    return { visibleLines: allLines, isComplete: true };
+  }
 
   return { visibleLines, isComplete };
 }

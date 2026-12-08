@@ -1,0 +1,11 @@
+.main-content {
+  margin-left: var(--sidebar-width);
+  position: relative;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+  }
+}

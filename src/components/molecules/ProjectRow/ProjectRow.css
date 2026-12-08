@@ -1,5 +1,13 @@
 .project-row {
-  border-bottom: 0.5px solid var(--color-bg-tertiary);
+  /* Reset de <button>: la fila ocupa todo el ancho y hereda tipografia. */
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  border-bottom: 0.5px solid var(--color-border-subtle);
   padding: 0 0 0 28px;
   cursor: pointer;
   position: relative;
@@ -23,22 +31,36 @@
 }
 
 .project-row:hover:not(.project-row--active) {
-  background: rgba(255, 255, 255, 0.012);
+  background: rgba(234, 242, 251, 0.03);
 }
 
 .project-row--active {
-  background: rgba(0, 255, 200, 0.018);
+  background: rgba(var(--color-accent-rgb), 0.06);
+}
+
+/* El contenedor recorta con overflow: el contorno va hacia dentro. */
+.project-row:focus-visible {
+  outline-offset: -2px;
 }
 
 /* ── Inner ── */
 
 .project-row__inner {
   display: grid;
-  grid-template-columns: 44px 1fr;
+  grid-template-columns: 44px minmax(0, 1fr);
   gap: 0 12px;
   align-items: center;
-  padding: 18px 20px 18px 0;
+  padding: 20px 22px 20px 0;
   transition: padding 380ms ease;
+}
+
+.project-row__inner--compact {
+  padding: 14px 16px 14px 0;
+}
+
+.project-row__body {
+  display: block;
+  min-width: 0;
 }
 
 /* ── Index ── */
@@ -46,16 +68,15 @@
 .project-row__idx {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #1a2630;
+  color: var(--color-text-rest);
   user-select: none;
-  flex-shrink: 0;
   align-self: start;
-  padding-top: 4px;
+  padding-top: 10px;
   transition: color 260ms, font-size 380ms;
 }
 
 .project-row:hover .project-row__idx {
-  color: rgba(0, 255, 200, 0.4);
+  color: rgba(var(--color-accent-rgb), 0.75);
 }
 
 .project-row--active .project-row__idx {
@@ -63,74 +84,38 @@
 }
 
 .project-row__idx--compact {
-  font-size: 10px;
+  font-size: 11px;
+  padding-top: 3px;
 }
 
-/* ── Title with sweep animation ── */
+/* ── Titulo con barrido (`.u-sweep-text`, utilities.css) ── */
 
 .project-row__title-wrap {
-  position: relative;
   display: inline-block;
+  max-width: 100%;
   overflow: hidden;
 }
 
 .project-row__title {
-  font-family: var(--font-mono);
-  font-size: 46px;
-  font-weight: 600;
-  color: #1c2530;
-  line-height: 1;
-  letter-spacing: -0.025em;
+  font-family: var(--font-sans);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
   white-space: nowrap;
-  position: relative;
-  z-index: 1;
-  background: linear-gradient(
-    to right,
-    #00ffc8 0%,
-    #00ffc8 var(--sweep-pct, 0%),
-    #1c2530 var(--sweep-pct, 0%),
-    #1c2530 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  padding-bottom: 2px;
   transition: font-size 380ms ease;
-}
-
-.project-row:hover .project-row__title {
-  animation: sweep-in 950ms linear forwards;
 }
 
 .project-row--active .project-row__title {
   animation: none;
-  background: linear-gradient(to right, var(--color-accent) 100%, #1c2530 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.project-row:not(:hover):not(.project-row--active) .project-row__title {
-  animation: sweep-out 550ms linear forwards;
+  background: none;
+  -webkit-text-fill-color: var(--color-accent);
 }
 
 .project-row__title--compact {
-  font-size: 18px;
-}
-
-@property --sweep-pct {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
-}
-
-@keyframes sweep-in {
-  from { --sweep-pct: 0%; }
-  to { --sweep-pct: 100%; }
-}
-
-@keyframes sweep-out {
-  from { --sweep-pct: 100%; }
-  to { --sweep-pct: 0%; }
+  font-size: 19px;
+  letter-spacing: -0.02em;
 }
 
 /* ── Sub row ── */
@@ -138,19 +123,19 @@
 .project-row__sub {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 6px;
+  gap: 10px;
+  margin-top: 8px;
   transition: margin-top 380ms;
 }
 
 .project-row__sub--compact {
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
 .project-row__tech-text {
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-border);
+  font-size: 12px;
+  color: var(--color-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -158,82 +143,111 @@
 }
 
 .project-row:hover .project-row__tech-text {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .project-row--active .project-row__tech-text {
-  color: rgba(0, 255, 200, 0.4);
+  color: rgba(var(--color-accent-rgb), 0.85);
 }
 
 .project-row__sub--compact .project-row__tech-text {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .project-row__year {
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-bg-tertiary);
+  font-size: 12px;
+  color: var(--color-text-muted);
   flex-shrink: 0;
   margin-left: auto;
   transition: color 260ms;
 }
 
 .project-row--active .project-row__year {
-  color: var(--color-border);
+  color: var(--color-accent);
+}
+
+/* Con el detalle abierto la lista se angosta: el año se oculta (ya aparece en
+   el detalle) y las tecnologias ganan ese espacio. En movil la lista es un
+   acordeon a todo el ancho, asi que el año se mantiene. */
+@media (min-width: 769px) {
+  .project-row__sub--compact .project-row__year {
+    display: none;
+  }
 }
 
 .project-row__hint {
   font-family: var(--font-mono);
-  font-size: 9px;
-  color: rgba(0, 255, 200, 0);
+  font-size: 12px;
+  color: rgba(var(--color-accent-rgb), 0);
   transition: color 260ms;
   flex-shrink: 0;
   white-space: nowrap;
 }
 
-.project-row:hover .project-row__hint {
-  color: rgba(0, 255, 200, 0.35);
+.project-row:hover .project-row__hint,
+.project-row:focus-visible .project-row__hint {
+  color: var(--color-accent);
 }
 
 /* ── Responsive ── */
+
+@media (max-width: 1024px) {
+  .project-row__title {
+    font-size: 38px;
+  }
+
+  .project-row__title--compact {
+    font-size: 17px;
+  }
+}
 
 @media (max-width: 768px) {
   .project-row {
     padding-left: 16px;
   }
 
-  .project-row__inner {
-    grid-template-columns: 28px 1fr;
+  .project-row__inner,
+  .project-row__inner--compact {
+    grid-template-columns: 28px minmax(0, 1fr);
     gap: 0 10px;
     padding: 14px 14px 14px 0;
   }
 
-  /* Sin esto la pista `1fr` (= minmax(auto, 1fr)) respeta el ancho min-content
-     del titulo en nowrap y se infla, empujando el año fuera del recorte. */
-  .project-row__body {
-    min-width: 0;
+  .project-row__idx,
+  .project-row__idx--compact {
+    padding-top: 5px;
   }
 
   .project-row__title-wrap {
     display: block;
   }
 
-  .project-row__title {
-    font-size: 20px;
-    white-space: normal;
-    /* El `overflow-wrap: break-word` del reset solo cubre p y h1..h6; el titulo
-       es un <span>, asi que necesita el suyo. */
-    overflow-wrap: anywhere;
+  /* Las tecnologias ocupan su propia linea y envuelven en vez de cortarse. */
+  .project-row__sub {
+    flex-wrap: wrap;
+    gap: 4px 10px;
   }
 
+  .project-row__tech-text {
+    flex: 1 1 100%;
+    white-space: normal;
+  }
+
+  .project-row__year {
+    margin-left: 0;
+  }
+
+  .project-row__title,
   .project-row__title--compact {
-    font-size: 16px;
+    font-size: 24px;
+    white-space: normal;
+    /* El `overflow-wrap: break-word` del reset solo cubre p y h1..h6. */
+    overflow-wrap: anywhere;
   }
 }
 
-/* En tactil no hay :hover, asi que el barrido nunca se dispara y el titulo se
-   queda en #1c2530 sobre #0d1117 — un contraste de 1,23:1. Se sustituye el
-   texto recortado sobre gradiente por color plano. */
+/* En tactil no hay :hover y el barrido nunca se dispara: color plano legible. */
 @media (hover: none) {
   .project-row:not(.project-row--active) .project-row__title {
     animation: none;
@@ -241,8 +255,7 @@
     -webkit-text-fill-color: var(--color-text-secondary);
   }
 
-  .project-row__idx,
   .project-row__hint {
-    color: rgba(0, 255, 200, 0.35);
+    color: rgba(var(--color-accent-rgb), 0.75);
   }
 }

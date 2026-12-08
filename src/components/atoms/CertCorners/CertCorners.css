@@ -1,0 +1,22 @@
+.cert-corner {
+  position: absolute;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  border: 0 solid rgb(var(--lc));
+  opacity: 0.35;
+  transition: opacity 260ms, width 260ms var(--ease-out), height 260ms var(--ease-out);
+}
+
+.cert-corner--tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; }
+.cert-corner--tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
+.cert-corner--bl { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; }
+.cert-corner--br { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
+
+/* Se agrandan al pasar por la credencial que las contiene. */
+:hover > .cert-corner {
+  opacity: 1;
+  width: 16px;
+  height: 16px;
+}
+

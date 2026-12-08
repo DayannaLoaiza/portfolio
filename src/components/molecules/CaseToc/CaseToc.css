@@ -1,0 +1,55 @@
+.case-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.case-toc__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.case-toc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 0.5px solid var(--color-border);
+}
+
+.case-toc__link {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  margin-left: -1px;
+  padding: 9px 0 9px 16px;
+  border-left: 2px solid transparent;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 200ms, border-color 200ms, background 200ms;
+}
+
+.case-toc__num {
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-rest);
+}
+
+.case-toc__link:hover {
+  color: var(--color-text-primary);
+}
+
+.case-toc__link--active {
+  color: var(--color-text-primary);
+  border-left-color: rgb(var(--sc));
+  background: linear-gradient(90deg, rgba(var(--sc), 0.08), transparent);
+}
+
+.case-toc__link--active .case-toc__num {
+  color: rgb(var(--sc));
+}

@@ -1,19 +1,21 @@
 .footer {
   position: relative;
   z-index: 1;
-  padding: 0 var(--section-padding-x);
 }
 
 .footer__bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 0 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 0 28px;
+  border-top: 0.5px solid var(--color-border-subtle);
 }
 
 .footer__left {
   font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  font-size: 12px;
   color: var(--color-text-muted);
   display: flex;
   align-items: center;
@@ -21,31 +23,18 @@
 }
 
 .footer__arrow {
-  color: rgba(0, 255, 200, 0.25);
+  color: var(--color-accent);
 }
 
 .footer__right {
   font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--color-border);
-  display: flex;
-  gap: 16px;
-}
-
-.footer__tech {
-  transition: color var(--transition-fast);
-  cursor: default;
-}
-
-.footer__tech:hover {
+  font-size: 12px;
   color: var(--color-text-muted);
+  display: flex;
+  gap: 14px;
 }
 
 @media (max-width: 768px) {
-  .footer {
-    padding: 0 var(--space-4);
-  }
-
   .footer__bar {
     flex-direction: column;
     gap: var(--space-2);

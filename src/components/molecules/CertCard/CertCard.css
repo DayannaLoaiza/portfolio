@@ -1,120 +1,143 @@
 .cert-card {
-  background: var(--color-bg-secondary);
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 20px 24px;
   border: 0.5px solid var(--color-border);
-  border-radius: var(--radius-xl);
+  border-radius: 14px;
+  background: var(--color-bg-well);
   overflow: hidden;
-  cursor: default;
-  display: flex;
-  transition: border-color 260ms, box-shadow 260ms, transform 260ms;
+  transition: border-color 260ms;
+}
+
+/* Guilloché desde el sello, desvanecido hacia la derecha. */
+.cert-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-radial-gradient(circle at 56px 50%, rgba(var(--lc), 0.1) 0 1px, transparent 1px 8px);
+  -webkit-mask-image: linear-gradient(to right, #000 0, transparent 55%);
+  mask-image: linear-gradient(to right, #000 0, transparent 55%);
+  opacity: 0.6;
+  transition: opacity 300ms;
 }
 
 .cert-card:hover {
-  border-color: rgba(var(--lc), 0.35);
-  box-shadow: 0 0 16px rgba(var(--lc), 0.07), 0 3px 12px rgba(0, 0, 0, 0.2);
-  transform: translateY(-2px);
+  border-color: rgba(var(--lc), 0.5);
 }
 
-/* ── Color strip ── */
-
-.cert-card__strip {
-  width: 3px;
-  flex-shrink: 0;
-  background: rgb(var(--lc));
-  opacity: 0.6;
-  transition: opacity 260ms;
-}
-
-.cert-card:hover .cert-card__strip {
+.cert-card:hover::before {
   opacity: 1;
 }
 
-/* ── Inner layout ── */
-
-.cert-card__inner {
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex: 1;
+.cert-card__seal {
+  position: relative;
+  width: 64px;
+  height: 64px;
 }
 
-/* ── Logo ── */
+.cert-card__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgb(var(--lc));
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  animation: spin-cw 18s linear infinite;
+}
 
-.cert-card__logo {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-lg);
-  background: rgba(var(--lc), 0.1);
-  border: 0.5px solid rgba(var(--lc), 0.2);
+.cert-card:hover .cert-card__ring {
+  animation-duration: 5s;
+}
+
+.cert-card__core {
+  position: absolute;
+  inset: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  transition: all 260ms;
+  border-radius: 50%;
+  background: rgba(var(--lc), 0.12);
+  border: 0.5px solid rgba(var(--lc), 0.45);
 }
 
-.cert-card:hover .cert-card__logo {
-  background: rgba(var(--lc), 0.18);
-  box-shadow: 0 0 10px rgba(var(--lc), 0.15);
+.cert-card__core svg {
+  width: 22px;
+  height: 22px;
+  fill: rgb(var(--lc));
 }
-
-.cert-card__logo svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* ── Info ── */
 
 .cert-card__info {
-  flex: 1;
+  position: relative;
   min-width: 0;
 }
 
 .cert-card__name {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--color-text-primary);
-  margin-bottom: 3px;
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .cert-card__meta {
-  font-size: 11px;
+  margin: 5px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
   color: var(--color-text-muted);
-  display: flex;
+}
+
+.cert-card__stamp {
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
-}
-
-.cert-card__sep {
-  color: var(--color-border);
-}
-
-.cert-card__year {
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px dashed rgba(var(--lc), 0.6);
+  border-radius: 6px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-border);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, rgb(var(--lc)) 60%, #fff);
+  transform: rotate(-4deg);
+  transition: transform 260ms var(--ease-out), background 260ms;
 }
 
-/* ── Badge ── */
-
-.cert-card__badge {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  padding: 3px 8px;
-  border-radius: 20px;
-  flex-shrink: 0;
-  background: rgba(var(--lc), 0.08);
-  color: rgb(var(--lc));
-  border: 0.5px solid rgba(var(--lc), 0.2);
-  transition: all 260ms;
+.cert-card__stamp svg {
+  width: 12px;
+  height: 12px;
 }
 
-.cert-card:hover .cert-card__badge {
-  background: rgba(var(--lc), 0.16);
-  border-color: rgba(var(--lc), 0.4);
+.cert-card:hover .cert-card__stamp {
+  transform: rotate(0);
+  background: rgba(var(--lc), 0.1);
+}
+
+@media (max-width: 480px) {
+  .cert-card {
+    grid-template-columns: 52px minmax(0, 1fr);
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .cert-card__seal {
+    width: 52px;
+    height: 52px;
+  }
+
+  .cert-card__core {
+    inset: 7px;
+  }
+
+  .cert-card__stamp {
+    grid-column: 2;
+    justify-self: start;
+  }
 }

@@ -1,0 +1,61 @@
+.lane-graph {
+  position: relative;
+  height: 100%;
+}
+
+.lane-graph__line {
+  position: absolute;
+  width: 2px;
+  margin-left: -1px;
+  background: rgb(var(--lc));
+}
+
+.lane-graph__line--fade {
+  background: linear-gradient(rgb(var(--lc)), transparent);
+}
+
+.lane-graph__curve {
+  position: absolute;
+  left: 0;
+  overflow: visible;
+}
+
+.lane-graph__curve path {
+  fill: none;
+  stroke-width: 2;
+}
+
+.lane-graph__node {
+  position: absolute;
+  top: 26px;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--color-bg-primary);
+  border: 2px solid rgb(var(--rc));
+  box-shadow: 0 0 0 4px var(--color-bg-primary);
+  transition: transform 220ms var(--ease-out), background 220ms, box-shadow 220ms;
+}
+
+.lane-graph__now {
+  position: absolute;
+  top: 2px;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: rgb(var(--mc));
+  box-shadow: 0 0 0 4px rgba(var(--mc), 0.18);
+}
+
+.lane-graph__now::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(var(--mc), 0.35);
+  animation: ping 1.8s ease-out infinite;
+}

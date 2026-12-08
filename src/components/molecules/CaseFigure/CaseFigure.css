@@ -1,0 +1,1073 @@
+.case-figure {
+  margin: 0;
+  padding: 18px;
+  border-radius: var(--radius-3xl);
+  border: 0.5px solid var(--color-border);
+  background: rgba(13, 39, 64, 0.55);
+}
+
+/* Visor BIM, Design System y Geo Normalizer: sin caja; esquinas de encuadre y
+   fondo interior propio (`--frame-inner`) sobre el fondo del hero. */
+.case-figure--bim-layers,
+.case-figure--atomic-layers,
+.case-figure--route-perspective {
+  --corner: rgba(var(--color-accent-rgb), 0.65);
+  --corner-len: 16px;
+  --corner-w: 1.5px;
+  /* Dentro del encuadre el fondo cambia: mas oscuro y con reticula fina. */
+  --frame-inner:
+    radial-gradient(ellipse at 45% 45%, rgba(var(--color-accent-rgb), 0.06), transparent 70%) no-repeat,
+    linear-gradient(rgba(207, 227, 247, 0.07) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgba(207, 227, 247, 0.07) 1px, transparent 1px) 0 0 / 16px 16px,
+    rgba(13, 39, 64, 0.72);
+
+  border-color: transparent;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--corner), var(--corner)) left top / var(--corner-len) var(--corner-w) no-repeat,
+    linear-gradient(var(--corner), var(--corner)) left top / var(--corner-w) var(--corner-len) no-repeat,
+    linear-gradient(var(--corner), var(--corner)) right top / var(--corner-len) var(--corner-w) no-repeat,
+    linear-gradient(var(--corner), var(--corner)) right top / var(--corner-w) var(--corner-len) no-repeat,
+    linear-gradient(var(--corner), var(--corner)) left bottom / var(--corner-len) var(--corner-w) no-repeat,
+    linear-gradient(var(--corner), var(--corner)) left bottom / var(--corner-w) var(--corner-len) no-repeat,
+    linear-gradient(var(--corner), var(--corner)) right bottom / var(--corner-len) var(--corner-w) no-repeat,
+    linear-gradient(var(--corner), var(--corner)) right bottom / var(--corner-w) var(--corner-len) no-repeat,
+    var(--frame-inner);
+}
+
+.case-figure__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Acotada para que el hero y las cifras quepan en la primera pantalla. */
+  max-height: 330px;
+  overflow: visible;
+}
+
+/* ── Construccion: modelo explotado ── */
+
+.case-figure__layer polygon {
+  fill: rgb(var(--color-accent-rgb));
+  stroke: var(--color-text-primary);
+  stroke-width: 1.4;
+}
+
+.case-figure__layer .case-figure__side {
+  fill-opacity: 0.16;
+}
+
+.case-figure__layer .case-figure__side--dark {
+  fill-opacity: 0.26;
+}
+
+.case-figure__guide {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-dasharray: 3 4;
+}
+
+.case-figure__guide polygon,
+.case-figure__guide path {
+  stroke-dasharray: none;
+}
+
+.case-figure__drop {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-dasharray: 4 5;
+  opacity: 0.45;
+}
+
+.case-figure__cube polygon,
+.case-figure__cube path {
+  fill: rgba(var(--color-accent-rgb), 0.14);
+  stroke: rgb(var(--sc));
+  stroke-width: 1.5;
+}
+
+.case-figure__cube path {
+  fill: none;
+}
+
+/* Incidencias (naranja) y paradas: marcadores que laten. */
+.case-figure__pin {
+  fill: none;
+  stroke: var(--pin-color, #fb923c);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: case-figure-pulse 2.4s ease-out infinite;
+}
+
+.case-figure__pin--lg {
+  stroke-width: 3;
+}
+
+.case-figure__pin-stem {
+  stroke: var(--pin-color, #fb923c);
+  stroke-width: 1.5;
+}
+
+.case-figure__pin-head {
+  fill: var(--pin-color, #fb923c);
+}
+
+@keyframes case-figure-pulse {
+  0% { opacity: 0.9; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+/* Rotulos opcionales de las capas (letra pequeña, mono). */
+.case-figure__labels text {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  fill: var(--color-text-primary);
+}
+
+.case-figure__labels .case-figure__note {
+  font-size: 12px;
+  fill: var(--color-text-muted);
+}
+
+.case-figure__labels .case-figure__marker-label {
+  font-size: 12px;
+  fill: #fdba74;
+}
+
+.case-figure__leader {
+  stroke: rgb(var(--sc));
+  stroke-width: 1;
+}
+
+/* ── Presupuesto: paneles acoplables (la vista de la aplicacion) ── */
+
+/* La ventana es su propio marco: sin el recuadro generico. */
+.case-figure--budget-flow {
+  padding: 0;
+  border: 0;
+  background: none;
+  filter: drop-shadow(0 18px 40px rgba(4, 16, 30, 0.45));
+}
+
+.case-figure__window {
+  fill: rgba(13, 39, 64, 0.94);
+  stroke: var(--color-border);
+}
+
+.case-figure__panel {
+  fill: rgba(18, 53, 82, 0.55);
+  stroke: var(--color-border-subtle);
+}
+
+.case-figure__panel--active {
+  stroke: rgba(var(--color-accent-rgb), 0.45);
+}
+
+.case-figure__rule {
+  stroke: var(--color-border-subtle);
+  stroke-width: 1;
+}
+
+.case-figure__grip circle {
+  fill: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.case-figure__box polygon {
+  fill: rgba(var(--color-accent-rgb), 0.1);
+  stroke: var(--color-text-primary);
+  stroke-width: 1.4;
+}
+
+.case-figure__box .case-figure__side {
+  fill: rgba(var(--color-accent-rgb), 0.16);
+}
+
+.case-figure__box .case-figure__side--dark {
+  fill: rgba(var(--color-accent-rgb), 0.26);
+}
+
+/* Cotas de medicion (volumen, area, longitud). */
+.case-figure__dim path {
+  fill: none;
+  stroke: rgb(var(--sc));
+  stroke-width: 1.4;
+}
+
+.case-figure__db path,
+.case-figure__db ellipse {
+  fill: rgba(var(--color-purple-rgb), 0.12);
+  stroke: var(--color-purple);
+  stroke-width: 1.5;
+}
+
+.case-figure__db path:last-child {
+  fill: none;
+}
+
+.case-figure__bar {
+  fill: var(--color-text-muted);
+  opacity: 0.35;
+}
+
+.case-figure__qty {
+  fill: rgba(var(--sc), 0.3);
+  stroke: rgb(var(--sc));
+  stroke-width: 1;
+}
+
+.case-figure__price {
+  fill: rgba(var(--color-purple-rgb), 0.28);
+  stroke: var(--color-purple);
+  stroke-width: 1;
+}
+
+.case-figure__apu {
+  fill: rgba(var(--color-purple-rgb), 0.1);
+  stroke: var(--color-purple-light);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.case-figure__labels--panels text {
+  font-size: 13px;
+}
+
+.case-figure__labels--panels .case-figure__note {
+  font-size: 11px;
+}
+
+.case-figure__labels--panels .case-figure__note--sm {
+  font-size: 10px;
+}
+
+.case-figure__labels .case-figure__apu-label {
+  font-size: 12px;
+  fill: var(--color-purple-light);
+}
+
+.case-figure__sum {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--color-accent);
+}
+
+.case-figure__total {
+  fill: var(--color-accent);
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: case-figure-total 9s ease-in-out infinite;
+}
+
+/* El total cambia con cada tipo de presupuesto. */
+@keyframes case-figure-total {
+  0% { transform: scaleX(0.55); }
+  33% { transform: scaleX(0.8); }
+  66% { transform: scaleX(1); }
+  100% { transform: scaleX(0.55); }
+}
+
+/* Los tres tipos de presupuesto: la pestana activa se turna cada 3 s. */
+.case-figure__tab {
+  fill: rgba(18, 53, 82, 0.8);
+  stroke: var(--color-border);
+  animation: case-figure-tab 9s steps(1) infinite;
+}
+
+.case-figure__tab--2 {
+  animation-delay: -6s;
+}
+
+.case-figure__tab--3 {
+  animation-delay: -3s;
+}
+
+@keyframes case-figure-tab {
+  0% { fill: rgba(var(--color-accent-rgb), 0.18); stroke: var(--color-accent); }
+  33.3%, 100% { fill: rgba(18, 53, 82, 0.8); stroke: var(--color-border); }
+}
+
+/* Una fila resaltada recorre la tabla, como al revisar el presupuesto. */
+.case-figure__scan {
+  fill: rgba(var(--color-accent-rgb), 0.07);
+  stroke: rgba(var(--color-accent-rgb), 0.35);
+  animation: case-figure-scan 6s ease-in-out infinite;
+}
+
+@keyframes case-figure-scan {
+  0%, 8% { transform: translateY(0); }
+  20%, 28% { transform: translateY(30px); }
+  40%, 48% { transform: translateY(90px); }
+  60%, 68% { transform: translateY(120px); }
+  80%, 100% { transform: translateY(150px); }
+}
+
+/* ── Design System: capas de Atomic Design ── */
+
+.case-figure__atomic .case-figure__plane {
+  fill: rgba(13, 39, 64, 0.9);
+  stroke: var(--color-text-primary);
+  stroke-width: 1.3;
+  animation: case-figure-layer 6s ease-in-out infinite;
+}
+
+.case-figure__atomic .case-figure__side {
+  fill: rgba(var(--color-accent-rgb), 0.16);
+  stroke: var(--color-text-primary);
+  stroke-width: 1;
+}
+
+.case-figure__atomic .case-figure__side--dark {
+  fill: rgba(var(--color-accent-rgb), 0.26);
+}
+
+/* Se arma de abajo arriba: atomos, moleculas y organismos se encienden en orden. */
+.case-figure__atomic--2 .case-figure__plane {
+  animation-delay: 1s;
+}
+
+.case-figure__atomic--3 .case-figure__plane {
+  animation-delay: 2s;
+}
+
+@keyframes case-figure-layer {
+  0%, 30%, 100% { stroke: var(--color-text-primary); }
+  10%, 20% { stroke: var(--color-accent); }
+}
+
+/* Piezas de interfaz proyectadas: el trazo no se deforma con la capa. */
+.case-figure__atomic g * {
+  vector-effect: non-scaling-stroke;
+}
+
+.case-figure__ui-btn {
+  fill: var(--color-accent);
+}
+
+.case-figure__ui-btn-ghost {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.2;
+}
+
+.case-figure__ui-input {
+  fill: rgba(13, 39, 64, 0.9);
+  stroke: var(--color-border);
+  stroke-width: 1.2;
+}
+
+.case-figure__ui-line {
+  fill: var(--color-text-muted);
+  opacity: 0.4;
+}
+
+.case-figure__ui-avatar {
+  fill: rgba(var(--color-purple-rgb), 0.3);
+  stroke: var(--color-purple);
+  stroke-width: 1.2;
+}
+
+.case-figure__ui-card {
+  fill: rgba(18, 53, 82, 0.9);
+  stroke: var(--color-border);
+  stroke-width: 1.2;
+}
+
+.case-figure__ui-head {
+  fill: var(--color-border-subtle);
+}
+
+.case-figure__ui-toggle {
+  fill: rgba(var(--color-accent-rgb), 0.25);
+  stroke: var(--color-accent);
+  stroke-width: 1;
+}
+
+.case-figure__ui-knob {
+  fill: var(--color-accent);
+}
+
+/* ── CO₂ Offset: ciclo de compensacion ── */
+
+.case-figure--offset-cycle {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.case-figure__cycle {
+  fill: rgba(var(--sc), 0.04);
+  stroke: var(--color-border);
+  stroke-width: 1.5;
+}
+
+.case-figure__cycle-flow {
+  fill: none;
+  stroke: rgb(var(--sc));
+  stroke-width: 1.6;
+  stroke-dasharray: 4 8;
+  animation: case-figure-link 1.6s linear infinite;
+}
+
+.case-figure__cycle-packet {
+  fill: rgb(var(--sc));
+  filter: drop-shadow(0 0 5px rgb(var(--sc)));
+}
+
+.case-figure__station {
+  fill: rgba(13, 39, 64, 0.95);
+  stroke: rgb(var(--sc));
+  stroke-width: 1.5;
+}
+
+.case-figure__station--api {
+  stroke: var(--color-amber);
+}
+
+.case-figure__station--tree {
+  stroke: var(--color-leaf);
+}
+
+.case-figure__van {
+  fill: rgba(var(--sc), 0.2);
+  stroke: rgb(var(--sc));
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.case-figure__van--glass {
+  fill: rgba(207, 227, 247, 0.2);
+}
+
+.case-figure__wheel {
+  fill: var(--color-bg-primary);
+  stroke: rgb(var(--sc));
+  stroke-width: 1.5;
+}
+
+.case-figure__co2 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 800;
+  fill: var(--color-text-primary);
+}
+
+.case-figure__api-mark {
+  stroke: var(--color-amber);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* El arbol crece y vuelve a empezar: la compensacion se repite en cada ruta. */
+.case-figure__tree {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: case-figure-grow 6s ease-in-out infinite;
+}
+
+@keyframes case-figure-grow {
+  0%, 10% { transform: scale(0.4); opacity: 0.5; }
+  35%, 85% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.4); opacity: 0.5; }
+}
+
+.case-figure__tree-trunk {
+  stroke: var(--color-leaf);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.case-figure__tree-crown {
+  fill: rgba(var(--color-leaf-rgb), 0.25);
+  stroke: var(--color-leaf);
+  stroke-width: 1.5;
+}
+
+.case-figure__footprint {
+  fill: rgba(169, 196, 224, 0.08);
+  stroke: var(--color-text-muted);
+  stroke-dasharray: 3 4;
+}
+
+.case-figure__labels .case-figure__note--api {
+  fill: var(--color-amber);
+  font-size: 12px;
+}
+
+/* ── Migracion ETL: corrida trazable ── */
+
+.case-figure--run-trace {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.case-figure__run-track {
+  stroke: var(--color-border);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.case-figure__run-flow,
+.case-figure__run-events {
+  fill: none;
+  stroke: rgb(var(--sc));
+  stroke-width: 1.6;
+  stroke-dasharray: 6 6;
+  animation: case-figure-link 1.2s linear infinite;
+}
+
+.case-figure__run-events {
+  stroke: var(--color-text-muted);
+}
+
+.case-figure__run-pill {
+  fill: rgba(13, 39, 64, 0.95);
+  stroke: var(--color-text-muted);
+  stroke-width: 1.5;
+}
+
+.case-figure__run-pill--target {
+  stroke: rgb(var(--sc));
+}
+
+/* Cada etapa se enciende cuando pasa la corrida. */
+.case-figure__stage-dot {
+  fill: var(--color-bg-primary);
+  stroke: rgb(var(--sc));
+  stroke-width: 2;
+  animation: case-figure-stage 4.5s linear infinite;
+}
+
+.case-figure__stage-dot--2 {
+  animation-delay: 0.9s;
+}
+
+.case-figure__stage-dot--3 {
+  animation-delay: 1.8s;
+}
+
+@keyframes case-figure-stage {
+  0%, 20% { fill: var(--color-bg-primary); }
+  24%, 60% { fill: rgb(var(--sc)); }
+  70%, 100% { fill: var(--color-bg-primary); }
+}
+
+.case-figure__run-packet {
+  fill: rgb(var(--sc));
+  filter: drop-shadow(0 0 4px rgb(var(--sc)));
+}
+
+.case-figure__run-card {
+  fill: rgba(13, 39, 64, 0.92);
+  stroke: var(--color-border);
+}
+
+.case-figure__run-rule {
+  stroke: var(--color-border);
+}
+
+.case-figure__run-sep {
+  stroke: var(--color-border-subtle);
+}
+
+.case-figure__run-field {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--color-text-secondary);
+}
+
+.case-figure__run-value {
+  fill: var(--color-text-muted);
+  opacity: 0.35;
+}
+
+.case-figure__run-value--error {
+  fill: #fb923c;
+  opacity: 0.6;
+}
+
+.case-figure__run-status {
+  fill: rgba(40, 202, 65, 0.2);
+  stroke: var(--color-green);
+  stroke-width: 1.4;
+}
+
+.case-figure__run-status--error {
+  fill: rgba(251, 146, 60, 0.2);
+  stroke: #fb923c;
+}
+
+/* Los campos se registran en orden en cada corrida. */
+.case-figure__run-row {
+  animation: case-figure-row 6s ease-in-out infinite;
+}
+
+@keyframes case-figure-row {
+  0%, 4% { opacity: 0.25; }
+  12%, 88% { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+
+.case-figure__run-sink {
+  fill: rgba(13, 39, 64, 0.95);
+  stroke: var(--color-text-muted);
+  stroke-dasharray: 3 4;
+}
+
+/* ── Cloud & Auth: grupos de Entra ID → roles ── */
+
+/* Sin recuadro: la figura es una red y flota sobre el hero. */
+.case-figure--identity-roles {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.case-figure__halo {
+  fill: rgba(var(--color-blue-rgb), 0.08);
+  stroke: rgba(var(--color-blue-rgb), 0.3);
+  stroke-dasharray: 2 6;
+  transform-origin: 230px 92px;
+  animation: spin-cw 30s linear infinite;
+}
+
+.case-figure__shield {
+  fill: rgba(var(--color-blue-rgb), 0.16);
+  stroke: var(--color-blue);
+  stroke-width: 1.6;
+}
+
+.case-figure__check {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Grupos que asignan roles: lineas que fluyen hacia cada app. */
+.case-figure__group {
+  fill: none;
+  stroke: var(--color-purple);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 6;
+  animation: case-figure-link 1.2s linear infinite;
+}
+
+.case-figure__group--admin {
+  stroke: var(--color-accent);
+}
+
+.case-figure__group--graph {
+  stroke: var(--color-text-muted);
+  stroke-dasharray: 2 5;
+}
+
+@keyframes case-figure-link {
+  to { stroke-dashoffset: -12; }
+}
+
+.case-figure__app {
+  fill: rgba(18, 53, 82, 0.85);
+  stroke: var(--color-border);
+}
+
+.case-figure__app-bar {
+  stroke: var(--color-border-subtle);
+}
+
+.case-figure__app-dot {
+  fill: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.case-figure__role {
+  fill: rgba(var(--color-purple-rgb), 0.25);
+  stroke: var(--color-purple);
+  stroke-width: 1.2;
+}
+
+.case-figure__role--admin {
+  fill: rgba(var(--color-accent-rgb), 0.2);
+  stroke: var(--color-accent);
+}
+
+.case-figure__graph {
+  fill: rgba(13, 39, 64, 0.95);
+  stroke: var(--color-text-muted);
+  stroke-dasharray: 3 4;
+}
+
+.case-figure__to-db {
+  fill: none;
+  stroke: var(--color-blue);
+  stroke-width: 1.2;
+  opacity: 0.7;
+}
+
+.case-figure__azure path,
+.case-figure__azure ellipse {
+  fill: rgba(var(--color-blue-rgb), 0.14);
+  stroke: var(--color-blue);
+  stroke-width: 1.5;
+}
+
+.case-figure__old-db path,
+.case-figure__old-db ellipse {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.case-figure__azure .case-figure__band,
+.case-figure__old-db .case-figure__band {
+  fill: none;
+}
+
+.case-figure__retired {
+  opacity: 0.5;
+}
+
+.case-figure__strike {
+  stroke: #f87171;
+  stroke-width: 1.6;
+  opacity: 0.8;
+}
+
+.case-figure__labels .case-figure__note--muted {
+  fill: var(--color-text-muted);
+}
+
+/* ── Logistica: ruta de entrega ── */
+
+.case-figure--logistics {
+  --pin-color: rgb(var(--sc));
+}
+
+.case-figure__street {
+  fill: none;
+  stroke: var(--color-bg-well);
+  stroke-width: 10;
+}
+
+.case-figure__street--minor {
+  stroke: var(--color-border-subtle);
+  stroke-width: 3;
+}
+
+.case-figure__route {
+  fill: none;
+  stroke: rgb(var(--sc));
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: case-figure-draw 5s ease-in-out infinite;
+}
+
+@keyframes case-figure-draw {
+  0% { stroke-dashoffset: 1400; }
+  55%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1400; }
+}
+
+.case-figure__stop {
+  fill: rgb(var(--sc));
+}
+
+.case-figure__end {
+  fill: var(--color-text-primary);
+}
+
+/* ── Geo Normalizer: ruta en perspectiva ── */
+
+/* Esquinas en el color del sector; dentro, un brillo naranja sin reticula
+   (las calles del plano ya son la textura). La figura es contenedor para que
+   el plano escale con su ancho. */
+.case-figure--route-perspective {
+  --corner: rgba(var(--sc), 0.7);
+  --frame-inner:
+    radial-gradient(ellipse 70% 60% at 55% 50%, rgba(var(--sc), 0.12), transparent 70%) no-repeat,
+    rgba(13, 39, 64, 0.6);
+
+  position: relative;
+  padding: 10px;
+  container-type: inline-size;
+}
+
+.case-figure__map-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(330px, 76cqi);
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.case-figure__map-plane {
+  --plane: min(284px, 66cqi);
+
+  position: relative;
+  width: var(--plane);
+  height: var(--plane);
+  /* El plano girado se proyecta hacia la derecha: se compensa para centrarlo. */
+  margin: 7% 0 0 -6%;
+  border: 1px solid rgba(var(--sc), 0.4);
+  border-radius: 8px;
+  background: #0b223a;
+  box-shadow: 0 40px 70px rgba(4, 16, 28, 0.65);
+  transform: rotateX(56deg) rotateZ(-32deg);
+  transform-style: preserve-3d;
+}
+
+.case-figure__map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.case-figure__map-street {
+  fill: none;
+  stroke: #143757;
+  stroke-width: 12;
+}
+
+.case-figure__map-street--minor {
+  stroke: var(--color-border-subtle);
+  stroke-width: 3;
+}
+
+.case-figure__map-point {
+  fill: var(--color-border);
+}
+
+.case-figure__trip,
+.case-figure__trip-glow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.case-figure__trip {
+  stroke: rgb(var(--sc));
+  stroke-width: 9;
+  stroke-dasharray: 700;
+  animation: case-figure-trip 6s ease-in-out infinite;
+}
+
+.case-figure__trip-glow {
+  stroke: rgba(var(--sc), 0.18);
+  stroke-width: 26;
+}
+
+@keyframes case-figure-trip {
+  0% { stroke-dashoffset: 700; }
+  70%, 100% { stroke-dashoffset: 0; }
+}
+
+.case-figure__trip-origin {
+  fill: var(--color-bg-primary);
+  stroke: rgb(var(--sc));
+  stroke-width: 4;
+}
+
+.case-figure__pin-shadow {
+  fill: rgba(4, 16, 28, 0.55);
+}
+
+.case-figure__arrival {
+  fill: none;
+  stroke: rgb(var(--sc));
+  stroke-width: 3;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: case-figure-arrival 2.4s ease-out infinite;
+}
+
+.case-figure__arrival--late {
+  animation-delay: 1.2s;
+}
+
+@keyframes case-figure-arrival {
+  0% { opacity: 0.9; transform: scale(0.5); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+
+/* Pines de pie: deshacen el giro del plano y se levantan 90° sobre su punto. */
+.case-figure__upright {
+  --pin-w: 22px;
+  --pin-h: 31px;
+
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  width: var(--pin-w);
+  height: var(--pin-h);
+  margin: calc(var(--pin-h) * -1) 0 0 calc(var(--pin-w) / -2);
+  transform: rotateZ(32deg) rotateX(-90deg);
+  transform-origin: 50% 100%;
+}
+
+.case-figure__upright--end {
+  --pin-w: 30px;
+  --pin-h: 42px;
+}
+
+.case-figure__upright-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  animation: case-figure-pin-rise 6s ease-out var(--pin-delay) infinite backwards;
+}
+
+@keyframes case-figure-pin-rise {
+  0% { transform: scale(0); }
+  8% { transform: scale(1.15); }
+  12%, 100% { transform: none; }
+}
+
+.case-figure__upright-body {
+  fill: rgb(var(--sc));
+  stroke: var(--color-bg-primary);
+  stroke-width: 1.5;
+}
+
+.case-figure__upright-head {
+  fill: var(--color-bg-primary);
+}
+
+.case-figure__upright--end .case-figure__upright-head {
+  fill: var(--color-text-primary);
+}
+
+.case-figure__caption {
+  position: absolute;
+  bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.case-figure__caption--coords {
+  left: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-text-muted);
+}
+
+.case-figure__caption--coords::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-purple);
+}
+
+.case-figure__caption--routes {
+  right: 22px;
+  color: #fdba74;
+}
+
+/* Figura angosta (movil): rotulos mas cerca del borde para que no se toquen. */
+@container (max-width: 340px) {
+  .case-figure__caption {
+    bottom: 14px;
+    font-size: 10px;
+  }
+
+  .case-figure__caption--coords {
+    left: 12px;
+  }
+
+  .case-figure__caption--routes {
+    right: 12px;
+  }
+}
+
+/* ── Sector publico / datos: flujo de migracion ── */
+
+.case-figure__track,
+.case-figure__flow {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.case-figure__track {
+  stroke: var(--color-border);
+}
+
+.case-figure__flow {
+  stroke: rgb(var(--sc));
+  stroke-dasharray: 10 14;
+  animation: case-figure-flow 1.6s linear infinite;
+}
+
+@keyframes case-figure-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+.case-figure__source,
+.case-figure__target,
+.case-figure__stage {
+  fill: var(--color-bg-primary);
+  stroke-width: 2;
+}
+
+.case-figure__source {
+  stroke: var(--color-text-muted);
+}
+
+.case-figure__target {
+  stroke: var(--color-accent);
+}
+
+.case-figure__stage {
+  stroke: rgb(var(--sc));
+  stroke-width: 6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-figure__route {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .case-figure__pin {
+    opacity: 0;
+    animation: none;
+  }
+
+  .case-figure__flow,
+  .case-figure__trip,
+  .case-figure__arrival,
+  .case-figure__upright-svg,
+  .case-figure__cycle-flow,
+  .case-figure__tree,
+  .case-figure__run-flow,
+  .case-figure__run-events,
+  .case-figure__stage-dot,
+  .case-figure__run-row,
+  .case-figure__atomic .case-figure__plane,
+  .case-figure__halo,
+  .case-figure__group,
+  .case-figure__total,
+  .case-figure__tab,
+  .case-figure__scan {
+    animation: none;
+  }
+
+  /* Sin movimiento queda activa la primera pestana. */
+  .case-figure__tab--1 {
+    fill: rgba(var(--color-accent-rgb), 0.18);
+    stroke: var(--color-accent);
+  }
+}

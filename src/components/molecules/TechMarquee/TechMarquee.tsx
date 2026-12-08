@@ -1,19 +1,34 @@
-import { marqueeItems } from "@/data/skills";
+import type { CSSProperties } from "react";
 import "./TechMarquee.css";
 
-export function TechMarquee() {
-  const doubled = [...marqueeItems, ...marqueeItems];
+export interface MarqueeItem {
+  name: string;
+  /** `r,g,b` de la zona de skills; sin zona usa el acento. */
+  zoneColor?: string;
+}
+
+interface TechMarqueeProps {
+  items: MarqueeItem[];
+}
+
+/** Cinta decorativa (aria-hidden): las tecnologias ya estan en la constelacion. */
+export function TechMarquee({ items }: TechMarqueeProps) {
+  const doubled = [...items, ...items];
 
   return (
     <div className="tech-marquee" aria-hidden="true">
-      <div className="tech-marquee__track">
+      <ul className="tech-marquee__track">
         {doubled.map((item, i) => (
-          <div key={`${item}-${i}`} className="tech-marquee__item">
+          <li
+            key={`${item.name}-${i}`}
+            className={`tech-marquee__item${i >= items.length ? " tech-marquee__item--dup" : ""}`}
+            style={item.zoneColor ? ({ "--zc": item.zoneColor } as CSSProperties) : undefined}
+          >
             <span className="tech-marquee__dot" />
-            {item}
-          </div>
+            {item.name}
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

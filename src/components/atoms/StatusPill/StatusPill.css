@@ -1,0 +1,44 @@
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+}
+
+.status-pill__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-pill--production {
+  background: rgba(var(--color-accent-rgb), 0.1);
+  color: var(--color-accent);
+  border: 0.5px solid rgba(var(--color-accent-rgb), 0.4);
+}
+
+.status-pill--production .status-pill__dot {
+  animation: status-pulse 2s infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.status-pill--archived {
+  background: rgba(169, 196, 224, 0.08);
+  color: var(--color-text-muted);
+  border: 0.5px solid rgba(169, 196, 224, 0.3);
+}
+
+.status-pill--open-source {
+  background: var(--color-purple-dim);
+  color: var(--color-purple-light);
+  border: 0.5px solid rgba(var(--color-purple-rgb), 0.4);
+}

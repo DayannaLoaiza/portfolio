@@ -1,22 +1,35 @@
+import type { ReactNode } from "react";
 import { Button } from "@/components/atoms/Button/Button";
+import { RichText } from "@/components/atoms/RichText/RichText";
+import { SocialGlyph } from "@/components/atoms/SocialIcon/SocialIcon";
 import { PhotoHex } from "@/components/molecules/PhotoHex/PhotoHex";
 import { TerminalBlock } from "@/components/molecules/TerminalBlock/TerminalBlock";
-import { Header } from "@/components/organisms/Header/Header";
+import type { CvLink } from "@/lib/cv";
+import type { TerminalLine } from "@/types/common";
+import type { Dictionary } from "@/types/i18n";
 import "./HeroSection.css";
 
-export function HeroSection() {
-  return (
-    <section id="home" className="hero-section" aria-label="Introduction">
-      <div className="hero-section__glow" />
-      <Header />
+interface HeroSectionProps {
+  t: Dictionary["hero"];
+  photo: Dictionary["photo"];
+  /** Cabecera con la navegacion y el selector de idioma. */
+  header: ReactNode;
+  terminalLines: TerminalLine[];
+  cv: CvLink;
+}
 
-      <div className="hero-section__grid">
-        <PhotoHex />
+export function HeroSection({ t, photo, header, terminalLines, cv }: HeroSectionProps) {
+  return (
+    <section id="home" className="hero-section" aria-label={t.label}>
+      {header}
+
+      <div className="hero-section__grid u-container">
+        <PhotoHex alt={photo.alt} status={photo.status} />
 
         <div className="hero-section__text">
           <div className="hero-section__badge">
             <span className="hero-section__badge-dot" />
-            Ready to Build
+            {t.badge}
           </div>
 
           <div className="hero-section__name-block">
@@ -33,20 +46,22 @@ export function HeroSection() {
           </div>
 
           <div className="hero-section__tagline">
-            <span className="hero-section__tagline-top">
-              Construyo productos digitales de nueva generaci&oacute;n
-            </span>
+            <span className="hero-section__tagline-top">{t.taglineTop}</span>
             <span className="hero-section__tagline-bottom">
-              donde el <span className="hero-section__tagline-highlight">c&oacute;digo limpio</span>, el <span className="hero-section__tagline-highlight">dise&ntilde;o inteligente</span> y la <span className="hero-section__tagline-highlight">automatizaci&oacute;n</span> convergen.
+              <RichText
+                segments={t.taglineBottom}
+                highlightClassName="hero-section__tagline-highlight"
+              />
             </span>
           </div>
 
-          <TerminalBlock />
+          <TerminalBlock lines={terminalLines} />
 
           <div className="hero-section__cta">
-            <Button href="#projects">Ver proyectos ↓</Button>
-            <Button variant="ghost" href="/files/linda-loaiza-cv.pdf" download>
-              Descargar CV
+            <Button href="#projects">{t.viewProjects}</Button>
+            <Button variant="ghost" href={cv.href} hrefLang={cv.hrefLang} download>
+              <SocialGlyph type="cv" />
+              {cv.label}
             </Button>
           </div>
         </div>
