@@ -160,6 +160,19 @@ const icons: Record<string, ReactNode> = {
       <path d="M10.7 15.6 7.5 12.4l1.4-1.4 1.8 1.8 4.4-4.4 1.4 1.4z" fill="currentColor"/>
     </svg>
   ),
+  /* Iconos genericos (sin logos de marca): documento con check y destellos. */
+  "Spec-Driven Dev": (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
+      <path d="m8 15 2.5 2.5L16 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  ),
+  AI: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M10 2l1.8 6.2L18 10l-6.2 1.8L10 18l-1.8-6.2L2 10l6.2-1.8z" fill="currentColor"/>
+      <path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor"/>
+    </svg>
+  ),
   "GitHub Actions": (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="5" cy="12" r="2.6" fill="currentColor"/>

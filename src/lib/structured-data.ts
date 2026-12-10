@@ -115,8 +115,8 @@ function getPerson(locale: Locale, dict: Dictionary): Person {
     name: FULL_NAME,
     // La forma corta como variante: ambas resuelven a la misma entidad.
     alternateName: SHORT_NAME,
-    // Como array los tres roles se resuelven por separado.
-    jobTitle: ["Software Engineer", "Full Stack Developer", "Tech Lead"],
+    // Como array cada rol se resuelve por separado.
+    jobTitle: ["Software Engineer", "Full Stack Developer", "AI Engineer", "Tech Lead"],
     description: dict.meta.personDescription,
     url: absoluteUrl(),
     image: absoluteUrl(OG_IMAGE.url),
@@ -151,6 +151,8 @@ function getPerson(locale: Locale, dict: Dictionary): Person {
       "Autodesk Platform Services",
       "Forge Viewer",
       "AEC",
+      "AI-Assisted Software Development",
+      "Spec-Driven Development",
     ],
     hasCredential: getCredentials(locale, dict.meta),
     email: CONTACT_EMAIL,

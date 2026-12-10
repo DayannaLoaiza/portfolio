@@ -3,7 +3,7 @@ import type { ExperienceSource } from "@/types/experience";
 /* El periodo visible se genera desde `startDate`/`endDate` con los meses del diccionario. */
 export const experiences: ExperienceSource[] = [
   {
-    role: "Software Engineer",
+    role: { es: "Especialista Desarrollador", en: "Developer Specialist" },
     company: "Amarilo S.A.S",
     sector: { es: "Construcción e Infraestructura", en: "Construction & Infrastructure" },
     sectorKey: "construction",
@@ -12,13 +12,16 @@ export const experiences: ExperienceSource[] = [
     badges: [
       { label: "Full Stack", variant: "fullstack" },
       { label: "Tech Lead", variant: "lead" },
+      // Solo en Amarilo: el desarrollo asistido por IA se dio en este rol (Visor BIM y Presupuestos).
+      { label: { es: "IA", en: "AI" }, variant: "ai" },
     ],
     projectIds: ["visor-bim", "plataforma-bim", "infraestructura-cloud", "design-system-bim"],
   },
   {
     role: { es: "Desarrolladora Full Stack", en: "Full Stack Developer" },
     company: "PwC Colombia",
-    sector: { es: "Consultoría · Sector público", en: "Consulting · Public sector" },
+    // Junto a la insignia "Contrato independiente" se lee "Consultoría · Contrato independiente".
+    sector: { es: "Consultoría", en: "Consulting" },
     sectorKey: "consulting",
     startDate: "2026-05",
     endDate: "2026-10",

@@ -8,8 +8,11 @@ export const SITE_URL = "https://lindaloaiza.com";
 export const FULL_NAME = "Linda Dayanna Loaiza";
 export const SHORT_NAME = "Linda Loaiza";
 export const SITE_NAME = `${FULL_NAME} — Portfolio`;
-/** 59 caracteres: por encima de ~60 Google recorta el titulo en resultados. */
-export const HOME_TITLE = `${FULL_NAME} | Software Engineer · Full Stack · BIM`;
+/**
+ * 53 caracteres: por encima de ~60 Google recorta el titulo en resultados.
+ * "Software Engineer" sigue en el h1, el `jobTitle` y las descripciones.
+ */
+export const HOME_TITLE = `${FULL_NAME} | Full Stack · AI Engineer · BIM`;
 
 /** Fecha de la primera publicacion del portfolio (primer commit). */
 export const SITE_CREATED_AT = "2026-03-16";
@@ -18,7 +21,7 @@ export const SITE_CREATED_AT = "2026-03-16";
  * `lastmod` del sitemap reflejen cambios reales, no la fecha de cada build:
  * actualizala al editar `src/data/` o los diccionarios.
  */
-export const SITE_UPDATED_AT = "2026-12-04";
+export const SITE_UPDATED_AT = "2026-12-10";
 
 export const OG_IMAGE = {
   url: "/og-image.png",

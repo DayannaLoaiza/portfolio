@@ -107,6 +107,8 @@ function experienceBlock(
       [
         field(t.markdown.period, `${exp.period.start} – ${exp.period.end}`),
         `- ${exp.sector}`,
+        // Las mismas etiquetas visibles de la experiencia (Full Stack, Tech Lead…).
+        exp.badges.length > 0 && `- ${exp.badges.map((b) => b.label).join(" · ")}`,
         cases.length > 0 && `- ${t.experience.caseStudies} ${cases.join(" · ")}`,
       ]
         .filter(Boolean)

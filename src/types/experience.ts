@@ -14,7 +14,7 @@ export interface Sector {
 
 export interface ExperienceBadge {
   label: string;
-  variant: "lead" | "fullstack" | "analyst" | "frontend" | "data" | "contract";
+  variant: "lead" | "fullstack" | "analyst" | "frontend" | "data" | "contract" | "ai";
 }
 
 /** Experiencia ya resuelta a un idioma. */

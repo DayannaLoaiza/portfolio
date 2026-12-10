@@ -43,11 +43,13 @@ export const skillCategories: SkillCategory[] = [
     color: "162,89,255",
     skills: [
       { name: "Agile / Scrum", colorClass: "tag--agile", x: 50, y: 10, iconColor: "0,255,200" },
-      { name: "SOLID", colorClass: "tag--solid", x: 25, y: 50, iconColor: "123,97,255" },
-      { name: "SSO", colorClass: "tag--sso", x: 70, y: 90, iconColor: "255,153,0" },
-      { name: "Atomic Design", colorClass: "tag--atomic", x: 35, y: 130, iconColor: "0,255,200" },
-      { name: "Clean Code", colorClass: "tag--clean", x: 65, y: 170, iconColor: "200,200,200" },
-      { name: "Testing", colorClass: "tag--testing", x: 30, y: 210, iconColor: "62,207,142" },
+      { name: "SOLID", colorClass: "tag--solid", x: 25, y: 42, iconColor: "123,97,255" },
+      { name: "SSO", colorClass: "tag--sso", x: 70, y: 74, iconColor: "255,153,0" },
+      { name: "Atomic Design", colorClass: "tag--atomic", x: 35, y: 106, iconColor: "0,255,200" },
+      { name: "Clean Code", colorClass: "tag--clean", x: 65, y: 138, iconColor: "200,200,200" },
+      { name: "Testing", colorClass: "tag--testing", x: 30, y: 170, iconColor: "62,207,142" },
+      { name: "Spec-Driven Dev", colorClass: "tag--spec", x: 65, y: 202, iconColor: "56,189,248" },
+      { name: "AI", colorClass: "tag--ai", x: 35, y: 234, iconColor: "167,139,250" },
     ],
   },
 ];
@@ -73,5 +75,7 @@ export const marqueeItems: string[] = [
   "CI/CD",
   "GitHub Actions",
   "Testing",
+  "Spec-Driven Dev",
+  "AI",
   "SSO",
 ];

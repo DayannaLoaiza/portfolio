@@ -20,7 +20,7 @@ export const projects: ProjectSource[] = [
     },
     category: "Full Stack · BIM",
     company: "Amarilo S.A.S",
-    role: "Software Engineer · Full Stack · Tech Lead",
+    role: "Full Stack · Tech Lead",
     title: { es: "Visor BIM", en: "BIM Viewer" },
     subtitle: "Autodesk APS",
     description: {
@@ -102,8 +102,12 @@ export const projects: ProjectSource[] = [
           en: "Set up deployment and security on Azure: a CI/CD pipeline with OIDC, secrets in Key Vault, and App Services per environment.",
         },
         {
-          es: "Definir el proceso de desarrollo: especificaciones con aprobación por fases (Spec Driven Development) y pruebas automatizadas según el riesgo de cada requisito.",
-          en: "Defined the development process: specifications with phase-by-phase approval (Spec Driven Development) and automated tests based on the risk of each requirement.",
+          es: "Definir el proceso de desarrollo con Spec Driven Development: especificaciones con aprobación por fases antes de implementar y pruebas automatizadas según el riesgo de cada requisito.",
+          en: "Defined the development process with Spec Driven Development: specifications with phase-by-phase approval before implementation and automated tests based on the risk of each requirement.",
+        },
+        {
+          es: "Usar asistentes de IA en la especificación, la implementación, las pruebas, la revisión y la documentación, con revisión humana de cada cambio, sin credenciales ni datos confidenciales en los prompts, y validación con lint, build y tests en cada pull request.",
+          en: "Used AI assistants for specification, implementation, testing, review, and documentation, with human review of every change, no credentials or confidential data in prompts, and validation through lint, build, and tests on every pull request.",
         },
       ],
       architecture: [
@@ -245,7 +249,7 @@ export const projects: ProjectSource[] = [
     },
     category: "Full Stack · BIM",
     company: "Amarilo S.A.S",
-    role: "Software Engineer · Full Stack · Tech Lead",
+    role: "Full Stack · Tech Lead",
     title: { es: "Plataforma Presupuestos Construcción", en: "Construction Budgeting Platform" },
     subtitle: "BIM",
     description: {
@@ -341,6 +345,10 @@ export const projects: ProjectSource[] = [
         {
           es: "Documentar la arquitectura en Azure y los formatos de importación.",
           en: "Documented the Azure architecture and the import formats.",
+        },
+        {
+          es: "Usar asistentes de IA en la planeación, la implementación, las pruebas, la revisión y la documentación, con revisión humana de cada cambio, sin credenciales ni datos confidenciales en los prompts, y validación con pruebas automatizadas en el pipeline de CI.",
+          en: "Used AI assistants for planning, implementation, testing, review, and documentation, with human review of every change, no credentials or confidential data in prompts, and validation through automated tests in the CI pipeline.",
         },
       ],
       architecture: [
@@ -470,7 +478,7 @@ export const projects: ProjectSource[] = [
     },
     category: "Backend · Cloud",
     company: "Amarilo S.A.S",
-    role: "Software Engineer · Full Stack · Tech Lead",
+    role: "Full Stack · Tech Lead",
     title: "Cloud & Auth",
     subtitle: "Azure",
     description: {
